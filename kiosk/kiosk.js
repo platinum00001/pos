@@ -72,6 +72,7 @@
       await POS.saveOrder(o, S.lines);
       m.close();
       const d = POS.modal(`<div class="done"><h2>Thank you${o.customer_name ? ", " + esc(o.customer_name) : ""}!</h2><p>Your order number</p><div class="num">${esc(o.ticket)}</div><p>Total ${money(o.total)} — please pay at the counter.</p><button class="btn green" style="min-width:200px" data-a="ok">Done</button></div>`, { sticky: true });
+      if (C.kioskPrintSlip) POS.printHtml(POS.kitchenChitHtml(o, S.lines, "ORDER - PAY AT COUNTER"));
       d.querySelector("[data-a=ok]").onclick = () => { d.close(); reset(); };
       setTimeout(() => { if (document.body.contains(d)) { d.close(); reset(); } }, 15000);
     };

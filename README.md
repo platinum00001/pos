@@ -19,7 +19,8 @@ If the launcher auto-opens a remembered screen, add `?launcher` to the URL to ge
 - **POS:** category column, color-coded item tiles, modifier popups (required/optional, min/max, price add-ons, item notes),
   ticket with qty +/−, modify, notes, remove; Dine-in/Takeout; **Standard / Happy Hour** price levels; open-price items
   (Open Food/Beer/Wine/Liquor/N/A Bev/Retail prompt for a price); 10% Community discount; 7% MA meals tax; **Hold / Recall**,
-  **Send** (saves the ticket as *sent*), **Cash** (quick-cash buttons + change), **Charge Square**, printable receipt; Lock button.
+  **Send** (saves the ticket as *sent*), **Cash** (quick-cash buttons + change), **Charge Square**; **Print** guest check, kitchen chit
+  and receipt (80 mm-friendly browser print, optional auto-print on Send/Pay); Lock button.
 - **Kiosk:** welcome screen, big tiles, same categories/modifiers (Bar + Open Items hidden), cart, Eat here/Take out + name,
   **Place order** → saved with `source = kiosk`, status *sent*, "pay at counter"; resets after 90 s idle.
 - **Backend:** add/edit/delete categories (name, color, order, visible), items (price, happy-hour price, open price, active, sort,
@@ -28,6 +29,11 @@ If the launcher auto-opens a remembered screen, add `?launcher` to the URL to ge
 - **Installable PWA:** manifest + service worker (offline app shell and menu). In Chrome/Edge use *Install app*; on iPad use
   Share → *Add to Home Screen*. Opens fullscreen, landscape. If Supabase is unreachable the menu comes from the last cached
   copy or the bundled `menu.json`, and orders are kept on the device.
+
+## Toast tablets (built-in Chrome)
+Plain HTML/CSS/JS (ES2017, no build), older-Chromium fallbacks, no Play Services or install prompt needed. Open
+`https://platinum00001.github.io/pos/pos/` (or `/kiosk/`) in Chrome on the Toast device and add a shortcut/bookmark.
+See `docs/SETUP.md` §7 for tips (stay-open behaviour, Toast secure-network caveat) and §8 for printers.
 
 ## Change the PINs
 - **Staff POS PIN (default `1234`)**: Backend → Settings → *Staff POS PIN* (saved on that tablet), or change `staffPin`

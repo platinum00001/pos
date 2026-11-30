@@ -2,7 +2,7 @@
 (function () {
   const ROOT = new URL("..", document.currentScript.src).href; // site root (works under /pos/ on GitHub Pages)
   const LS = {
-    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
     del(k) { localStorage.removeItem(k); }
   };
@@ -14,7 +14,7 @@
     if (crypto.randomUUID) return crypto.randomUUID();
     return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
   }
-  function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
   // ---------- Supabase REST (no SDK needed) ----------
   function sbHeaders(extra) {
@@ -34,7 +34,7 @@
   async function rpc(fn, args) {
     const r = await fetch(`${cfg().supabaseUrl}/rest/v1/rpc/${fn}`, { method: "POST", headers: sbHeaders(), body: JSON.stringify(args || {}) });
     const t = await r.text();
-    let j; try { j = JSON.parse(t); } catch { j = t; }
+    let j; try { j = JSON.parse(t); } catch (e) { j = t; }
     if (!r.ok) throw new Error((j && j.message) || t || r.status);
     return j;
   }
@@ -42,12 +42,12 @@
   // ---------- Menu ----------
   let MENU = null, MENU_SOURCE = "";
   function normalizeMenu(m) {
-    const by = (a, b) => (a.sort ?? 0) - (b.sort ?? 0) || String(a.name).localeCompare(b.name);
+    const by = (a, b) => (a.sort || 0) - (b.sort || 0) || String(a.name).localeCompare(b.name);
     m.categories = (m.categories || []).slice().sort(by);
     m.items = (m.items || []).map(i => Object.assign({}, i, { price: Number(i.price) || 0, happy_hour_price: i.happy_hour_price == null || i.happy_hour_price === "" ? null : Number(i.happy_hour_price) })).sort(by);
     m.modifier_groups = (m.modifier_groups || []).slice().sort(by);
     m.modifiers = (m.modifiers || []).map(x => Object.assign({}, x, { price: Number(x.price) || 0 })).sort(by);
-    m.item_modifier_groups = (m.item_modifier_groups || []).slice().sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+    m.item_modifier_groups = (m.item_modifier_groups || []).slice().sort((a, b) => (a.sort || 0) - (b.sort || 0));
     return m;
   }
   async function fetchBundledMenu() {
@@ -121,7 +121,7 @@
     if (sbOn()) {
       try {
         if (!order._created) {
-          const { _created, ...row } = order;
+          const row = Object.assign({}, order); delete row._created;
           await sbInsert("pos_orders", [row]);
           order._created = true;
         } else {
@@ -141,7 +141,7 @@
     saveLocalOrder(Object.assign({}, order));
     if (!sbOn() || !order._created) return false;
     try {
-      await rpc("pos_finalize_order", { p_id: order.id, p_status: order.status, p_tender: order.tender || null, p_tip: order.tip ?? null,
+      await rpc("pos_finalize_order", { p_id: order.id, p_status: order.status, p_tender: order.tender || null, p_tip: order.tip == null ? null : order.tip,
         p_square_checkout_id: order.square_checkout_id || null, p_subtotal: order.subtotal, p_discount: order.discount, p_tax: order.tax, p_total: order.total });
       return true;
     } catch (e) { console.warn(e); return false; }
@@ -197,7 +197,7 @@
     return new Promise(res => {
       const sel = {}; groups.forEach(g => sel[g.id] = new Set());
       (opts.current || []).forEach(m => { if (sel[m.groupId]) sel[m.groupId].add(m.id); });
-      const m = modal(`<h2>${esc(item.name)} <span class="muted">${money(opts.basePrice ?? item.price)}</span></h2>
+      const m = modal(`<h2>${esc(item.name)} <span class="muted">${money(opts.basePrice == null ? item.price : opts.basePrice)}</span></h2>
         <div class="mod-groups">${groups.map(g => `
           <div class="mod-group" data-g="${g.id}">
             <div class="mod-head"><b>${esc(g.name)}</b>
@@ -235,17 +235,53 @@
     });
   }
 
+  // ---------- Printing (browser print -> any printer Android/Chrome can reach, 80mm-friendly) ----------
+  function printHtml(html) {
+    let area = document.getElementById("printArea");
+    if (!area) { area = document.createElement("div"); area.id = "printArea"; area.className = "print-area"; document.body.appendChild(area); }
+    area.innerHTML = html;
+    document.documentElement.classList.add("printing");
+    setTimeout(function () {
+      window.print();
+      setTimeout(function () { document.documentElement.classList.remove("printing"); }, 500);
+    }, 50);
+  }
+  function fmtTime(d) { return (d || new Date()).toLocaleString([], { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+  function kitchenChitHtml(order, lines, title) {
+    return `<div class="chit"><div class="chit-h">${esc(title || "KITCHEN")}</div>
+      <div class="chit-big">${esc(order.ticket || "")}</div>
+      <div class="chit-meta">${order.order_type === "dine_in" ? "DINE-IN" : "TAKEOUT"}${order.customer_name ? " · " + esc(order.customer_name) : ""}${order.source === "kiosk" ? " · KIOSK" : ""}<br>${fmtTime()}</div>
+      <hr>${lines.map(l => `<div class="chit-line"><b>${l.qty} × ${esc(l.name)}</b>${(l.modifiers || []).map(m => `<div class="chit-mod">+ ${esc(m.name)}</div>`).join("")}${l.notes ? `<div class="chit-note">** ${esc(l.notes)} **</div>` : ""}</div>`).join("")}
+      <hr><div class="chit-meta">${lines.reduce((s, l) => s + l.qty, 0)} item(s)</div></div>`;
+  }
+  function receiptHtml(order, lines, tenderLines) {
+    const c = cfg();
+    return `<div class="receipt"><div style="text-align:center"><b style="font-size:1.2em">${esc(c.brand)}</b><br>${esc(c.tagline || "")}<br>Ticket ${esc(order.ticket || "")} · ${order.order_type === "dine_in" ? "Dine-in" : "Takeout"}<br>${fmtTime()}</div><hr>
+      ${lines.map(l => `<div class="r"><span>${l.qty} ${esc(l.name)}</span><span>${money(lineTotal(l))}</span></div>${(l.modifiers || []).map(m => `<div>&nbsp;&nbsp;+ ${esc(m.name)}${m.price ? " " + money(m.price) : ""}</div>`).join("")}${l.notes ? `<div>&nbsp;&nbsp;"${esc(l.notes)}"</div>` : ""}`).join("")}<hr>
+      <div class="r"><span>Subtotal</span><span>${money(order.subtotal)}</span></div>${order.discount ? `<div class="r"><span>Discount</span><span>-${money(order.discount)}</span></div>` : ""}
+      <div class="r"><span>Tax</span><span>${money(order.tax)}</span></div><div class="r"><b>Total</b><b>${money(order.total)}</b></div>${tenderLines || ""}
+      <hr><div style="text-align:center">Thank you!</div></div>`;
+  }
+
   function applyBrand() {
     const c = cfg();
     document.querySelectorAll("[data-brand]").forEach(e => e.textContent = c.brand);
     document.querySelectorAll("[data-tagline]").forEach(e => e.textContent = c.tagline || "");
     if (document.title.includes("{brand}")) document.title = document.title.replace("{brand}", c.brand);
   }
-  document.addEventListener("DOMContentLoaded", applyBrand);
+  // Older Chromium (Toast tablets, Chrome < 84) lacks flexbox "gap": detect and add a CSS fallback class.
+  function detectFlexGap() {
+    const d = document.createElement("div");
+    d.style.cssText = "display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden";
+    d.appendChild(document.createElement("div")); d.appendChild(document.createElement("div"));
+    document.body.appendChild(d); const ok = d.scrollHeight === 1; d.remove();
+    if (!ok) document.documentElement.className += " no-flexgap";
+  }
+  document.addEventListener("DOMContentLoaded", function () { applyBrand(); detectFlexGap(); });
 
   window.POS = { ROOT, LS, cfg, money, round2, uuid, esc, el, modal, toast, keypad, pickModifiers, applyBrand,
     sbOn, sbSelect, sbInsert, rpc, loadMenu, fetchBundledMenu, normalizeMenu, get menu() { return MENU; }, get menuSource() { return MENU_SOURCE; },
-    groupsForItem, itemPrice, lineUnit, lineTotal, totals, nextTicket, saveOrder, finalizeOrder, saveLocalOrder, squareCall };
+    groupsForItem, itemPrice, printHtml, kitchenChitHtml, receiptHtml, lineUnit, lineTotal, totals, nextTicket, saveOrder, finalizeOrder, saveLocalOrder, squareCall };
 })();
 
 // PWA: register the service worker at the site root (works under a GitHub Pages subpath)

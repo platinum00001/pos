@@ -71,3 +71,70 @@ Chrome browser. See the parent report for full sources. Key points:
 - The built-in browser on Toast POS devices can't be hidden and is used for Toast Web; staff report using Chrome shortcuts to web apps,
   but the device returns to the Toast app periodically and Toast-managed secure networks may only allow toasttab.com traffic.
 - Toast API access for an own-restaurant app: "custom integration" (approved by Toast) or self-service Standard API access (read-only).
+
+## 7. Using it on Toast tablets via the built-in Chrome (chosen option)
+The app is plain HTML/CSS/JS with no build step, written to run on older Chromium (ES2017 syntax only: no `?.`, `??`,
+object spread, or optional catch; no CSS `inset`; a fallback for missing flexbox `gap` on Chrome < 84). It needs no Google
+Play Services, no install prompt, and no special permissions: only HTTPS access to `platinum00001.github.io` and
+`oiousqgzqcjanikglkxl.supabase.co`.
+
+**Open it**
+1. On the Toast device open the built-in **Chrome** browser (Toast keeps it on the device for Toast Web).
+2. Go straight to the screen you want so staff skip the launcher:
+   - Register: `https://platinum00001.github.io/pos/pos/`
+   - Kiosk: `https://platinum00001.github.io/pos/kiosk/`
+   - Backend: `https://platinum00001.github.io/pos/admin/`
+   Or open `https://platinum00001.github.io/pos/`, pick a screen, and tick *Remember my choice*.
+3. Turn the tablet to landscape. If Chrome's address bar takes up room, use ⋮ → *Add to Home screen* (if Toast allows it) so it
+   opens without browser chrome. Otherwise just keep the tab open.
+
+**Pin a shortcut**
+- Chrome new-tab page → *Add shortcut* → name "POS", URL above. Or bookmark it (☆) and turn on *Show bookmarks* on new tabs.
+- If ⋮ → *Add to Home screen* / *Install app* is offered, use it; the app has a manifest and icons. If it isn't offered (common on
+  Toast's locked builds), the shortcut/bookmark works the same.
+
+**Keep it open in the background**
+- Toast devices are reported to jump back to the Toast app about every 5 minutes. The POS state survives this: the current
+  ticket, held orders, and settings live in the browser's localStorage, and sent/paid orders are already in Supabase. Switch
+  back to Chrome with the recent-apps button and the tab is where you left it (a reload, if Chrome does one, keeps held orders
+  and the menu cache; an unsent, unheld ticket is lost, so tap **Hold** or **Send** before leaving the screen).
+- Don't close the tab; leave Chrome in recent apps. The service worker caches the app so a reload works even if Wi-Fi drops.
+- Offline: menu comes from cache, orders are kept on the tablet (marked "this device only" in Backend → Orders) and are **not**
+  auto-uploaded later in this prototype.
+
+**Caveats**
+- On a **Toast-managed secure network** Toast says devices "can only run toasttab.com traffic", so github.io/supabase.co may be
+  blocked. If the page won't load, use a separate Wi-Fi/VLAN for this, or ask Toast/your network provider to allow those two hosts.
+- Toast says payments may pause if unsupported apps are on the terminal; a website in Chrome is not an installed app, but don't
+  install APKs on a Toast-managed device.
+- The Toast built-in card reader cannot be used by this app. Card payments go through a Square Terminal (see README).
+- Chrome version: check it at `chrome://version` on the device. Anything Chrome 61+ should work; Chrome 80+ is ideal.
+
+## 8. Printing (receipts and kitchen tickets)
+**What works now (browser print, Toast-Chrome friendly)**
+- POS ticket → **Print** → *Guest check* (unpaid check) or *Kitchen chit* (all items, big ticket number, modifiers, `** notes **`).
+- After payment: **Print** on the Paid screen prints the receipt.
+- Backend → Settings (per device): *Auto-print kitchen chit on Send* (prints only the newly sent items), *Auto-print receipt when
+  paid*, *Kiosk: print order slip*.
+- Printing uses `window.print()` with a print-only layout sized for 80 mm (72 mm printable) thermal paper; on letter paper it
+  just prints in the top-left. Chrome shows the Android print dialog, so the printer must be reachable by Android's print service:
+  - Network (Wi-Fi/Ethernet) printers that support IPP/Mopria work with the built-in *Default Print Service*.
+  - Epson TM / Star thermal printers: install the vendor's Android print-service plugin (Epson "TM Print Assistant"/ePOS Print
+    Service, Star "Star Print Service"). **On Toast-managed devices you can't install these**, so either use a printer the default
+    service already sees, print from a separate Android tablet/phone, or use the Square/Terminal receipt path below.
+  - Browsers can't print silently; staff tap *Print* in the dialog each time (Chrome kiosk-printing flags exist on desktop Chrome
+    only, not Android).
+- Toast's own receipt/kitchen printers are paired to the Toast app and are not available to Chrome.
+
+**Later options**
+- **ESC/POS network printers (Epson TM-m30/T88, Star TSP143IV etc.):** silent, instant printing.
+  - *Epson ePOS-Print / Server Direct Print* and *Star WebPRNT / CloudPRNT*: the printer itself accepts XML/HTTP jobs. WebPRNT/ePOS
+    from the browser need the printer on the same LAN with HTTPS + CORS set up on the printer; **CloudPRNT / Server Direct Print**
+    is easier: the printer polls a URL. Plan: a Supabase Edge Function `print-queue` that returns pending jobs from a `pos_print_jobs`
+    table (written on Send/Pay) in Star/Epson format; the printer polls it every few seconds. No device app needed, works with Toast Chrome.
+  - Raw ESC/POS on TCP 9100 needs a native app or a small local bridge (Raspberry Pi/PC running a print relay); not possible from Chrome.
+- **Native app (Capacitor):** use an ESC/POS plugin (Bluetooth/USB/TCP) for silent printing; see section 4.
+- **Square Terminal receipts:** when Charge Square is enabled, the Terminal shows its receipt screen (email/SMS receipt, and the
+  Terminal's built-in printer prints a paper receipt) because the Edge Function sends `skip_receipt_screen: false`; with an itemized
+  Square order (`show_itemized_cart`) the receipt lists the items. Kitchen tickets can also come from Square if you later route orders
+  to a Square KDS / kitchen printer configured in Square Dashboard (requires the order to be created in Square with fulfillment details).

@@ -47,7 +47,7 @@
   // ---------- Menu tab ----------
   function renderMenu() {
     const cat = W.categories.find(c => c.id === selCat);
-    const items = W.items.filter(i => i.category_id === selCat).sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+    const items = W.items.filter(i => i.category_id === selCat).sort((a, b) => (a.sort || 0) - (b.sort || 0));
     $("#v-menu").innerHTML = `<div class="cols">
       <div class="card"><h3>Categories <button class="btn sm" id="addCat">+ Add</button></h3>
         <div class="clist">${W.categories.map(c => `<button class="ci ${c.id === selCat ? "on" : ""}" style="--c:${esc(c.color)}" data-c="${esc(c.id)}">${esc(c.name)}${c.active === false ? " (hidden)" : ""}<small>${W.items.filter(i => i.category_id === c.id).length}</small></button>`).join("")}</div>
@@ -60,7 +60,7 @@
         <div class="card" style="margin-bottom:14px"><h3>Category</h3>
           <div class="row2"><label class="field">Name<input id="cName" value="${esc(cat.name)}"></label>
           <label class="field">Tile color<input id="cColor" type="color" value="${esc(cat.color)}" style="height:44px"></label></div>
-          <div class="row2"><label class="field">Sort order<input id="cSort" type="number" value="${cat.sort ?? 0}"></label>
+          <div class="row2"><label class="field">Sort order<input id="cSort" type="number" value="${cat.sort || 0}"></label>
           <label class="field">Visible<input id="cAct" type="checkbox" ${cat.active !== false ? "checked" : ""}></label></div>
           <button class="btn red sm" id="delCat">Delete category (and its items)</button>
         </div>
@@ -68,10 +68,10 @@
           <table><thead><tr><th>Name</th><th>Price</th><th>Happy Hr</th><th>Open $</th><th>Active</th><th>Sort</th><th>Modifier groups</th><th></th></tr></thead><tbody>
           ${items.map(i => `<tr data-i="${esc(i.id)}"><td><input type="text" data-f="name" value="${esc(i.name)}"></td>
             <td><input type="number" step="0.01" data-f="price" value="${i.price}"></td>
-            <td><input type="number" step="0.01" data-f="happy_hour_price" value="${i.happy_hour_price ?? ""}" placeholder="—"></td>
+            <td><input type="number" step="0.01" data-f="happy_hour_price" value="${i.happy_hour_price == null ? "" : i.happy_hour_price}" placeholder="—"></td>
             <td><input type="checkbox" data-f="open_price" ${i.open_price ? "checked" : ""}></td>
             <td><input type="checkbox" data-f="active" ${i.active !== false ? "checked" : ""}></td>
-            <td><input type="number" data-f="sort" value="${i.sort ?? 0}" style="width:60px"></td>
+            <td><input type="number" data-f="sort" value="${i.sort || 0}" style="width:60px"></td>
             <td>${W.item_modifier_groups.filter(x => x.item_id === i.id).map(x => `<span class="gtag">${esc((W.modifier_groups.find(g => g.id === x.group_id) || {}).name || x.group_id)}</span>`).join("")} <button class="btn sm" data-a="groups">Edit</button></td>
             <td><button class="x" data-a="del">✕</button></td></tr>`).join("")}
           </tbody></table>
@@ -109,7 +109,7 @@
         const m = POS.modal(`<h2>Modifier groups · ${esc(it.name)}</h2>${W.modifier_groups.map(g => `<label class="list-row" style="display:flex;gap:10px;align-items:center;padding:10px;background:var(--panel2);border-radius:10px;margin-bottom:6px"><input type="checkbox" value="${esc(g.id)}" ${cur.has(g.id) ? "checked" : ""} style="width:22px;height:22px"> <b>${esc(g.name)}</b> <span class="muted">${g.min_select > 0 ? "required" : "optional"}, max ${g.max_select}</span></label>`).join("")}<div class="modal-actions"><button class="btn primary" data-a="ok">Done</button></div>`);
         m.querySelector("[data-a=ok]").onclick = () => {
           W.item_modifier_groups = W.item_modifier_groups.filter(x => x.item_id !== it.id);
-          [...m.querySelectorAll("input:checked")].forEach((c, i) => W.item_modifier_groups.push({ item_id: it.id, group_id: c.value, sort: i }));
+          Array.prototype.slice.call(m.querySelectorAll("input:checked")).forEach((c, i) => W.item_modifier_groups.push({ item_id: it.id, group_id: c.value, sort: i }));
           m.close(); markDirty(); renderMenu();
         };
       };
@@ -186,6 +186,9 @@
         <label class="field">Staff POS PIN<input id="sPin" inputmode="numeric" value="${esc(c.staffPin)}"></label></div>
         <div class="row2"><label class="field">Kiosk idle reset (seconds)<input id="sIdle" type="number" value="${c.kioskIdleSeconds}"></label>
         <label class="field">Square Terminal enabled<input id="sSq" type="checkbox" ${c.squareEnabled ? "checked" : ""}></label></div>
+        <div class="row2"><label class="field">Auto-print kitchen chit on Send<input id="sPK" type="checkbox" ${c.printKitchenOnSend ? "checked" : ""}></label>
+        <label class="field">Auto-print receipt when paid<input id="sPR" type="checkbox" ${c.autoPrintReceipt ? "checked" : ""}></label></div>
+        <label class="field">Kiosk: print order slip after placing order<input id="sPKi" type="checkbox" ${c.kioskPrintSlip ? "checked" : ""}></label>
         <button class="btn green" id="sSave">Save device settings</button> <button class="btn" id="sReset">Reset to defaults</button>
       </div>
       <div class="card"><h3>Manager PIN (Backend)</h3>
@@ -199,7 +202,8 @@
       if (!/^\d{4,8}$/.test(pin)) { alert("Staff PIN must be 4–8 digits"); return; }
       LS.set("pos.settings", { brand: $("#sBrand").value.trim() || "POS", tagline: $("#sTag").value.trim(), taxRate: (Number($("#sTax").value) || 0) / 100,
         discountPct: Number($("#sDisc").value) || 0, discountLabel: $("#sDiscL").value.trim() || "Discount", staffPin: pin,
-        kioskIdleSeconds: Math.max(15, Number($("#sIdle").value) || 90), squareEnabled: $("#sSq").checked });
+        kioskIdleSeconds: Math.max(15, Number($("#sIdle").value) || 90), squareEnabled: $("#sSq").checked,
+        printKitchenOnSend: $("#sPK").checked, autoPrintReceipt: $("#sPR").checked, kioskPrintSlip: $("#sPKi").checked });
       POS.applyBrand(); POS.toast("Saved on this device"); renderSettings();
     };
     $("#sReset").onclick = () => { LS.del("pos.settings"); POS.applyBrand(); renderSettings(); POS.toast("Defaults restored"); };

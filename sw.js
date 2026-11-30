@@ -1,6 +1,6 @@
 /* Service worker: offline app shell + menu.json. Supabase/API calls go to the network
    (the menu is also cached in localStorage by pos-core.js, so it works offline). */
-const VERSION = "pos-v1";
+const VERSION = "pos-v2";
 const SHELL = [
   "./", "index.html", "manifest.json", "menu.json",
   "shared/styles.css", "shared/config.js", "shared/pos-core.js",

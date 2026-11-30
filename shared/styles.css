@@ -17,7 +17,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulat
 .pill{font-size:12px;padding:3px 8px;border-radius:99px;background:var(--panel2);color:var(--muted);font-weight:600}
 .pill.req{background:#4a1f22;color:#ff9a9e}
 /* modal */
-.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal-back{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
 .modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(460px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .modal.wide{width:min(760px,100%)}
 .modal h2{margin:0 0 14px;font-size:22px}
@@ -46,5 +46,30 @@ input.notes,.field input,.field select{background:var(--bg);border:1px solid var
 .tile .hh{font-size:12px;background:#0005;padding:2px 6px;border-radius:6px;margin-left:6px}
 .status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px}
 .status-dot.off{background:var(--yellow)}
-@media print{body *{visibility:hidden}.receipt,.receipt *{visibility:visible}.receipt{position:absolute;left:0;top:0;color:#000;background:#fff}}
+.print-area{display:none}
+.receipt{background:#fff;color:#111;border-radius:12px;padding:16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.receipt .r{display:flex;justify-content:space-between}
+@media print{
+  @page{margin:4mm}
+  html,body{background:#fff!important;color:#000!important;height:auto}
+  html.printing body>*:not(.print-area){display:none!important}
+  html.printing .print-area{display:block!important}
+  .print-area{width:72mm;max-width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:#000}
+  .print-area .receipt{padding:0;border-radius:0}
+  .print-area hr{border:0;border-top:1px dashed #000}
+}
+.chit-h{text-align:center;font-weight:800;letter-spacing:2px}
+.chit-big{text-align:center;font-size:28px;font-weight:900;margin:4px 0}
+.chit-meta{text-align:center}
+.chit-line{font-size:17px;margin:6px 0}
+.chit-mod{font-size:15px;margin-left:12px}
+.chit-note{font-size:15px;font-weight:800;margin-left:12px}
 a.btn{color:var(--text)}
+/* Fallback spacing for older Chromium without flexbox gap (e.g. some Toast tablets) */
+.no-flexgap .topbar>*+*,.no-flexgap .a-top>*+*,.no-flexgap .seg>*+*,.no-flexgap .t-actions>*+*,.no-flexgap .modal-actions>*+*,
+.no-flexgap .qty>*+*,.no-flexgap .line .row>*+*,.no-flexgap .k-cats>*+*,.no-flexgap .picker>*+*,.no-flexgap .filters>*+*,
+.no-flexgap .tabs>*+*,.no-flexgap .c-line .row>*+*,.no-flexgap .olist .o .h>*+*,.no-flexgap .mod-head>*+*{margin-left:8px}
+.no-flexgap .cats>*+*{margin-top:8px}
+.no-flexgap .card>*+*{margin-top:10px}
+/* Bigger touch targets on small/low-dpi tablets */
+@media (pointer:coarse){.btn{min-height:52px}.qty button,.rm{width:44px;height:44px}}

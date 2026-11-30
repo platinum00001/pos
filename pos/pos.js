@@ -126,6 +126,18 @@
     const r = await POS.pickModifiers(item, POS.groupsForItem(l.itemId), { basePrice: l.basePrice, current: l.modifiers, currentNotes: l.notes, okLabel: "Update" });
     if (r) { l.modifiers = r.modifiers; l.notes = r.notes; renderTicket(); }
   };
+  $("#btnPrint").onclick = () => {
+    if (!S.lines.length) { POS.toast("Ticket is empty"); return; }
+    const o = syncOrder(S.order ? S.order.status : "open");
+    if (!o._created && !S.lines.some(l => l.saved)) { /* not saved yet: fine, print uses local data */ }
+    const m = POS.modal(`<h2>Print · Ticket ${esc(o.ticket)}</h2><div class="t-pay" style="grid-template-columns:1fr 1fr;padding:0">
+      <button class="btn" data-p="check" style="min-height:80px">🧾 Guest check</button><button class="btn" data-p="kitchen" style="min-height:80px">👨‍🍳 Kitchen chit (all items)</button></div>
+      <p class="muted" style="font-size:13px">Uses the tablet's print dialog (Android print service / network printer). See docs/SETUP.md for thermal printers.</p>
+      <div class="modal-actions"><button class="btn" data-a="c">Close</button></div>`);
+    m.querySelector("[data-a=c]").onclick = m.close;
+    m.querySelector("[data-p=check]").onclick = () => { m.close(); POS.printHtml(receiptHtml(o, S.lines, `<div style="text-align:center">-- not paid --</div>`)); };
+    m.querySelector("[data-p=kitchen]").onclick = () => { m.close(); POS.printHtml(POS.kitchenChitHtml(o, S.lines)); };
+  };
   $("#btnDisc").onclick = () => { S.discount = !S.discount; renderTicket(); };
   $("#btnClear").onclick = () => {
     if (!S.lines.length) return;
@@ -184,20 +196,17 @@
   };
   $("#btnSend").onclick = async () => {
     if (!S.lines.some(l => !l.saved)) { POS.toast("Nothing new to send"); return; }
+    const fresh = S.lines.filter(l => !l.saved).map(l => Object.assign({}, l));
     const o = await persist("sent");
     POS.toast(`Sent to kitchen · Ticket ${o.ticket}`);
+    if (POS.cfg().printKitchenOnSend) POS.printHtml(POS.kitchenChitHtml(o, fresh));
   };
 
-  function receiptHtml(o, lines, tenderLine) {
-    const c = POS.cfg();
-    return `<div class="receipt"><div style="text-align:center"><b>${esc(c.brand)}</b><br>${esc(c.tagline || "")}<br>Ticket ${esc(o.ticket)} · ${o.order_type === "dine_in" ? "Dine-in" : "Takeout"}<br>${new Date().toLocaleString()}</div><hr>
-      ${lines.map(l => `<div class="r"><span>${l.qty} ${esc(l.name)}</span><span>${money(POS.lineTotal(l))}</span></div>${l.modifiers.map(m => `<div>&nbsp;&nbsp;+ ${esc(m.name)}</div>`).join("")}`).join("")}<hr>
-      <div class="r"><span>Subtotal</span><span>${money(o.subtotal)}</span></div>${o.discount ? `<div class="r"><span>Discount</span><span>-${money(o.discount)}</span></div>` : ""}
-      <div class="r"><span>Tax</span><span>${money(o.tax)}</span></div><div class="r"><b>Total</b><b>${money(o.total)}</b></div>${tenderLine || ""}</div>`;
-  }
+  const receiptHtml = POS.receiptHtml;
   function paidScreen(o, lines, tenderLine) {
     const m = POS.modal(`<h2>✅ Paid · Ticket ${esc(o.ticket)}</h2>${receiptHtml(o, lines, tenderLine)}<div class="modal-actions"><button class="btn" data-a="p">Print</button><button class="btn primary" data-a="n">New order</button></div>`, { sticky: true });
-    m.querySelector("[data-a=p]").onclick = () => window.print();
+    m.querySelector("[data-a=p]").onclick = () => POS.printHtml(receiptHtml(o, lines, tenderLine));
+    if (POS.cfg().autoPrintReceipt) POS.printHtml(receiptHtml(o, lines, tenderLine));
     m.querySelector("[data-a=n]").onclick = () => { m.close(); resetTicket(); };
   }
 

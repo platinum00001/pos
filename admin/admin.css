@@ -1,5 +1,5 @@
 body{user-select:auto;-webkit-user-select:auto}
-.gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.gate{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center}
 .gate-box{width:340px;text-align:center}.gate-box h1{margin-bottom:0}
 .a-top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
 .a-top b{font-size:19px}

@@ -12,5 +12,8 @@ window.POS_CONFIG = {
   squareEnabled: false,      // flip to true after deploying the square-terminal-checkout Edge Function
   squareFunctionName: "square-terminal-checkout",
   kioskHiddenCategories: ["open-items", "bar"],
-  kioskIdleSeconds: 90
+  kioskIdleSeconds: 90,
+  printKitchenOnSend: false, // print a kitchen chit (new items only) every time Send is tapped
+  autoPrintReceipt: false,   // open the print dialog for the receipt as soon as an order is paid
+  kioskPrintSlip: false      // kiosk prints an order-number slip after "Place order"
 };

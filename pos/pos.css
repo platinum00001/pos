@@ -1,4 +1,4 @@
-.lock{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#1f2b38,#0f1720);z-index:40}
+.lock{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#1f2b38,#0f1720);z-index:40}
 .lock-box{width:340px;text-align:center}
 .lock-box h1{margin:0 0 4px;font-size:34px}
 .pin-dots{display:flex;gap:14px;justify-content:center;margin:18px 0}
@@ -48,8 +48,6 @@
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .change{font-size:22px;text-align:center;margin-top:10px;font-weight:700;color:var(--green)}
 .list-row{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;background:var(--panel2);margin-bottom:8px;gap:10px}
-.receipt{background:#fff;color:#111;border-radius:12px;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
-.receipt .r{display:flex;justify-content:space-between}
 .spinner{width:46px;height:46px;border:5px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:14px auto}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (max-width:1100px){.pos{grid-template-columns:150px 1fr 340px}.tiles{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}}
