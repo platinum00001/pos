@@ -12,13 +12,16 @@
 <title>{brand} · POS Launcher</title>
 <link rel="stylesheet" href="shared/styles.css">
 <style>
-  body{display:flex;align-items:center;justify-content:center;min-height:100%;padding:24px}
-  .launch{width:min(980px,100%)}
+  html,body{height:auto;min-height:100%}
+  body{display:flex;padding:24px;padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .launch{width:100%;max-width:980px;margin:auto}
   header{text-align:center;margin-bottom:28px}
   header h1{font-size:44px;margin:0}
   header p{margin:6px 0 0;color:var(--muted)}
   .picker{display:flex;gap:10px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
-  .picker select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:18px;min-width:320px}
+  .picker select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:18px;min-width:320px;min-height:56px}
+  .saved-note{text-align:center;color:var(--muted);margin:-8px 0 18px;font-size:15px}
+  .saved-note button{background:transparent;color:var(--accent);font-weight:700;text-decoration:underline;padding:10px 6px;min-height:44px}
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px 22px;text-align:left;min-height:220px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--text)}
   .card:active{transform:scale(.98)}
@@ -29,7 +32,19 @@
   .remember{display:flex;justify-content:center;gap:8px;margin-top:22px;color:var(--muted);align-items:center}
   .remember input{width:22px;height:22px}
   footer{text-align:center;margin-top:18px;color:var(--muted);font-size:13px}
-  @media (max-width:760px){.cards{grid-template-columns:1fr}}
+  @media (max-width:760px){
+    body{padding:16px}
+    header{margin-bottom:18px}
+    header h1{font-size:32px}
+    .picker select{min-width:0;flex:1 1 200px;width:100%}
+    .picker .btn{flex:1 1 100%;min-height:56px}
+    .cards{grid-template-columns:1fr;gap:12px}
+    .card{min-height:0;padding:16px;display:block;position:relative;padding-left:78px}
+    .card .ico{position:absolute;left:16px;top:16px;font-size:40px}
+    .card b{display:block;font-size:22px;margin-bottom:4px}
+    .card span{font-size:14px}
+    .remember{align-items:flex-start;text-align:left}
+  }
 </style>
 </head>
 <body>
@@ -48,8 +63,9 @@
     <a class="card kiosk" href="kiosk/" data-dest="kiosk/"><div class="ico">🛎️</div><b>Kiosk</b><span>Customer self-order screen with big tiles and cart. Orders go straight to the backend.</span></a>
     <a class="card admin" href="admin/" data-dest="admin/"><div class="ico">⚙️</div><b>Backend</b><span>Edit categories, items, prices and modifier groups. See POS &amp; kiosk orders. Settings.</span></a>
   </div>
+  <div class="saved-note" id="savedNote" hidden>This device opens <b id="savedName"></b> automatically. <button id="forget">Forget choice</button></div>
   <label class="remember"><input type="checkbox" id="remember"> Remember my choice on this device (open it automatically next time)</label>
-  <footer>Add <code>?launcher</code> to the URL to come back to this page when a choice is remembered.</footer>
+  <footer>Tip: with a remembered choice, use the <b>Home</b> button (or add <code>?launcher</code> to the address) to get back to this page.</footer>
 </div>
 <script src="shared/config.js"></script>
 <script src="shared/pos-core.js"></script>
@@ -59,8 +75,14 @@
   const qs = new URLSearchParams(location.search);
   if (saved && !qs.has("launcher")) location.replace(saved);
   const sel = document.getElementById("dest"), rem = document.getElementById("remember");
-  if (saved) { sel.value = saved; rem.checked = true; }
-  rem.onchange = () => { if (!rem.checked) POS.LS.del(KEY); };
+  const NAMES = { "pos/": "POS", "kiosk/": "Kiosk", "admin/": "Backend" };
+  if (saved) {
+    sel.value = saved; rem.checked = true;
+    document.getElementById("savedName").textContent = NAMES[saved] || saved;
+    document.getElementById("savedNote").hidden = false;
+  }
+  document.getElementById("forget").onclick = () => { POS.LS.del(KEY); rem.checked = false; document.getElementById("savedNote").hidden = true; POS.toast("Choice forgotten"); };
+  rem.onchange = () => { if (!rem.checked) { POS.LS.del(KEY); document.getElementById("savedNote").hidden = true; } };
   function go(dest) { if (rem.checked) POS.LS.set(KEY, dest); location.href = dest; }
   document.getElementById("go").onclick = () => go(sel.value);
   document.querySelectorAll("[data-dest]").forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.dest); });

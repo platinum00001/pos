@@ -73,3 +73,32 @@ a.btn{color:var(--text)}
 .no-flexgap .card>*+*{margin-top:10px}
 /* Bigger touch targets on small/low-dpi tablets */
 @media (pointer:coarse){.btn{min-height:52px}.qty button,.rm{width:44px;height:44px}}
+/* ---------- Responsive / phone polish (old-Chrome safe: no inset, no dvh, no :has) ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+.toast{bottom:28px;bottom:calc(28px + env(safe-area-inset-bottom));max-width:92%;text-align:center}
+/* bottom bar that opens the ticket/cart sheet on phones (hidden on tablet/desktop) */
+.sheet-bar{display:none}
+.sheet-close{display:none}
+@media (max-width:760px){
+  .modal-back{padding:8px;align-items:flex-end}
+  .modal{width:100%;max-height:94%;border-radius:18px;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .modal.wide{width:100%}
+  .modal h2{font-size:20px}
+  .modal-actions{flex-wrap:wrap}
+  .modal-actions .btn{flex:1 1 40%;min-width:0;min-height:52px}
+  .mod-opts{grid-template-columns:repeat(2,1fr)}
+  .mod-opt{min-height:56px;padding:10px 8px}
+  .keypad button{height:64px}
+  .tiles{grid-template-columns:repeat(2,1fr);gap:10px}
+  .tile{min-height:92px;font-size:16px;padding:10px}
+  .toast{bottom:96px;bottom:calc(96px + env(safe-area-inset-bottom))}
+  .sheet-bar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;align-items:center;justify-content:space-between;
+    min-height:60px;padding:0 18px;border-radius:16px;background:var(--accent);color:#fff;font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .sheet-bar[hidden]{display:none!important}
+  .sheet-bar .n{background:rgba(0,0,0,.22);border-radius:99px;padding:3px 10px;font-size:14px;margin-left:8px}
+  .sheet-close{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;border-radius:12px;font-size:22px;font-weight:800}
+  .no-flexgap .modal-actions>*+*{margin-left:0}
+  .no-flexgap .modal-actions>*{margin:4px}
+}
+@media (max-height:560px){.keypad button{height:52px}}

@@ -79,7 +79,7 @@ create table if not exists public.pos_settings (
   value text not null
 );
 insert into public.pos_settings(key, value)
-  values ('manager_pin_hash', encode(extensions.digest('1234', 'sha256'), 'hex'))
+  values ('manager_pin_hash', encode(extensions.digest('7171', 'sha256'), 'hex'))
   on conflict (key) do nothing;
 
 alter table public.pos_categories enable row level security;

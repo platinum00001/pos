@@ -13,14 +13,19 @@
     $("#pinErr").textContent = "";
     if (k === "⌫") pin = pin.slice(0, -1); else if (k === "C") pin = ""; else pin += k;
     paintPin();
-    const want = String(POS.cfg().staffPin || "1234");
+    const want = String(POS.cfg().staffPin || "7171");
     if (pin.length >= want.length) {
       if (pin === want) { pin = ""; paintPin(); unlock(); }
-      else { pin = ""; paintPin(); $("#pinErr").textContent = "Wrong PIN"; }
+      else { pin = ""; paintPin(); const e = $("#pinErr"); e.textContent = "Wrong PIN — try again"; e.classList.remove("shake"); void e.offsetWidth; e.classList.add("shake"); if (navigator.vibrate) try { navigator.vibrate(120); } catch (x) {} }
     }
   }
   document.addEventListener("keydown", e => { if (!$("#lock").hidden && /^[0-9]$/.test(e.key)) pinKey(e.key); if (!$("#lock").hidden && e.key === "Backspace") pinKey("⌫"); });
-  function lock() { $("#lock").hidden = false; $("#app").hidden = true; }
+  function lock() { closeSheet(); $("#lock").hidden = false; $("#app").hidden = true; }
+  // ---------- Phone: ticket bottom sheet ----------
+  function openSheet() { $(".ticket").classList.add("open"); }
+  function closeSheet() { $(".ticket").classList.remove("open"); }
+  $("#ticketBar").onclick = openSheet;
+  $("#ticketClose").onclick = closeSheet;
   function unlock() { $("#lock").hidden = true; $("#app").hidden = false; }
   paintPin();
   $("#btnLock").onclick = lock;
@@ -111,6 +116,11 @@
     const empty = !S.lines.length;
     ["#btnHold", "#btnSend", "#btnCash", "#btnCharge"].forEach(s => $(s).disabled = empty);
     $("#heldCount").textContent = LS.get("pos.held", []).length;
+    const n = S.lines.reduce((a, l) => a + l.qty, 0);
+    $("#ticketBar").hidden = empty;
+    $("#tbCount").textContent = n + (n === 1 ? " item" : " items");
+    $("#tbTotal").textContent = money(t.total);
+    if (empty) closeSheet();
   }
 
   $("#btnNote").onclick = () => {

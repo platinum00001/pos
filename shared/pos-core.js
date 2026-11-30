@@ -7,6 +7,12 @@
     del(k) { localStorage.removeItem(k); }
   };
 
+  // One-time migration: devices that saved the old default staff PIN (1234) pick up the new default (7171).
+  (function () {
+    const st = LS.get("pos.settings", null);
+    if (st && String(st.staffPin) === "1234" && !LS.get("pos.pinMigrated7171", false)) { delete st.staffPin; LS.set("pos.settings", st); }
+    try { LS.set("pos.pinMigrated7171", true); } catch (e) {}
+  })();
   function cfg() { return Object.assign({}, window.POS_CONFIG || {}, LS.get("pos.settings", {})); }
   function money(n) { return "$" + (Math.round((Number(n) || 0) * 100) / 100).toFixed(2); }
   function round2(n) { return Math.round((Number(n) || 0) * 100 + Number.EPSILON) / 100; }
@@ -23,7 +29,12 @@
   }
   function sbOn() { const c = cfg(); return !!(c.supabaseUrl && c.supabaseKey); }
   async function sbSelect(table, query) {
-    const r = await fetch(`${cfg().supabaseUrl}/rest/v1/${table}?${query || "select=*"}`, { headers: sbHeaders() });
+    // 8s timeout so a blocked network (e.g. Toast's locked Wi-Fi) falls back to the cached menu instead of hanging
+    const ac = typeof AbortController === "function" ? new AbortController() : null;
+    const tm = ac ? setTimeout(() => ac.abort(), 8000) : null;
+    let r;
+    try { r = await fetch(`${cfg().supabaseUrl}/rest/v1/${table}?${query || "select=*"}`, { headers: sbHeaders(), signal: ac ? ac.signal : undefined }); }
+    finally { if (tm) clearTimeout(tm); }
     if (!r.ok) throw new Error(`${table}: ${r.status} ${await r.text()}`);
     return r.json();
   }

@@ -16,7 +16,7 @@
   .welcome{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#0f3b57,#127b8a);color:#fff;text-align:center;z-index:30;cursor:pointer}
   .welcome h1{font-size:64px;margin:0}.welcome p{font-size:26px;opacity:.9}
   .welcome .start{margin-top:30px;background:#ff6b35;color:#fff;font-size:30px;font-weight:800;padding:26px 60px;border-radius:999px}
-  .k{display:grid;height:100vh;grid-template-columns:1fr 380px;grid-template-rows:auto auto 1fr}
+  .k{display:grid;height:100%;grid-template-columns:1fr 380px;grid-template-rows:auto auto 1fr}
   .k-top{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:14px 22px;background:#0f3b57;color:#fff}
   .k-top h1{margin:0;font-size:28px;flex:1}
   .k-top .btn{background:#ffffff22;border-color:#ffffff33;color:#fff}
@@ -54,6 +54,34 @@
   .done{text-align:center}.done .num{font-size:72px;font-weight:900;color:#ff6b35;margin:10px 0}
   .toast{background:#1c2430;color:#fff}
   @media (max-width:900px){.k{grid-template-columns:1fr 300px}}
+  .cart-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee}
+  .cart-head h2{border:0}
+  .k-items .empty{grid-column:1/-1}
+  @media (min-width:701px){.sheet-bar,.sheet-close{display:none!important}}
+  /* Phone: full-width menu, 2-col tiles, cart as bottom bar + full-screen sheet */
+  @media (max-width:700px){
+    .welcome{padding:24px}
+    .welcome h1{font-size:40px}.welcome p{font-size:20px}
+    .welcome .start{font-size:24px;padding:20px 40px}
+    .k{display:flex;flex-direction:column;height:100%}
+    .k-top{padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
+    .k-top h1{font-size:22px}
+    .k-cats{flex:none;padding:10px 12px;-webkit-overflow-scrolling:touch}
+    .k-cat{padding:10px 18px;font-size:16px;min-height:44px}
+    .k-items{flex:1;min-height:0;padding:12px;padding-bottom:96px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+    .k-items .tiles{grid-template-columns:repeat(2,1fr);gap:10px}
+    .k-items .tile{min-height:110px;font-size:18px;border-radius:16px}
+    .k-items .tile .price{font-size:16px}
+    .cart{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;border-left:0;transform:translateY(105%);transition:transform .22s ease;padding-top:env(safe-area-inset-top)}
+    .cart.open{transform:none}
+    .cart h2{padding:14px 16px}
+    .place{margin:0 12px 12px;margin-bottom:calc(12px + env(safe-area-inset-bottom));min-height:64px;font-size:22px}
+    .c-tot .t{font-size:22px}
+    .sheet-bar{background:#21a366}
+    .sheet-close{background:#f1ece4;color:#1c2430;margin-right:10px}
+    .big-choice button{padding:18px 8px;font-size:18px}
+    .done .num{font-size:56px}
+  }
 </style>
 </head>
 <body>
@@ -65,13 +93,14 @@
 <div class="k">
   <div class="k-top"><h1 data-brand>Syren Harbour</h1><button class="btn" id="startOver">Start over</button></div>
   <div class="k-cats" id="cats"></div>
-  <div class="k-items"><div class="tiles" id="tiles"></div></div>
+  <div class="k-items"><div class="tiles" id="tiles"><div class="empty">Loading menu…</div></div></div>
   <aside class="cart">
-    <h2>Your order</h2>
+    <div class="cart-head"><h2>Your order</h2><button class="sheet-close" id="cartClose" aria-label="Close order">✕</button></div>
     <div class="c-lines" id="lines"></div>
     <div class="c-tot" id="tot"></div>
     <button class="place" id="place" disabled>Place order</button>
   </aside>
+  <button class="sheet-bar" id="cartBar" hidden><span>View order<span class="n" id="cbCount">0</span></span><span id="cbTotal">$0.00</span></button>
 </div>
 <script src="../shared/config.js"></script>
 <script src="../shared/pos-core.js"></script>

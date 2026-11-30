@@ -36,9 +36,9 @@ Plain HTML/CSS/JS (ES2017, no build), older-Chromium fallbacks, no Play Services
 See `docs/SETUP.md` §7 for tips (stay-open behaviour, Toast secure-network caveat) and §8 for printers.
 
 ## Change the PINs
-- **Staff POS PIN (default `1234`)**: Backend → Settings → *Staff POS PIN* (saved on that tablet), or change `staffPin`
+- **Staff POS PIN (default `7171`)**: Backend → Settings → *Staff POS PIN* (saved on that tablet), or change `staffPin`
   in `shared/config.js` for every device.
-- **Manager PIN for Backend (default `1234`)**: Backend → Settings → *Change manager PIN* (stored hashed in Supabase).
+- **Manager PIN for Backend (default `7171`)**: Backend → Settings → *Change manager PIN* (stored hashed in Supabase).
   Change it right away; anyone who knows it can edit the menu and read orders.
 
 ## Edit the menu

@@ -65,7 +65,7 @@
           <button class="btn red sm" id="delCat">Delete category (and its items)</button>
         </div>
         <div class="card"><h3>Items in ${esc(cat.name)} <button class="btn sm" id="addItem">+ Add item</button></h3>
-          <table><thead><tr><th>Name</th><th>Price</th><th>Happy Hr</th><th>Open $</th><th>Active</th><th>Sort</th><th>Modifier groups</th><th></th></tr></thead><tbody>
+          <table class="wide"><thead><tr><th>Name</th><th>Price</th><th>Happy Hr</th><th>Open $</th><th>Active</th><th>Sort</th><th>Modifier groups</th><th></th></tr></thead><tbody>
           ${items.map(i => `<tr data-i="${esc(i.id)}"><td><input type="text" data-f="name" value="${esc(i.name)}"></td>
             <td><input type="number" step="0.01" data-f="price" value="${i.price}"></td>
             <td><input type="number" step="0.01" data-f="happy_hour_price" value="${i.happy_hour_price == null ? "" : i.happy_hour_price}" placeholder="—"></td>

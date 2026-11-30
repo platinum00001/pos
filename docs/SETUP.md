@@ -18,7 +18,7 @@ Everything needed to rebuild, host, and later wrap this POS as an installable An
 
 ## 2. Re-creating the backend from scratch
 1. New Supabase project (or reuse one) → SQL editor → run the files in `supabase/migrations/` in order.
-2. Seed the menu: open `/admin/`, PIN `1234`, *Load bundled menu.json*, *Save menu to Supabase*.
+2. Seed the menu: open `/admin/`, PIN `7171`, *Load bundled menu.json*, *Save menu to Supabase*.
 3. Put the project URL and **publishable/anon** key in `shared/config.js`. Never the service-role key.
 4. Change the manager PIN in Backend → Settings.
 

@@ -17,6 +17,7 @@
   ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, bump, true));
   function reset() {
     document.querySelectorAll(".modal-back").forEach(m => m.remove());
+    $(".cart").classList.remove("open");
     S.lines = []; S.cat = cats[0] && cats[0].id; renderCats(); renderTiles(); renderCart();
     $("#welcome").hidden = false;
   }
@@ -55,7 +56,14 @@
     const t = POS.totals(S.lines, false);
     $("#tot").innerHTML = `<div><span>Subtotal</span><span>${money(t.subtotal)}</span></div><div><span>Tax</span><span>${money(t.tax)}</span></div><div class="t"><span>Total</span><span>${money(t.total)}</span></div>`;
     $("#place").disabled = !S.lines.length;
+    const n = S.lines.reduce((a, l) => a + l.qty, 0);
+    $("#cartBar").hidden = !n;
+    $("#cbCount").textContent = n + (n === 1 ? " item" : " items");
+    $("#cbTotal").textContent = money(t.total);
+    if (!n) $(".cart").classList.remove("open");
   }
+  $("#cartBar").onclick = () => $(".cart").classList.add("open");
+  $("#cartClose").onclick = () => $(".cart").classList.remove("open");
   $("#place").onclick = () => {
     let type = "takeout";
     const m = POS.modal(`<h2>Almost done!</h2>
@@ -69,7 +77,8 @@
       const t = POS.totals(S.lines, false);
       const o = { id: POS.uuid(), ticket: POS.nextTicket("K"), source: "kiosk", order_type: type, status: "sent", price_level: "standard",
         subtotal: t.subtotal, discount: 0, tax: t.tax, total: t.total, customer_name: m.querySelector("#nm").value.trim() || null, notes: "Pay at counter", _created: false };
-      await POS.saveOrder(o, S.lines);
+      try { await POS.saveOrder(o, S.lines); }
+      catch (err) { console.warn(err); e.target.disabled = false; POS.toast("Couldn't place order — please try again or ask staff"); return; }
       m.close();
       const d = POS.modal(`<div class="done"><h2>Thank you${o.customer_name ? ", " + esc(o.customer_name) : ""}!</h2><p>Your order number</p><div class="num">${esc(o.ticket)}</div><p>Total ${money(o.total)} — please pay at the counter.</p><button class="btn green" style="min-width:200px" data-a="ok">Done</button></div>`, { sticky: true });
       if (C.kioskPrintSlip) POS.printHtml(POS.kitchenChitHtml(o, S.lines, "ORDER - PAY AT COUNTER"));

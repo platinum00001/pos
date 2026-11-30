@@ -8,7 +8,7 @@ window.POS_CONFIG = {
   taxRate: 0.07,             // MA meals tax 7% (6.25% state + 0.75% local option) - adjust per town
   discountPct: 10,           // "Community" discount button
   discountLabel: "Community",
-  staffPin: "1234",          // POS lock-screen PIN (change in Backend > Settings or here)
+  staffPin: "7171",          // POS lock-screen PIN (change in Backend > Settings or here)
   squareEnabled: false,      // flip to true after deploying the square-terminal-checkout Edge Function
   squareFunctionName: "square-terminal-checkout",
   kioskHiddenCategories: ["open-items", "bar"],

@@ -38,13 +38,13 @@
     <div class="spacer"></div>
     <button class="btn" id="btnHeld">Held <span id="heldCount" class="pill">0</span></button>
     <button class="btn" id="btnRecent">Recent</button>
-    <a class="btn" href="../?launcher" style="text-decoration:none;display:flex;align-items:center">Home</a>
+    <a class="btn" id="btnHome" href="../?launcher" style="text-decoration:none;display:flex;align-items:center">Home</a>
     <button class="btn red" id="btnLock">Lock</button>
   </header>
   <nav class="cats" id="cats"></nav>
-  <main class="items"><div class="tiles" id="tiles"></div></main>
+  <main class="items"><div class="tiles" id="tiles"><div class="empty">Loading menu…</div></div></main>
   <aside class="ticket">
-    <div class="t-head"><div><b id="ticketNo">New order</b> <span class="pill" id="ticketType">Dine-in</span></div><button class="btn ghost small" id="btnClear">Clear</button></div>
+    <div class="t-head"><div><b id="ticketNo">New order</b> <span class="pill" id="ticketType">Dine-in</span></div><div><button class="btn ghost small" id="btnClear">Clear</button><button class="btn ghost sheet-close" id="ticketClose" aria-label="Close ticket">✕</button></div></div>
     <div class="t-lines" id="lines"></div>
     <div class="t-actions">
       <button class="btn small" id="btnNote" disabled>Note</button>
@@ -60,6 +60,7 @@
       <button class="btn orange charge" id="btnCharge">Charge Square</button>
     </div>
   </aside>
+  <button class="sheet-bar" id="ticketBar" hidden><span>View ticket<span class="n" id="tbCount">0</span></span><span id="tbTotal">$0.00</span></button>
 </div>
 <script src="../shared/config.js"></script>
 <script src="../shared/pos-core.js"></script>

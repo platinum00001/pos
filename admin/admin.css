@@ -33,3 +33,25 @@ td input[type=checkbox],.field input[type=checkbox]{width:22px;height:22px}
 .st-paid{background:#123d2a!important;color:#6ee7a8!important}.st-pending_payment{background:#3d3412!important;color:#f5d36e!important}
 .filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
 .filters select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}
+.gate{overflow:auto;padding:16px}
+.gate-box{width:100%;max-width:360px;margin:auto}
+.gate-box a{display:inline-block;padding:12px}
+.card{min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.a-top{padding-top:calc(10px + env(safe-area-inset-top))}
+.view{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+@media (max-width:900px){
+  .cols,.cols[style]{grid-template-columns:1fr!important}
+}
+@media (max-width:760px){
+  .a-top{gap:8px;padding:8px 10px}
+  .a-top .spacer{display:none}
+  .tabs{order:5;flex:1 1 100%;margin-left:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tabs button{flex:1 0 auto;min-height:44px;white-space:nowrap}
+  #save{flex:1 1 auto;min-height:44px;font-size:14px;padding:8px 10px}
+  .view{padding:10px}
+  .row2{grid-template-columns:1fr 1fr!important}
+  table.wide{min-width:640px}
+  .btn.sm{min-height:44px}
+  .x{width:44px;height:44px}
+  .filters select{min-height:44px;flex:1 1 40%}
+}
