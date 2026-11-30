@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f1720">
+<meta name="theme-color" content="#0a1520">
 <title>{brand} · POS Launcher</title>
 <link rel="stylesheet" href="shared/styles.css">
 <style>
@@ -46,10 +47,12 @@
     .remember{align-items:flex-start;text-align:left}
   }
 </style>
+<!-- Theme: classic (original look) or syren (Syren Harbour brand). Per device: Backend > Settings, launcher toggle, or ?theme=classic|syren -->
+<script>(function(){var t,s={};try{s=JSON.parse(localStorage.getItem("pos.settings")||"{}")||{};var q=/[?&]theme=(classic|syren)/.exec(location.search);if(q){t=q[1];s.theme=t;localStorage.setItem("pos.settings",JSON.stringify(s));}else{t=s.theme;}}catch(e){}if(t!=="classic"&&t!=="syren"){t=(window.POS_DEFAULT_THEME||"syren");}document.documentElement.className+=" theme-"+t;document.write('<link rel="stylesheet" id="themeCss" href="css/theme-'+t+'.css">');})();</script>
 </head>
-<body>
+<body class="launcher-page">
 <div class="launch">
-  <header><h1 data-brand>Syren Harbour</h1><p><span data-tagline></span> · Choose a screen</p></header>
+  <header><span class="brand-logo hero-logo" role="img" aria-label="Syren Harbour"></span><h1 data-brand>Syren Harbour</h1><div class="eyebrow">Woods Hole · Point of Sale</div><div class="rule"></div><p class="sub"><span data-tagline></span> · Choose a screen</p></header>
   <div class="picker">
     <select id="dest" aria-label="Where do you want to go?">
       <option value="pos/">POS — staff register (PIN)</option>
@@ -59,12 +62,13 @@
     <button class="btn orange" id="go" style="min-width:120px;font-size:18px">Go</button>
   </div>
   <div class="cards">
-    <a class="card pos" href="pos/" data-dest="pos/"><div class="ico">🧾</div><b>POS</b><span>Staff register: categories, modifiers, ticket, discounts, cash &amp; Charge Square. PIN-locked.</span></a>
-    <a class="card kiosk" href="kiosk/" data-dest="kiosk/"><div class="ico">🛎️</div><b>Kiosk</b><span>Customer self-order screen with big tiles and cart. Orders go straight to the backend.</span></a>
-    <a class="card admin" href="admin/" data-dest="admin/"><div class="ico">⚙️</div><b>Backend</b><span>Edit categories, items, prices and modifier groups. See POS &amp; kiosk orders. Settings.</span></a>
+    <a class="card pos" href="pos/" data-dest="pos/"><div class="ico"><span class="emo">🧾</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div><b>POS</b><span>Staff register: categories, modifiers, ticket, discounts, cash &amp; Charge Square. PIN-locked.</span><em class="go">Open register →</em></a>
+    <a class="card kiosk" href="kiosk/" data-dest="kiosk/"><div class="ico"><span class="emo">🛎️</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 9V7M10 7h4"/></svg></div><b>Kiosk</b><span>Customer self-order screen with big tiles and cart. Orders go straight to the backend.</span><em class="go">Open kiosk →</em></a>
+    <a class="card admin" href="admin/" data-dest="admin/"><div class="ico"><span class="emo">⚙️</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></div><b>Backend</b><span>Edit categories, items, prices and modifier groups. See POS &amp; kiosk orders. Settings.</span><em class="go">Open backend →</em></a>
   </div>
   <div class="saved-note" id="savedNote" hidden>This device opens <b id="savedName"></b> automatically. <button id="forget">Forget choice</button></div>
   <label class="remember"><input type="checkbox" id="remember"> Remember my choice on this device (open it automatically next time)</label>
+  <div class="theme-toggle" id="themeToggle"><span>Look on this device:</span><span class="seg2"><button data-th="syren">Syren Harbour</button><button data-th="classic">Classic</button></span></div>
   <footer>Tip: with a remembered choice, use the <b>Home</b> button (or add <code>?launcher</code> to the address) to get back to this page.</footer>
 </div>
 <script src="shared/config.js"></script>
@@ -86,6 +90,14 @@
   function go(dest) { if (rem.checked) POS.LS.set(KEY, dest); location.href = dest; }
   document.getElementById("go").onclick = () => go(sel.value);
   document.querySelectorAll("[data-dest]").forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.dest); });
+  // Theme toggle (per device). Same setting as Backend > Settings > Theme.
+  (function () {
+    const cur = POS.theme();
+    document.querySelectorAll("#themeToggle [data-th]").forEach(b => {
+      if (b.dataset.th === cur) b.className = "on";
+      b.onclick = () => { const st = POS.LS.get("pos.settings", {}); st.theme = b.dataset.th; POS.LS.set("pos.settings", st); location.replace(location.pathname + "?launcher"); };
+    });
+  })();
 </script>
 </body>
 </html>

@@ -30,6 +30,29 @@ If the launcher auto-opens a remembered screen, add `?launcher` to the URL to ge
   Share → *Add to Home Screen*. Opens fullscreen, landscape. If Supabase is unreachable the menu comes from the last cached
   copy or the bundled `menu.json`, and orders are kept on the device.
 
+## Themes: Syren Harbour (branded) and Classic
+
+There are two looks, kept in separate files so you can update either one without touching the other:
+
+| Theme | File | What it is |
+|---|---|---|
+| **Syren Harbour** (default) | `css/theme-syren.css` | Navy, brass, ivory and a little berry. Playfair Display + Inter fonts, the Syren logo in the header, launcher, kiosk and receipts. All brand assets are referenced only from this file. |
+| **Classic** | `css/theme-classic.css` | The original SpotOn-style look (dark slate with bright category colors). It loads no brand assets and no web fonts. |
+
+Shared layout lives in `shared/styles.css` and the page CSS. Each theme file only adds rules scoped to `html.theme-syren` or `html.theme-classic`.
+
+**Switching themes (per device, saved in localStorage `pos.settings.theme`):**
+- **Backend → Settings → Theme (this device)**, then **Save device settings**. The page reloads in the new look.
+- On the **launcher**, use the one-tap toggle **Look on this device: Syren Harbour | Classic**.
+- In the URL, add `?theme=classic` or `?theme=syren` (for example `https://platinum00001.github.io/pos/pos/?theme=classic`). The choice is remembered on that device.
+- To change the default for every device, edit `theme:` in `shared/config.js`. The inline script in each page's `<head>` also honors `window.POS_DEFAULT_THEME`.
+
+**Item photos.** Photos show in both themes. To turn them off on one device, uncheck **Backend → Settings → Show item photos on tiles**; tiles then show text only. Open-price items always show a small line icon instead of a photo. A tile whose photo fails to load falls back to plain text.
+
+**Adding or changing a photo.** In Backend → Menu, each item has a **Photo** field. Enter `assets/items/<id>.webp` or any `https://` image URL, then click **Save menu to Supabase**. Photos are stored in `pos_items.image`. To add a new image file, commit a square WebP (about 512 px, under 80 KB) to `assets/items/`. See the recipe in `docs/SETUP.md`, section 9.
+
+The PWA icons and favicon (`icons/`) use the Syren mark in both themes, because a web manifest can't change per theme.
+
 ## Toast tablets (built-in Chrome)
 Plain HTML/CSS/JS (ES2017, no build), older-Chromium fallbacks, no Play Services or install prompt needed. Open
 `https://platinum00001.github.io/pos/pos/` (or `/kiosk/`) in Chrome on the Toast device and add a shortcut/bookmark.

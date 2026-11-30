@@ -138,3 +138,24 @@ Play Services, no install prompt, and no special permissions: only HTTPS access 
   Terminal's built-in printer prints a paper receipt) because the Edge Function sends `skip_receipt_screen: false`; with an itemized
   Square order (`show_itemized_cart`) the receipt lists the items. Kitchen tickets can also come from Square if you later route orders
   to a Square KDS / kitchen printer configured in Square Dashboard (requires the order to be created in Square with fulfillment details).
+
+## 9. Themes, brand assets and item photos
+
+**Theme loading.** An inline script in each page's `<head>` chooses the theme. It checks `?theme=`, then `pos.settings.theme` in localStorage, then `POS_DEFAULT_THEME`, then falls back to `syren`. It adds `theme-<name>` to `<html>` and loads `css/theme-<name>.css`. Both theme files are precached by `sw.js`; bump `VERSION` there when you change them. Item photos are not precached. They load lazily and are cached at runtime in `pos-img-v1` (cache-first).
+
+**Brand palette (Syren theme):** navy `#0a1520` / `#0f1d2b` / `#16293b`, brass `#c9a45c` / `#e3c78c`, ivory `#fbf8f2`, cream `#f7f1e6`, rope `#8a5a35`, coffee `#3b2416`, berry `#a3313b`. Fonts: Playfair Display (display, serif) and Inter (UI, sans), both from Google Fonts.
+
+**Brand files:**
+- `assets/brand/`: logo (160/320 WebP, 320 PNG for receipts) and a 512 medallion.
+- `icons/`: icon-192/512, maskable-192/512, apple-touch-icon, favicon.ico/32/64.
+
+The logo was recreated from the coffee-cup logo photo. Master files are in the "POS Bot" Google Drive folder, under Brand.
+
+**Item photo recipe (to keep new photos matching):**
+1. Generate a square (1:1) image. Use two style references: a real Syren photo on the steel bar (for example the fried chicken sandwich) and a crop of the bar/window background.
+2. Use this prompt: *"Professional restaurant food photograph: {dish, its listed components, and the plate/bowl/basket}, sitting on a brushed stainless-steel bar counter in a bright waterfront restaurant. Match the reference photos exactly in setting and light: softly blurred background (shallow depth of field) with large daylight windows, a dark wood bar rail and an overhead hanging glass rack; natural soft window daylight, gentle reflections on the steel counter; 3/4 eye-level angle about 30 degrees; the dish centered and filling the middle 55 percent of the square frame. Appetizing, realistic, high detail, no text, no logos, no people, no hands."*
+   For drinks, say "bar drink photograph", use an angle of about 20°, and add "no bottles".
+3. Export a 512×512 WebP at quality 80 or lower, under 80 KB. Name it after the item id (`assets/items/<id>.webp`) and keep a 1024 px JPG master in Drive.
+4. Set the item's Photo field in Backend and save to Supabase.
+
+Real photos always beat generated ones. Drop a real photo in with the same crop and size whenever you have one.

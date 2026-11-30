@@ -37,7 +37,7 @@
   const cats = M.categories.filter(c => c.active !== false);
   S.cat = cats[0] && cats[0].id;
   function renderCats() {
-    $("#cats").innerHTML = cats.map(c => `<button class="cat ${c.id === S.cat ? "on" : ""}" style="--c:${esc(c.color)}" data-c="${esc(c.id)}">${esc(c.name)}</button>`).join("");
+    $("#cats").innerHTML = cats.map(c => `<button class="cat ${c.id === S.cat ? "on" : ""}" style="--cat:${esc(c.color)}" data-cat="${esc(c.id)}" data-c="${esc(c.id)}">${esc(c.name)}</button>`).join("");
     $("#cats").querySelectorAll(".cat").forEach(b => b.onclick = () => { S.cat = b.dataset.c; renderCats(); renderTiles(); });
   }
   function renderTiles() {
@@ -45,9 +45,9 @@
     const items = M.items.filter(i => i.category_id === S.cat && i.active !== false);
     $("#tiles").innerHTML = items.map(i => {
       const hasMods = POS.groupsForItem(i.id).length;
-      const p = i.open_price ? "Open $" : money(POS.itemPrice(i, S.level));
+      const p = i.open_price ? "Open price" : money(POS.itemPrice(i, S.level));
       const hh = S.level === "happy_hour" && i.happy_hour_price != null ? `<span class="hh">HH</span>` : "";
-      return `<button class="tile" style="background:${esc(cat.color)}" data-i="${esc(i.id)}">${hasMods ? `<span class="mods">⚙︎</span>` : ""}<span>${esc(i.name)}</span><span class="price">${p}${hh}</span></button>`;
+      return POS.tileHtml(i, cat, p + hh, hasMods ? `<span class="mods">options</span>` : "");
     }).join("") || `<div class="empty">No items in this category</div>`;
     $("#tiles").querySelectorAll(".tile").forEach(b => b.onclick = () => addItem(M.items.find(i => i.id === b.dataset.i)));
   }

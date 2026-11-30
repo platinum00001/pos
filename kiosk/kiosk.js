@@ -24,13 +24,13 @@
   $("#startOver").onclick = () => { if (!S.lines.length || confirm("Start over and clear your order?")) reset(); };
 
   function renderCats() {
-    $("#cats").innerHTML = cats.map(c => `<button class="k-cat ${c.id === S.cat ? "on" : ""}" style="--c:${esc(c.color)}" data-c="${esc(c.id)}">${esc(c.name)}</button>`).join("");
+    $("#cats").innerHTML = cats.map(c => `<button class="k-cat ${c.id === S.cat ? "on" : ""}" style="--cat:${esc(c.color)}" data-cat="${esc(c.id)}" data-c="${esc(c.id)}">${esc(c.name)}</button>`).join("");
     $("#cats").querySelectorAll("button").forEach(b => b.onclick = () => { S.cat = b.dataset.c; renderCats(); renderTiles(); });
   }
   function renderTiles() {
     const cat = cats.find(c => c.id === S.cat); if (!cat) return;
     const items = M.items.filter(i => i.category_id === S.cat && i.active !== false && !i.open_price);
-    $("#tiles").innerHTML = items.map(i => `<button class="tile" style="background:${esc(cat.color)}" data-i="${esc(i.id)}"><span>${esc(i.name)}</span><span class="price">${money(i.price)}${POS.groupsForItem(i.id).length ? " · options" : ""}</span></button>`).join("");
+    $("#tiles").innerHTML = items.map(i => POS.tileHtml(i, cat, money(i.price) + (POS.groupsForItem(i.id).length ? " · options" : ""))).join("");
     $("#tiles").querySelectorAll(".tile").forEach(b => b.onclick = () => add(M.items.find(i => i.id === b.dataset.i)));
   }
   async function add(item) {

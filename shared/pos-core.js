@@ -94,6 +94,38 @@
     return Number(item.price) || 0;
   }
 
+
+  // ---------- Item photos / tiles ----------
+  function imgUrl(src) { if (!src) return ""; return /^(https?:|data:|\/)/.test(src) ? src : ROOT + src; }
+  const GLYPHS = {
+    food: '<path d="M7 3v8a2 2 0 0 0 2 2v8M7 3v5M10 3v5M4 3v5a3 3 0 0 0 3 3"/><path d="M17 3c-1.7 0-3 2.2-3 5s1.3 4 3 4v9"/>',
+    beer: '<path d="M6 8h9v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M15 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/><path d="M6 8a2.5 2.5 0 0 1 2-4 3 3 0 0 1 5 0 2.5 2.5 0 0 1 2 4"/>',
+    wine: '<path d="M8 3h8l-.5 5a3.5 3.5 0 0 1-7 0z"/><path d="M12 11.5V20M8.5 21h7"/>',
+    liquor: '<path d="M5 5h14l-7 8z"/><path d="M12 13v7M8.5 21h7M16 3l-2 4"/>',
+    nabev: '<path d="M6 8h10v8a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M9 3c0 1 1 1 1 2s-1 1-1 2M13 3c0 1 1 1 1 2s-1 1-1 2"/>',
+    retail: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>'
+  };
+  function glyphFor(item) {
+    const k = String(item.id || "") + " " + String(item.name || "").toLowerCase();
+    const g = /beer/.test(k) ? "beer" : /wine/.test(k) ? "wine" : /liquor/.test(k) ? "liquor" : /n-a|n\/a|bev/.test(k) ? "nabev" : /retail/.test(k) ? "retail" : "food";
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + GLYPHS[g] + "</svg>";
+  }
+  // One tile renderer for POS + Kiosk. Photos show when "Show item photos" is on (per device, default on);
+  // a photo that fails to load drops back to the text-only tile.
+  function showPhotos() { return cfg().showPhotos !== false; }
+  function tileHtml(item, cat, priceText, extra) {
+    extra = extra || "";
+    const attrs = `style="--cat:${esc(cat.color)}" data-cat="${esc(cat.id)}" data-i="${esc(item.id)}"`;
+    const src = item.image && showPhotos() ? imgUrl(item.image) : "";
+    const body = `<span class="t-body"><span class="nm">${esc(item.name)}</span><span class="price">${priceText}</span></span>`;
+    if (src) return `<button class="tile photo" ${attrs}>${extra}<img src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.className='tile';this.parentNode.removeChild(this)">${body}</button>`;
+    if (item.open_price) return `<button class="tile glyph" ${attrs}>${extra}<span class="t-body">${glyphFor(item)}<span class="nm">${esc(item.name)}</span><span class="price">${priceText}</span></span></button>`;
+    return `<button class="tile" ${attrs}>${extra}${body}</button>`;
+  }
+  function theme() { return /\btheme-classic\b/.test(document.documentElement.className) ? "classic" : "syren"; }
+  const LOGO = "assets/brand/syren-logo-320.png";
+  try { if (theme() === "syren") (new Image()).src = ROOT + LOGO; } catch (e) {} // warm the cache so the receipt logo is ready before print
+
   // ---------- Pricing ----------
   function lineUnit(line) { return round2(line.basePrice + (line.modifiers || []).reduce((s, m) => s + (Number(m.price) || 0), 0)); }
   function lineTotal(line) { return round2(lineUnit(line) * line.qty); }
@@ -267,11 +299,11 @@
   }
   function receiptHtml(order, lines, tenderLines) {
     const c = cfg();
-    return `<div class="receipt"><div style="text-align:center"><b style="font-size:1.2em">${esc(c.brand)}</b><br>${esc(c.tagline || "")}<br>Ticket ${esc(order.ticket || "")} · ${order.order_type === "dine_in" ? "Dine-in" : "Takeout"}<br>${fmtTime()}</div><hr>
+    return `<div class="receipt"><div style="text-align:center">${theme() === "syren" ? `<img class="r-logo" src="${ROOT + LOGO}" alt="" onerror="this.style.display='none'">` : ""}<b class="r-brand" style="font-size:1.2em">${esc(c.brand)}</b><br>${esc(c.tagline || "")}<br>Ticket ${esc(order.ticket || "")} · ${order.order_type === "dine_in" ? "Dine-in" : "Takeout"}<br>${fmtTime()}</div><hr>
       ${lines.map(l => `<div class="r"><span>${l.qty} ${esc(l.name)}</span><span>${money(lineTotal(l))}</span></div>${(l.modifiers || []).map(m => `<div>&nbsp;&nbsp;+ ${esc(m.name)}${m.price ? " " + money(m.price) : ""}</div>`).join("")}${l.notes ? `<div>&nbsp;&nbsp;"${esc(l.notes)}"</div>` : ""}`).join("")}<hr>
       <div class="r"><span>Subtotal</span><span>${money(order.subtotal)}</span></div>${order.discount ? `<div class="r"><span>Discount</span><span>-${money(order.discount)}</span></div>` : ""}
       <div class="r"><span>Tax</span><span>${money(order.tax)}</span></div><div class="r"><b>Total</b><b>${money(order.total)}</b></div>${tenderLines || ""}
-      <hr><div style="text-align:center">Thank you!</div></div>`;
+      <hr><div style="text-align:center">${theme() === "syren" ? "Thank you — see you at the harbour!<br>syrenharbour.com" : "Thank you!"}</div></div>`;
   }
 
   function applyBrand() {
@@ -290,7 +322,7 @@
   }
   document.addEventListener("DOMContentLoaded", function () { applyBrand(); detectFlexGap(); });
 
-  window.POS = { ROOT, LS, cfg, money, round2, uuid, esc, el, modal, toast, keypad, pickModifiers, applyBrand,
+  window.POS = { ROOT, LS, imgUrl, tileHtml, glyphFor, theme, showPhotos, cfg, money, round2, uuid, esc, el, modal, toast, keypad, pickModifiers, applyBrand,
     sbOn, sbSelect, sbInsert, rpc, loadMenu, fetchBundledMenu, normalizeMenu, get menu() { return MENU; }, get menuSource() { return MENU_SOURCE; },
     groupsForItem, itemPrice, printHtml, kitchenChitHtml, receiptHtml, lineUnit, lineTotal, totals, nextTicket, saveOrder, finalizeOrder, saveLocalOrder, squareCall };
 })();

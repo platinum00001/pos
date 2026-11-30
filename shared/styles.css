@@ -102,3 +102,30 @@ body{overflow-x:hidden}
   .no-flexgap .modal-actions>*{margin:4px}
 }
 @media (max-height:560px){.keypad button{height:52px}}
+/* ---------- Item tiles (both themes). Colors/fonts come from css/theme-*.css ---------- */
+.tile{background:var(--c,var(--panel2))}
+.tile .t-body{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.tile:not(.photo) .t-body{min-height:84px}
+.tile.photo{padding:0;overflow:hidden;min-height:168px;justify-content:flex-end;background:#0c1926}
+.tile.photo img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile.photo:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c);z-index:2}
+.tile.photo:after{content:"";position:absolute;left:0;right:0;bottom:0;height:64%;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.88) 0,rgba(0,0,0,.55) 48%,rgba(0,0,0,0) 100%)}
+.tile.photo .t-body{position:relative;z-index:2;padding:10px 12px 11px;display:block}
+.tile.photo .nm,.tile.photo .price{display:block;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.tile.photo .price{margin-top:3px}
+.tile.photo .mods{z-index:3;background:rgba(0,0,0,.55);border-radius:99px;padding:2px 8px}
+.tile.glyph{align-items:center;text-align:center;justify-content:center}
+.tile.glyph .t-body{align-items:center;justify-content:center}
+.tile.glyph svg{width:38px;height:38px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 8px;display:block}
+@media (max-width:760px){.tile.photo{min-height:150px}}
+/* brand-only bits are hidden unless a theme turns them on */
+.brand-logo,.r-logo{display:none}
+.cat,.k-cat,.tile{--c:var(--cat)}
+.tile .t-body{flex:1}
+/* launcher theme toggle (both themes) */
+.theme-toggle{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;color:var(--muted);font-size:14px;flex-wrap:wrap}
+.theme-toggle .seg2{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel)}
+.theme-toggle .seg2 button{background:transparent;color:var(--muted);padding:8px 16px;border-radius:999px;font-weight:600;min-height:40px}
+.theme-toggle .seg2 button.on{background:var(--accent);color:#fff}
+.no-flexgap .theme-toggle>*+*{margin-left:8px}
+.tile.photo .t-body{flex:0 0 auto;height:auto;margin-top:auto}

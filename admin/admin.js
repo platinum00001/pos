@@ -65,8 +65,8 @@
           <button class="btn red sm" id="delCat">Delete category (and its items)</button>
         </div>
         <div class="card"><h3>Items in ${esc(cat.name)} <button class="btn sm" id="addItem">+ Add item</button></h3>
-          <table class="wide"><thead><tr><th>Name</th><th>Price</th><th>Happy Hr</th><th>Open $</th><th>Active</th><th>Sort</th><th>Modifier groups</th><th></th></tr></thead><tbody>
-          ${items.map(i => `<tr data-i="${esc(i.id)}"><td><input type="text" data-f="name" value="${esc(i.name)}"></td>
+          <table class="wide"><thead><tr><th>Photo</th><th>Name</th><th>Price</th><th>Happy Hr</th><th>Open $</th><th>Active</th><th>Sort</th><th>Modifier groups</th><th></th></tr></thead><tbody>
+          ${items.map(i => `<tr data-i="${esc(i.id)}"><td class="ph"><span class="thumb">${i.image ? `<img src="${esc(POS.imgUrl(i.image))}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span><input type="text" data-f="image" value="${esc(i.image || "")}" placeholder="assets/items/${esc(i.id)}.webp or https://…" title="Photo path (relative to the site) or full image URL. Leave blank for a text-only tile."></td><td><input type="text" data-f="name" value="${esc(i.name)}"></td>
             <td><input type="number" step="0.01" data-f="price" value="${i.price}"></td>
             <td><input type="number" step="0.01" data-f="happy_hour_price" value="${i.happy_hour_price == null ? "" : i.happy_hour_price}" placeholder="—"></td>
             <td><input type="checkbox" data-f="open_price" ${i.open_price ? "checked" : ""}></td>
@@ -101,6 +101,7 @@
         const f = inp.dataset.f;
         it[f] = inp.type === "checkbox" ? inp.checked : (inp.type === "number" ? (inp.value === "" ? null : Number(inp.value)) : inp.value);
         if (f === "price" && it.price == null) it.price = 0;
+        if (f === "image") { it.image = String(inp.value || "").trim() || null; const th = tr.querySelector(".thumb"); th.innerHTML = it.image ? `<img src="${esc(POS.imgUrl(it.image))}" alt="" onerror="this.remove()">` : ""; }
         markDirty();
       });
       tr.querySelector("[data-a=del]").onclick = () => { if (!confirm(`Delete ${it.name}?`)) return; W.items = W.items.filter(i => i !== it); W.item_modifier_groups = W.item_modifier_groups.filter(x => x.item_id !== it.id); markDirty(); renderMenu(); };
@@ -189,6 +190,8 @@
         <div class="row2"><label class="field">Auto-print kitchen chit on Send<input id="sPK" type="checkbox" ${c.printKitchenOnSend ? "checked" : ""}></label>
         <label class="field">Auto-print receipt when paid<input id="sPR" type="checkbox" ${c.autoPrintReceipt ? "checked" : ""}></label></div>
         <label class="field">Kiosk: print order slip after placing order<input id="sPKi" type="checkbox" ${c.kioskPrintSlip ? "checked" : ""}></label>
+        <div class="row2"><label class="field">Theme (this device)<select id="sTheme"><option value="syren" ${POS.theme() === "syren" ? "selected" : ""}>Syren Harbour (branded)</option><option value="classic" ${POS.theme() === "classic" ? "selected" : ""}>Classic (original look)</option></select></label>
+        <label class="field">Show item photos on tiles<input id="sPhotos" type="checkbox" ${c.showPhotos !== false ? "checked" : ""}></label></div>
         <button class="btn green" id="sSave">Save device settings</button> <button class="btn" id="sReset">Reset to defaults</button>
       </div>
       <div class="card"><h3>Manager PIN (Backend)</h3>
@@ -203,10 +206,12 @@
       LS.set("pos.settings", { brand: $("#sBrand").value.trim() || "POS", tagline: $("#sTag").value.trim(), taxRate: (Number($("#sTax").value) || 0) / 100,
         discountPct: Number($("#sDisc").value) || 0, discountLabel: $("#sDiscL").value.trim() || "Discount", staffPin: pin,
         kioskIdleSeconds: Math.max(15, Number($("#sIdle").value) || 90), squareEnabled: $("#sSq").checked,
-        printKitchenOnSend: $("#sPK").checked, autoPrintReceipt: $("#sPR").checked, kioskPrintSlip: $("#sPKi").checked });
+        printKitchenOnSend: $("#sPK").checked, autoPrintReceipt: $("#sPR").checked, kioskPrintSlip: $("#sPKi").checked,
+        theme: $("#sTheme").value, showPhotos: $("#sPhotos").checked });
+      if ($("#sTheme").value !== POS.theme()) { location.reload(); return; }
       POS.applyBrand(); POS.toast("Saved on this device"); renderSettings();
     };
-    $("#sReset").onclick = () => { LS.del("pos.settings"); POS.applyBrand(); renderSettings(); POS.toast("Defaults restored"); };
+    $("#sReset").onclick = () => { const was = POS.theme(); LS.del("pos.settings"); if (was !== "syren") { location.reload(); return; } POS.applyBrand(); renderSettings(); POS.toast("Defaults restored"); };
     $("#mPin").onclick = async () => {
       const n1 = await POS.keypad("New manager PIN", { mode: "pin" }); if (!n1) return;
       const n2 = await POS.keypad("Repeat new PIN", { mode: "pin" }); if (n1 !== n2) { alert("PINs don't match"); return; }

@@ -1,0 +1,278 @@
+/* ======================================================================
+   Syren Harbour theme  ·  css/theme-syren.css
+   Nautical luxury: ink navy, brass, rope brown, ivory, berry accents.
+   Loaded INSTEAD of theme-classic.css when theme = "syren" (default).
+   Every rule is scoped under html.theme-syren, and this is the only file
+   that references brand assets (logo) and web fonts. Edit freely; the
+   classic look (shared/styles.css + page CSS + theme-classic.css) is untouched.
+   ====================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap");
+
+/* ---- shared tokens + components ---- */
+html.theme-syren{--bg:#0a1520;--panel:#0f1d2b;--panel2:#16293b;--line:#24394f;--text:#f5eee2;--muted:#9aabbb;
+  --accent:#c9a45c;--accent2:#e3c78c;--accent-ink:#1b1408;
+  --brass:#c9a45c;--rope:#8a5a35;--coffee:#3b2416;--cream:#f7f1e6;--ivory:#fbf8f2;--berry:#a3313b;--ink:#0e1b2a;
+  --green:#2e8a6a;--blue:#2c5d86;--red:#a8363d;--yellow:#d9ae5c;--radius:16px;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --shadow:0 1px 2px rgba(0,0,0,.28),0 10px 26px rgba(0,0,0,.30);}
+html.theme-syren,html.theme-syren body{font-family:var(--sans);background:var(--bg);letter-spacing:.1px}
+html.theme-syren h1,html.theme-syren h2,html.theme-syren h3,html.theme-syren .serif{font-family:var(--serif);font-weight:600;letter-spacing:.3px}
+html.theme-syren .brand-logo{display:block;background:#f7f1e6 url(../assets/brand/syren-logo-320.webp) center/cover no-repeat;border-radius:50%;box-shadow:0 0 0 1px rgba(201,164,92,.55),0 6px 18px rgba(0,0,0,.35)}
+html.theme-syren .btn{background:linear-gradient(180deg,#1a2f44,#14263a);border:1px solid #2a4158;border-radius:12px;font-weight:600;color:var(--text)}
+html.theme-syren .btn.primary{background:linear-gradient(180deg,#3a74a3,#2b5a80);border-color:#3f7cad;color:#fff}
+html.theme-syren .btn.green{background:linear-gradient(180deg,#36997b,#287a60);border-color:#38a281;color:#fff}
+html.theme-syren .btn.red{background:transparent;border-color:#6e2e33;color:#f0a9ad}
+html.theme-syren .btn.orange,html.theme-syren .btn.on{background:linear-gradient(180deg,#e4c57f,#c39a4d);border-color:#d6b265;color:var(--accent-ink);text-shadow:0 1px 0 rgba(255,255,255,.25)}
+html.theme-syren .btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+html.theme-syren .pill{background:#1b3045;color:var(--accent2)}
+html.theme-syren .pill.req{background:#3d1a1e;color:#f2a7ab}
+html.theme-syren .modal-back{background:rgba(4,9,15,.72)}
+html.theme-syren .modal{background:linear-gradient(180deg,#132538,#0e1c2a);border:1px solid #2b425a;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+html.theme-syren .modal h2{font-family:var(--serif);font-weight:600;font-size:24px}
+html.theme-syren .mod-opt{background:#15283a;border:1.5px solid #2a4058;border-radius:14px}
+html.theme-syren .mod-opt.on{border-color:var(--accent);background:rgba(201,164,92,.14);color:var(--accent2)}
+html.theme-syren input.notes,html.theme-syren .field input,html.theme-syren .field select{background:#0b1724;border-color:#2a4058}
+html.theme-syren .kp-display{font-family:var(--serif);background:#0b1724;border:1px solid #22364b;color:var(--accent2)}
+html.theme-syren .keypad button{background:linear-gradient(180deg,#1c3249,#15273a);border:1px solid #2a4058;font-family:var(--serif);font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,.28)}
+html.theme-syren .keypad button:active{background:var(--accent);color:var(--accent-ink)}
+html.theme-syren .toast{background:rgba(10,21,32,.95);border:1px solid rgba(201,164,92,.6);color:var(--text);box-shadow:var(--shadow)}
+html.theme-syren .status-dot{background:#46c08f}
+html.theme-syren .status-dot.off{background:var(--yellow)}
+html.theme-syren .tile{background:linear-gradient(180deg,#19304a,#13253a);border:1px solid #263d55;border-top:3px solid var(--c,var(--accent));
+  box-shadow:var(--shadow);color:var(--text);font-weight:600;overflow:hidden}
+html.theme-syren .tile:active{filter:brightness(1.08)}
+html.theme-syren .tile .nm{font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.18}
+html.theme-syren .tile .price{color:var(--accent2);font-weight:700;font-size:15px;opacity:1;font-family:var(--sans)}
+html.theme-syren .tile .mods{color:var(--accent2);opacity:1}
+html.theme-syren .tile .hh{background:var(--berry);color:#fff}
+html.theme-syren .tile.photo{padding:0;min-height:170px;justify-content:flex-end;background:#0c1926;border:1px solid #22384f;border-top:0}
+html.theme-syren .tile.photo img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+html.theme-syren .tile.photo:hover img{transform:scale(1.04)}
+html.theme-syren .tile.photo:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c,var(--accent));z-index:2;opacity:.95}
+html.theme-syren .tile.photo:after{content:"";position:absolute;left:0;right:0;bottom:0;height:64%;z-index:1;
+  background:linear-gradient(to top,rgba(5,11,18,.94) 0,rgba(5,11,18,.62) 48%,rgba(5,11,18,0) 100%)}
+html.theme-syren .tile.photo .t-body{position:relative;z-index:2;padding:10px 12px 11px;display:block}
+html.theme-syren .tile.photo .nm{display:block;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+html.theme-syren .tile.photo .price{display:block;margin-top:3px;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+html.theme-syren .tile.photo .mods{z-index:3;top:9px;right:9px;background:rgba(8,16,25,.72);border:1px solid rgba(201,164,92,.5);border-radius:99px;padding:2px 8px;font-size:12px}
+html.theme-syren .tile .t-body{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+html.theme-syren .tile:not(.photo) .t-body{min-height:84px}
+html.theme-syren .tile.glyph{align-items:center;text-align:center;justify-content:center}
+html.theme-syren .tile.glyph .t-body{align-items:center;justify-content:center}
+html.theme-syren .tile.glyph svg{width:40px;height:40px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 8px;display:block}
+html.theme-syren .tile.glyph .price{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+@media (max-width:760px){html.theme-syren .tile.photo{min-height:150px}
+html.theme-syren .tile .nm{font-size:15.5px}
+html.theme-syren .sheet-bar{background:linear-gradient(180deg,#e4c57f,#c39a4d);color:var(--accent-ink)}}
+html.theme-syren .r-logo{display:block!important;margin:0 auto 4px;width:30mm;height:30mm;filter:grayscale(1) contrast(1.15)}
+html.theme-syren .r-brand{font-family:Georgia,"Times New Roman",serif;font-size:1.35em;letter-spacing:2px;text-transform:uppercase}
+html.theme-syren [data-cat="starters"]{--c:#b5603f}
+html.theme-syren [data-cat="appetizers"]{--c:#c29143}
+html.theme-syren [data-cat="soup"]{--c:#8f9c63}
+html.theme-syren [data-cat="salad"]{--c:#5d8c62}
+html.theme-syren [data-cat="sandwiches"]{--c:#3f6f92}
+html.theme-syren [data-cat="wraps"]{--c:#2f7f7a}
+html.theme-syren [data-cat="specialties"]{--c:#7f3b55}
+html.theme-syren [data-cat="sides"]{--c:#a57c4a}
+html.theme-syren [data-cat="kids"]{--c:#c4706a}
+html.theme-syren [data-cat="desserts"]{--c:#9b4d5c}
+html.theme-syren [data-cat="beverages"]{--c:#6e4a33}
+html.theme-syren [data-cat="bar"]{--c:#3a5683}
+html.theme-syren [data-cat="open-items"]{--c:#62717f}
+/* ---- POS ---- */
+html.theme-syren .lock{background:radial-gradient(900px 500px at 50% 0,#1b3550 0,rgba(27,53,80,0) 70%),linear-gradient(180deg,#0c1824,#08111a)}
+html.theme-syren .lock-logo{margin:0 auto 14px;width:132px;height:132px}
+html.theme-syren .lock-box h1{font-size:36px;font-weight:600;color:var(--ivory)}
+html.theme-syren .lock-sub{margin:2px 0 0;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent2)}
+html.theme-syren .lock-label{margin:14px 0 0;color:var(--muted);font-size:15px}
+html.theme-syren .pin-dots i{border-color:#4a5f75}
+html.theme-syren .pin-dots i.f{background:var(--accent);border-color:var(--accent);box-shadow:0 0 10px rgba(201,164,92,.5)}
+html.theme-syren .home-link{color:var(--muted);text-decoration:none}
+html.theme-syren .topbar{background:linear-gradient(180deg,#0f2032,#0c1a29);border-bottom:1px solid rgba(201,164,92,.35);box-shadow:0 4px 18px rgba(0,0,0,.25);position:relative;z-index:3}
+html.theme-syren .top-logo{width:44px;height:44px;flex:none}
+html.theme-syren .topbar .brand b{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--ivory);letter-spacing:.4px}
+html.theme-syren .topbar .brand span{color:var(--muted)}
+html.theme-syren .seg{background:#0a1520;border-color:#24394f}
+html.theme-syren .seg button{color:var(--muted)}
+html.theme-syren .seg button.on{background:linear-gradient(180deg,#e4c57f,#c39a4d);color:var(--accent-ink)}
+html.theme-syren #priceLevel button.on[data-v=happy_hour]{background:linear-gradient(180deg,#b8424c,#932b34);color:#fff}
+html.theme-syren .cats{background:#0c1926;border-right:1px solid #1f3247}
+html.theme-syren .cat{background:transparent;border:1px solid #20354b;border-left:4px solid var(--c);color:#d9d2c5;font-weight:600;letter-spacing:.2px;transition:background .15s}
+html.theme-syren .cat.on{background:linear-gradient(90deg,rgba(201,164,92,.20),rgba(201,164,92,.04));border-color:rgba(201,164,92,.55);border-left-color:var(--c);color:var(--accent2)}
+html.theme-syren .items{background:radial-gradient(800px 400px at 50% -10%,#14283c 0,rgba(20,40,60,0) 70%)}
+html.theme-syren .ticket{background:linear-gradient(180deg,#0f1e2d,#0c1824);border-left:1px solid #1f3247}
+html.theme-syren .t-head{border-bottom:1px solid #1f3247}
+html.theme-syren .t-head b{font-family:var(--serif);font-size:19px;font-weight:600}
+html.theme-syren .line{background:#13253a;border:1.5px solid #1f3449}
+html.theme-syren .line.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(201,164,92,.15)}
+html.theme-syren .line .amt{color:var(--accent2)}
+html.theme-syren .line .sub.note{color:var(--accent2)}
+html.theme-syren .line .sent{color:#58c79c}
+html.theme-syren .qty button{background:#0b1724;border:1px solid #22364b}
+html.theme-syren .rm{background:transparent;border:1px solid #5a2a2f;color:#f0a9ad}
+html.theme-syren .t-actions,html.theme-syren .t-totals{border-top:1px solid #1f3247}
+html.theme-syren .t-totals .tot{font-family:var(--serif);font-weight:600;font-size:28px;color:var(--ivory)}
+html.theme-syren .t-totals .disc{color:#58c79c}
+html.theme-syren .t-pay .charge{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:.4px;box-shadow:0 8px 22px rgba(201,164,92,.25)}
+html.theme-syren .pay-total{font-family:var(--serif);font-weight:600;color:var(--accent2)}
+html.theme-syren .change{color:#58c79c}
+html.theme-syren .list-row{background:#13253a;border:1px solid #1f3449}
+html.theme-syren .spinner{border-color:#24394f;border-top-color:var(--accent)}
+@media (max-width:760px){html.theme-syren .top-logo{width:36px;height:36px}
+html.theme-syren .topbar .brand{flex:1 1 60%;min-width:0}
+html.theme-syren .cat{border:1px solid #20354b;border-bottom:3px solid var(--c)}
+html.theme-syren .cat.on{border-color:rgba(201,164,92,.55);border-bottom-color:var(--c)}
+html.theme-syren .lock-logo{width:104px;height:104px}}
+/* ---- Backend ---- */
+html.theme-syren .gate{background:radial-gradient(900px 500px at 50% 0,#1b3550 0,rgba(27,53,80,0) 70%),linear-gradient(180deg,#0c1824,#08111a)}
+html.theme-syren .gate-box h1{font-size:34px;color:var(--ivory)}
+html.theme-syren .a-top{background:linear-gradient(180deg,#0f2032,#0c1a29);border-bottom:1px solid rgba(201,164,92,.35)}
+html.theme-syren .a-top b{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--ivory)}
+html.theme-syren .tabs button{border-radius:10px 10px 0 0;border-bottom:2px solid transparent}
+html.theme-syren .tabs button.on{background:transparent;color:var(--accent2);border-bottom-color:var(--accent)}
+html.theme-syren .card{background:linear-gradient(180deg,#122336,#0e1c2a);border:1px solid #22384f;border-radius:16px;box-shadow:var(--shadow)}
+html.theme-syren .card h3{font-family:var(--serif);font-weight:600}
+html.theme-syren .ci.on{border-color:var(--accent)!important}
+html.theme-syren td.ph{min-width:190px;white-space:nowrap}
+html.theme-syren td.ph .thumb{display:inline-block;width:44px;height:44px;border-radius:10px;overflow:hidden;vertical-align:middle;margin-right:8px;background:#0b1724;border:1px solid #2a4058}
+html.theme-syren td.ph .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+html.theme-syren td.ph input{width:130px;vertical-align:middle;font-size:13px}
+html.theme-syren .src-pos{background:rgba(201,164,92,.16)!important;color:var(--accent2)!important}
+/* ---- Kiosk ---- */
+html.theme-syren body.kiosk-page{background:#f6f0e5;color:#14202d}
+html.theme-syren body.kiosk-page .welcome{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:30;cursor:pointer;color:#fbf8f2;
+    background:radial-gradient(900px 520px at 50% 18%,rgba(201,164,92,.20) 0,rgba(201,164,92,0) 60%),linear-gradient(170deg,#10243a 0,#0a1520 100%)}
+html.theme-syren body.kiosk-page .welcome .w-logo{width:220px;height:220px;margin-bottom:22px}
+html.theme-syren body.kiosk-page .welcome h1{font-family:var(--serif);font-weight:600;font-size:64px;margin:0;letter-spacing:1px}
+html.theme-syren body.kiosk-page .welcome .w-tag{font-size:15px;letter-spacing:4px;text-transform:uppercase;color:#e3c78c;margin:10px 0 0}
+html.theme-syren body.kiosk-page .welcome p{font-size:24px;opacity:.88;margin:18px 0 0}
+html.theme-syren body.kiosk-page .welcome .start{margin-top:34px;background:linear-gradient(180deg,#e4c57f,#c39a4d);color:#1b1408;font-size:26px;font-weight:700;padding:22px 58px;border-radius:999px;box-shadow:0 12px 30px rgba(201,164,92,.3);letter-spacing:.5px}
+html.theme-syren body.kiosk-page .k{display:grid;height:100%;grid-template-columns:1fr 390px;grid-template-rows:auto auto 1fr}
+html.theme-syren body.kiosk-page .k-top{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:12px 22px;background:linear-gradient(180deg,#10233a,#0b1828);color:#fbf8f2;border-bottom:2px solid #c9a45c}
+html.theme-syren body.kiosk-page .k-top .k-logo{width:48px;height:48px;flex:none}
+html.theme-syren body.kiosk-page .k-top h1{margin:0;font-size:28px;flex:1;font-family:var(--serif);font-weight:600;letter-spacing:.5px}
+html.theme-syren body.kiosk-page .k-top .btn{background:transparent;border-color:rgba(227,199,140,.5);color:#e3c78c}
+html.theme-syren body.kiosk-page .k-cats{grid-column:1;display:flex;gap:10px;overflow-x:auto;padding:14px 18px;background:#fbf8f2;border-bottom:1px solid #e6dccb}
+html.theme-syren body.kiosk-page .k-cat{white-space:nowrap;padding:13px 22px;border-radius:999px;background:#f1e9db;color:#2a3442;font-weight:600;font-size:17px;border:1.5px solid #e2d6c1}
+html.theme-syren body.kiosk-page .k-cat.on{background:#0e1b2a;color:#e3c78c;border-color:#0e1b2a;box-shadow:inset 0 -3px 0 var(--c)}
+html.theme-syren body.kiosk-page .k-items{grid-column:1;overflow:auto;padding:18px}
+html.theme-syren body.kiosk-page .k-items .tiles{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+html.theme-syren body.kiosk-page .k-items .tile{min-height:150px;font-size:22px;border-radius:20px}
+html.theme-syren body.kiosk-page .k-items .tile.photo{min-height:230px;box-shadow:0 2px 4px rgba(20,32,45,.10),0 14px 30px rgba(20,32,45,.16)}
+html.theme-syren body.kiosk-page .k-items .tile .nm{font-size:21px}
+html.theme-syren body.kiosk-page .k-items .tile .price{font-size:18px}
+html.theme-syren body.kiosk-page .k-items .tile:not(.photo){background:#fff;color:#14202d;border:1px solid #e6dccb;border-top:3px solid var(--c);box-shadow:0 6px 18px rgba(20,32,45,.08)}
+html.theme-syren body.kiosk-page .k-items .tile:not(.photo) .price{color:#8a5a35}
+html.theme-syren body.kiosk-page .cart{grid-column:2;grid-row:2/4;background:#fffdf9;border-left:1px solid #e6dccb;display:flex;flex-direction:column;min-height:0}
+html.theme-syren body.kiosk-page .cart h2{margin:0;padding:18px;border-bottom:1px solid #eee5d6;font-family:var(--serif);font-weight:600}
+html.theme-syren body.kiosk-page .c-lines{flex:1;overflow:auto;padding:10px}
+html.theme-syren body.kiosk-page .c-line{padding:12px;border-radius:14px;background:#f6f0e5;margin-bottom:8px;border:1px solid #ece2d0}
+html.theme-syren body.kiosk-page .c-line .row{display:flex;align-items:center;gap:8px}
+html.theme-syren body.kiosk-page .c-line .nm{flex:1;font-weight:600;font-size:18px}
+html.theme-syren body.kiosk-page .c-line .sub{color:#6b7684;font-size:14px}
+html.theme-syren body.kiosk-page .c-line .qty button{width:42px;height:42px;border-radius:12px;background:#fff;border:1px solid #e2d6c1;font-size:22px;font-weight:700;color:#14202d}
+html.theme-syren body.kiosk-page .c-line .qty b{display:inline-block;min-width:26px;text-align:center;font-size:18px}
+html.theme-syren body.kiosk-page .c-line .rm{background:#fff;border:1px solid #ecc9cb;color:#a3313b}
+html.theme-syren body.kiosk-page .c-tot{padding:14px 18px;border-top:1px solid #eee5d6}
+html.theme-syren body.kiosk-page .c-tot div{display:flex;justify-content:space-between;color:#6b7684;padding:2px 0}
+html.theme-syren body.kiosk-page .c-tot .t{font-size:28px;font-weight:600;color:#14202d;font-family:var(--serif)}
+html.theme-syren body.kiosk-page .place{margin:0 14px 14px;min-height:76px;font-size:24px;border-radius:18px;background:linear-gradient(180deg,#14304a,#0b1828);color:#e3c78c;font-weight:700;letter-spacing:.5px;box-shadow:0 10px 24px rgba(14,27,42,.25)}
+html.theme-syren body.kiosk-page .place:disabled{opacity:.35}
+html.theme-syren body.kiosk-page .empty{color:#8a94a3;text-align:center;margin-top:50px;font-size:18px}
+html.theme-syren body.kiosk-page .modal{background:#fffdf9;color:#14202d;border-color:#e6dccb}
+html.theme-syren body.kiosk-page .modal h2{color:#14202d}
+html.theme-syren body.kiosk-page .mod-opt{background:#f6f0e5;border-color:#e2d6c1;color:#14202d}
+html.theme-syren body.kiosk-page .mod-opt.on{background:#fbf1dc;border-color:#c9a45c;color:#14202d}
+html.theme-syren body.kiosk-page .mod-opt small{color:#6b7684}
+html.theme-syren body.kiosk-page input.notes,html.theme-syren body.kiosk-page .field input{background:#f6f0e5;color:#14202d;border-color:#e2d6c1}
+html.theme-syren body.kiosk-page .pill{background:#efe6d6;color:#6b4a2e}
+html.theme-syren body.kiosk-page .btn{background:#f1e9db;border-color:#e2d6c1;color:#14202d}
+html.theme-syren body.kiosk-page .btn.primary{background:linear-gradient(180deg,#14304a,#0b1828);border-color:#0b1828;color:#e3c78c}
+html.theme-syren body.kiosk-page .btn.green{background:linear-gradient(180deg,#36997b,#287a60);color:#fff}
+html.theme-syren body.kiosk-page .big-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+html.theme-syren body.kiosk-page .big-choice button{padding:24px;font-size:22px;font-weight:700;border-radius:16px;background:#f6f0e5;border:2px solid #e2d6c1;color:#14202d}
+html.theme-syren body.kiosk-page .big-choice button.on{border-color:#c9a45c;background:#fbf1dc}
+html.theme-syren body.kiosk-page .done{text-align:center}
+html.theme-syren body.kiosk-page .done .num{font-size:72px;font-weight:700;color:#8a5a35;margin:10px 0;font-family:var(--serif)}
+html.theme-syren body.kiosk-page .toast{background:#0e1b2a;color:#fbf8f2}
+@media (max-width:900px){html.theme-syren body.kiosk-page .k{grid-template-columns:1fr 310px}}
+html.theme-syren body.kiosk-page .cart-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee5d6}
+html.theme-syren body.kiosk-page .cart-head h2{border:0}
+html.theme-syren body.kiosk-page .k-items .empty{grid-column:1/-1}
+@media (min-width:701px){html.theme-syren body.kiosk-page .sheet-bar,html.theme-syren body.kiosk-page .sheet-close{display:none!important}}
+@media (max-width:700px){html.theme-syren body.kiosk-page .welcome{padding:24px}
+html.theme-syren body.kiosk-page .welcome .w-logo{width:160px;height:160px}
+html.theme-syren body.kiosk-page .welcome h1{font-size:40px}
+html.theme-syren body.kiosk-page .welcome p{font-size:19px}
+html.theme-syren body.kiosk-page .welcome .start{font-size:22px;padding:18px 40px}
+html.theme-syren body.kiosk-page .k{display:flex;flex-direction:column;height:100%}
+html.theme-syren body.kiosk-page .k-top{padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
+html.theme-syren body.kiosk-page .k-top .k-logo{width:38px;height:38px}
+html.theme-syren body.kiosk-page .k-top h1{font-size:22px}
+html.theme-syren body.kiosk-page .k-cats{flex:none;padding:10px 12px;-webkit-overflow-scrolling:touch}
+html.theme-syren body.kiosk-page .k-cat{padding:10px 18px;font-size:15px;min-height:44px}
+html.theme-syren body.kiosk-page .k-items{flex:1;min-height:0;padding:12px;padding-bottom:96px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+html.theme-syren body.kiosk-page .k-items .tiles{grid-template-columns:repeat(2,1fr);gap:10px}
+html.theme-syren body.kiosk-page .k-items .tile{min-height:110px;font-size:18px;border-radius:16px}
+html.theme-syren body.kiosk-page .k-items .tile.photo{min-height:170px}
+html.theme-syren body.kiosk-page .k-items .tile .nm{font-size:16px}
+html.theme-syren body.kiosk-page .k-items .tile .price{font-size:15px}
+html.theme-syren body.kiosk-page .cart{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;border-left:0;transform:translateY(105%);transition:transform .22s ease;padding-top:env(safe-area-inset-top)}
+html.theme-syren body.kiosk-page .cart.open{transform:none}
+html.theme-syren body.kiosk-page .cart h2{padding:14px 16px}
+html.theme-syren body.kiosk-page .place{margin:0 12px 12px;margin-bottom:calc(12px + env(safe-area-inset-bottom));min-height:64px;font-size:21px}
+html.theme-syren body.kiosk-page .c-tot .t{font-size:23px}
+html.theme-syren body.kiosk-page .sheet-bar{background:linear-gradient(180deg,#14304a,#0b1828);color:#e3c78c}
+html.theme-syren body.kiosk-page .sheet-close{background:#f1e9db;color:#14202d;margin-right:10px}
+html.theme-syren body.kiosk-page .big-choice button{padding:18px 8px;font-size:18px}
+html.theme-syren body.kiosk-page .done .num{font-size:56px}}
+/* ---- Launcher ---- */
+html.theme-syren body.launcher-page{min-height:100%}
+html.theme-syren body.launcher-page{display:flex;padding:24px;padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom));
+    background:radial-gradient(1100px 560px at 50% -8%,rgba(201,164,92,.16) 0,rgba(201,164,92,0) 60%),linear-gradient(180deg,#0d1b2b 0,#08111a 100%);background-attachment:fixed}
+html.theme-syren body.launcher-page .launch{width:100%;max-width:1000px;margin:auto}
+html.theme-syren body.launcher-page header{text-align:center;margin-bottom:26px}
+html.theme-syren body.launcher-page .hero-logo{width:150px;height:150px;margin:0 auto 16px}
+html.theme-syren body.launcher-page header h1{font-size:50px;margin:0;font-weight:600;color:var(--ivory);letter-spacing:1px}
+html.theme-syren body.launcher-page .eyebrow{margin:8px 0 0;color:var(--accent2);font-size:13px;letter-spacing:4px;text-transform:uppercase}
+html.theme-syren body.launcher-page .rule{width:120px;height:1px;margin:16px auto 0;background:linear-gradient(90deg,rgba(201,164,92,0),var(--accent),rgba(201,164,92,0))}
+html.theme-syren body.launcher-page header p.sub{margin:12px 0 0;color:var(--muted)}
+html.theme-syren body.launcher-page .picker{display:flex;gap:10px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
+html.theme-syren body.launcher-page .picker select{background:#0f1d2b;color:var(--text);border:1px solid #2a4158;border-radius:12px;padding:14px;font-size:18px;min-width:340px;min-height:56px}
+html.theme-syren body.launcher-page .saved-note{text-align:center;color:var(--muted);margin:-8px 0 18px;font-size:15px}
+html.theme-syren body.launcher-page .saved-note button{background:transparent;color:var(--accent2);font-weight:700;text-decoration:underline;padding:10px 6px;min-height:44px}
+html.theme-syren body.launcher-page .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+html.theme-syren body.launcher-page .card{position:relative;background:linear-gradient(180deg,#132538,#0e1c2a);border:1px solid #243a51;border-radius:22px;padding:28px 24px;text-align:left;min-height:230px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--text);box-shadow:var(--shadow);overflow:hidden}
+html.theme-syren body.launcher-page .card:before{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;background:linear-gradient(90deg,rgba(201,164,92,0),var(--accent),rgba(201,164,92,0))}
+html.theme-syren body.launcher-page .card:active{transform:scale(.98)}
+html.theme-syren body.launcher-page .card .ico{width:54px;height:54px;border-radius:50%;border:1px solid rgba(201,164,92,.55);display:flex;align-items:center;justify-content:center;background:rgba(201,164,92,.08)}
+html.theme-syren body.launcher-page .card .ico svg{width:28px;height:28px;stroke:var(--accent2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html.theme-syren body.launcher-page .card b{font-size:28px;font-family:var(--serif);font-weight:600;color:var(--ivory)}
+html.theme-syren body.launcher-page .card span{color:var(--muted);line-height:1.45}
+html.theme-syren body.launcher-page .card .go{font-style:normal;margin-top:auto;color:var(--accent2);font-weight:600;font-size:15px;letter-spacing:.5px}
+html.theme-syren body.launcher-page .remember{display:flex;justify-content:center;gap:8px;margin-top:22px;color:var(--muted);align-items:center}
+html.theme-syren body.launcher-page .remember input{width:22px;height:22px;accent-color:#c9a45c}
+html.theme-syren body.launcher-page footer{text-align:center;margin-top:18px;color:#6f8396;font-size:13px}
+html.theme-syren body.launcher-page footer code{color:var(--accent2)}
+@media (max-width:760px){html.theme-syren body.launcher-page{padding:16px}
+html.theme-syren body.launcher-page header{margin-bottom:18px}
+html.theme-syren body.launcher-page .hero-logo{width:104px;height:104px;margin-bottom:10px}
+html.theme-syren body.launcher-page header h1{font-size:34px}
+html.theme-syren body.launcher-page .picker select{min-width:0;flex:1 1 200px;width:100%}
+html.theme-syren body.launcher-page .picker .btn{flex:1 1 100%;min-height:56px}
+html.theme-syren body.launcher-page .cards{grid-template-columns:1fr;gap:12px}
+html.theme-syren body.launcher-page .card{min-height:0;padding:16px;display:block;position:relative;padding-left:84px}
+html.theme-syren body.launcher-page .card .ico{position:absolute;left:16px;top:16px;width:50px;height:50px}
+html.theme-syren body.launcher-page .card b{display:block;font-size:22px;margin-bottom:4px}
+html.theme-syren body.launcher-page .card span{font-size:14px}
+html.theme-syren body.launcher-page .card .go{display:none}
+html.theme-syren body.launcher-page .remember{align-items:flex-start;text-align:left}}
+html.theme-syren body.launcher-page .ico .emo{display:none}
+html.theme-syren body.launcher-page .ico svg{display:block}
+html.theme-syren body.launcher-page .picker select{background:#0f1d2b}
+html.theme-syren .theme-toggle .seg2{background:#0f1d2b;border-color:#2a4158}
+html.theme-syren .theme-toggle .seg2 button.on{background:linear-gradient(180deg,#e4c57f,#c39a4d);color:#1b1408}
+html.theme-syren .tile.photo .t-body{flex:0 0 auto;height:auto;margin-top:auto}
+html.theme-syren .a-top .brand-logo{width:36px;height:36px;flex:0 0 36px;margin-right:10px}
+html.theme-syren .gate-box .brand-logo{width:96px;height:96px;margin:0 auto 12px}

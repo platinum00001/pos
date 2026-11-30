@@ -1,0 +1,17 @@
+/* ======================================================================
+   Classic theme  ·  css/theme-classic.css
+   The original SpotOn-style look (dark slate + bright category colors).
+   The look itself lives in shared/styles.css + page CSS; this file only
+   hides Syren-only markup and tunes the photo tiles for classic.
+   No brand assets or web fonts are referenced here.
+   ====================================================================== */
+html.theme-classic .eyebrow,
+html.theme-classic .rule,
+html.theme-classic .card .go,
+html.theme-classic .ico svg,
+html.theme-classic .w-tag,
+html.theme-classic .lock-sub{display:none}
+html.theme-classic .lock-label{color:var(--muted);margin:0}
+html.theme-classic .tile.photo{border-radius:var(--radius)}
+html.theme-classic .tile.photo .nm{font-size:16px;font-weight:700}
+html.theme-classic .tile.glyph .price{font-size:14px}

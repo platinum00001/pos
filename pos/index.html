@@ -2,23 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="../icons/icon-192.png">
+<link rel="icon" href="../icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
 <link rel="manifest" href="../manifest.json">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f1720">
+<meta name="theme-color" content="#0a1520">
 <title>{brand} · POS</title>
 <link rel="stylesheet" href="../shared/styles.css">
 <link rel="stylesheet" href="pos.css">
+<!-- Theme: classic (original look) or syren (Syren Harbour brand). Per device: Backend > Settings, launcher toggle, or ?theme=classic|syren -->
+<script>(function(){var t,s={};try{s=JSON.parse(localStorage.getItem("pos.settings")||"{}")||{};var q=/[?&]theme=(classic|syren)/.exec(location.search);if(q){t=q[1];s.theme=t;localStorage.setItem("pos.settings",JSON.stringify(s));}else{t=s.theme;}}catch(e){}if(t!=="classic"&&t!=="syren"){t=(window.POS_DEFAULT_THEME||"syren");}document.documentElement.className+=" theme-"+t;document.write('<link rel="stylesheet" id="themeCss" href="../css/theme-'+t+'.css">');})();</script>
 </head>
 <body>
 <!-- Lock screen -->
 <div id="lock" class="lock">
   <div class="lock-box">
+    <span class="brand-logo lock-logo" role="img" aria-label="Syren Harbour"></span>
     <h1 data-brand>Syren Harbour</h1>
-    <p class="muted">Enter staff PIN</p>
+    <p class="muted lock-sub"><span data-tagline></span></p><p class="lock-label">Enter staff PIN</p>
     <div class="pin-dots" id="pinDots"></div>
     <div class="keypad" id="pinPad"></div>
     <div class="pin-err" id="pinErr"></div>
@@ -28,7 +32,7 @@
 
 <div id="app" class="pos" hidden>
   <header class="topbar">
-    <div class="brand"><b data-brand>Syren Harbour</b><span class="muted" id="menuSrc"></span></div>
+    <span class="brand-logo top-logo" role="img" aria-label="Syren Harbour"></span><div class="brand"><b data-brand>Syren Harbour</b><span class="muted" id="menuSrc"></span></div>
     <div class="seg" id="orderType">
       <button data-v="dine_in" class="on">Dine-in</button><button data-v="takeout">Takeout</button>
     </div>

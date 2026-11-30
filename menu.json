@@ -101,7 +101,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 0,
-   "active": true
+   "active": true,
+   "image": "assets/items/beef-empanadas.webp"
   },
   {
    "id": "chicken-empanadas",
@@ -111,7 +112,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 1,
-   "active": true
+   "active": true,
+   "image": "assets/items/chicken-empanadas.webp"
   },
   {
    "id": "jerk-chicken-egg-rolls",
@@ -121,7 +123,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 2,
-   "active": true
+   "active": true,
+   "image": "assets/items/jerk-chicken-egg-rolls.webp"
   },
   {
    "id": "popcorn-chicken",
@@ -131,7 +134,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 3,
-   "active": true
+   "active": true,
+   "image": "assets/items/popcorn-chicken.webp"
   },
   {
    "id": "popcorn-shrimp",
@@ -141,7 +145,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 4,
-   "active": true
+   "active": true,
+   "image": "assets/items/popcorn-shrimp.webp"
   },
   {
    "id": "tenders",
@@ -151,7 +156,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 5,
-   "active": true
+   "active": true,
+   "image": "assets/items/tenders.webp"
   },
   {
    "id": "wings-6pc",
@@ -161,7 +167,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 6,
-   "active": true
+   "active": true,
+   "image": "assets/items/wings-6pc.webp"
   },
   {
    "id": "wings-12pc",
@@ -171,7 +178,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 7,
-   "active": true
+   "active": true,
+   "image": "assets/items/wings-12pc.webp"
   },
   {
    "id": "cheese-sticks",
@@ -181,7 +189,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 0,
-   "active": true
+   "active": true,
+   "image": "assets/items/cheese-sticks.webp"
   },
   {
    "id": "clam-chowder-cup",
@@ -191,7 +200,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 0,
-   "active": true
+   "active": true,
+   "image": "assets/items/clam-chowder-cup.webp"
   },
   {
    "id": "clam-chowder-bowl",
@@ -201,7 +211,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 1,
-   "active": true
+   "active": true,
+   "image": "assets/items/clam-chowder-bowl.webp"
   },
   {
    "id": "scallion-crouton-salad",
@@ -211,7 +222,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 0,
-   "active": true
+   "active": true,
+   "image": "assets/items/scallion-crouton-salad.webp"
   },
   {
    "id": "fried-chicken-sandwich",
@@ -221,7 +233,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 0,
-   "active": true
+   "active": true,
+   "image": "assets/items/fried-chicken-sandwich.webp"
   },
   {
    "id": "grilled-chicken-club",
@@ -231,7 +244,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 1,
-   "active": true
+   "active": true,
+   "image": "assets/items/grilled-chicken-club.webp"
   },
   {
    "id": "steak-burger",
@@ -241,7 +255,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 2,
-   "active": true
+   "active": true,
+   "image": "assets/items/steak-burger.webp"
   },
   {
    "id": "grilled-chicken-cesar-wrap",
@@ -251,7 +266,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 0,
-   "active": true
+   "active": true,
+   "image": "assets/items/grilled-chicken-cesar-wrap.webp"
   },
   {
    "id": "jerk-chicken-cesar-wrap",
@@ -261,7 +277,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 1,
-   "active": true
+   "active": true,
+   "image": "assets/items/jerk-chicken-cesar-wrap.webp"
   },
   {
    "id": "shrimp-cesar-wrap",
@@ -271,7 +288,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 2,
-   "active": true
+   "active": true,
+   "image": "assets/items/shrimp-cesar-wrap.webp"
   },
   {
    "id": "chicken-milanesa",
@@ -281,7 +299,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 0,
-   "active": true
+   "active": true,
+   "image": "assets/items/chicken-milanesa.webp"
   },
   {
    "id": "jerk-chicken-dinner",
@@ -291,7 +310,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 1,
-   "active": true
+   "active": true,
+   "image": "assets/items/jerk-chicken-dinner.webp"
   },
   {
    "id": "mojo-criollo-shrimp",
@@ -301,7 +321,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 2,
-   "active": true
+   "active": true,
+   "image": "assets/items/mojo-criollo-shrimp.webp"
   },
   {
    "id": "porchetta-pernil",
@@ -311,7 +332,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 3,
-   "active": true
+   "active": true,
+   "image": "assets/items/porchetta-pernil.webp"
   },
   {
    "id": "shrimp-milanesa",
@@ -321,7 +343,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 4,
-   "active": true
+   "active": true,
+   "image": "assets/items/shrimp-milanesa.webp"
   },
   {
    "id": "brussels-sprouts",
@@ -331,7 +354,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 0,
-   "active": true
+   "active": true,
+   "image": "assets/items/brussels-sprouts.webp"
   },
   {
    "id": "french-fries",
@@ -341,7 +365,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 1,
-   "active": true
+   "active": true,
+   "image": "assets/items/french-fries.webp"
   },
   {
    "id": "green-beans",
@@ -351,7 +376,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 2,
-   "active": true
+   "active": true,
+   "image": "assets/items/green-beans.webp"
   },
   {
    "id": "rice-n-peas",
@@ -361,7 +387,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 3,
-   "active": true
+   "active": true,
+   "image": "assets/items/rice-n-peas.webp"
   },
   {
    "id": "steamed-cabbage",
@@ -371,7 +398,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 4,
-   "active": true
+   "active": true,
+   "image": "assets/items/steamed-cabbage.webp"
   },
   {
    "id": "sweet-plantain",
@@ -381,7 +409,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 5,
-   "active": true
+   "active": true,
+   "image": "assets/items/sweet-plantain.webp"
   },
   {
    "id": "yellow-rice",
@@ -391,7 +420,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 6,
-   "active": true
+   "active": true,
+   "image": "assets/items/yellow-rice.webp"
   },
   {
    "id": "yucca-fries",
@@ -401,7 +431,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 7,
-   "active": true
+   "active": true,
+   "image": "assets/items/yucca-fries.webp"
   },
   {
    "id": "kids-chicken-tenders",
@@ -411,7 +442,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 0,
-   "active": true
+   "active": true,
+   "image": "assets/items/kids-chicken-tenders.webp"
   },
   {
    "id": "carrot-cake",
@@ -421,7 +453,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 0,
-   "active": true
+   "active": true,
+   "image": "assets/items/carrot-cake.webp"
   },
   {
    "id": "coffee",
@@ -431,7 +464,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 0,
-   "active": true
+   "active": true,
+   "image": "assets/items/coffee.webp"
   },
   {
    "id": "well-vodka",
@@ -441,7 +475,8 @@
    "happy_hour_price": 4,
    "open_price": false,
    "sort": 0,
-   "active": true
+   "active": true,
+   "image": "assets/items/well-vodka.webp"
   },
   {
    "id": "well-gin",
@@ -451,7 +486,8 @@
    "happy_hour_price": 4,
    "open_price": false,
    "sort": 1,
-   "active": true
+   "active": true,
+   "image": "assets/items/well-gin.webp"
   },
   {
    "id": "well-rum",
@@ -461,7 +497,8 @@
    "happy_hour_price": 4,
    "open_price": false,
    "sort": 2,
-   "active": true
+   "active": true,
+   "image": "assets/items/well-rum.webp"
   },
   {
    "id": "well-tequila",
@@ -471,7 +508,8 @@
    "happy_hour_price": 4,
    "open_price": false,
    "sort": 3,
-   "active": true
+   "active": true,
+   "image": "assets/items/well-tequila.webp"
   },
   {
    "id": "well-whiskey",
@@ -481,7 +519,8 @@
    "happy_hour_price": 4,
    "open_price": false,
    "sort": 4,
-   "active": true
+   "active": true,
+   "image": "assets/items/well-whiskey.webp"
   },
   {
    "id": "well-scotch",
@@ -491,7 +530,8 @@
    "happy_hour_price": 4,
    "open_price": false,
    "sort": 5,
-   "active": true
+   "active": true,
+   "image": "assets/items/well-scotch.webp"
   },
   {
    "id": "peach-schnapps",
@@ -501,7 +541,8 @@
    "happy_hour_price": 4,
    "open_price": false,
    "sort": 6,
-   "active": true
+   "active": true,
+   "image": "assets/items/peach-schnapps.webp"
   },
   {
    "id": "hennessy",
@@ -511,7 +552,8 @@
    "happy_hour_price": 9,
    "open_price": false,
    "sort": 7,
-   "active": true
+   "active": true,
+   "image": "assets/items/hennessy.webp"
   },
   {
    "id": "baileys",
@@ -521,7 +563,8 @@
    "happy_hour_price": 9,
    "open_price": false,
    "sort": 8,
-   "active": true
+   "active": true,
+   "image": "assets/items/baileys.webp"
   },
   {
    "id": "pineapple-upside-down",
@@ -531,7 +574,8 @@
    "happy_hour_price": 9,
    "open_price": false,
    "sort": 9,
-   "active": true
+   "active": true,
+   "image": "assets/items/pineapple-upside-down.webp"
   },
   {
    "id": "btl-cabernet",
@@ -541,7 +585,8 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 10,
-   "active": true
+   "active": true,
+   "image": "assets/items/btl-cabernet.webp"
   },
   {
    "id": "open-food",
