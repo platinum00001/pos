@@ -36,8 +36,8 @@
 .qty button{width:38px;height:38px;border-radius:10px;background:var(--bg);font-size:20px;font-weight:700}
 .qty b{min-width:22px;text-align:center}
 .rm{width:38px;height:38px;border-radius:10px;background:#3a1d20;color:#ff9a9e;font-size:18px}
-.t-actions{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}
-.t-actions .btn{flex:1}
+.t-actions{display:flex;flex-wrap:wrap;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}
+.t-actions .btn{flex:1 1 16%;min-width:56px}
 .t-totals{padding:8px 14px;border-top:1px solid var(--line)}
 .t-totals div{display:flex;justify-content:space-between;padding:2px 0;color:var(--muted)}
 .t-totals .tot{color:var(--text);font-size:24px;font-weight:800;padding-top:6px}

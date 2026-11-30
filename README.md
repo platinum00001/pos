@@ -19,10 +19,11 @@ If the launcher auto-opens a remembered screen, add `?launcher` to the URL to ge
 - **POS:** category column, color-coded item tiles, modifier popups (required/optional, min/max, price add-ons, item notes),
   ticket with qty +/−, modify, notes, remove; Dine-in/Takeout; **Standard / Happy Hour** price levels; open-price items
   (Open Food/Beer/Wine/Liquor/N/A Bev/Retail prompt for a price); 10% Community discount; 7% MA meals tax; **Hold / Recall**,
-  **Send** (saves the ticket as *sent*), **Cash** (quick-cash buttons + change), **Charge Square**; **Print** guest check, kitchen chit
-  and receipt (80 mm-friendly browser print, optional auto-print on Send/Pay); Lock button.
+  **Send** (saves the ticket as *sent*), **Cash** (quick-cash buttons + change), **Charge Square**; **Print / Share** (and **Reprint**)
+  for a customer receipt or kitchen ticket as a PDF — share sheet, system print dialog, or download — sized for 80 mm thermal paper
+  (also fine on letter). A prompt appears after Pay and after Send (per-device Settings); Lock button.
 - **Kiosk:** welcome screen, big tiles, same categories/modifiers (Bar + Open Items hidden), cart, Eat here/Take out + name,
-  **Place order** → saved with `source = kiosk`, status *sent*, "pay at counter"; resets after 90 s idle.
+  **Place order** → saved with `source = kiosk`, status *sent*, "pay at counter", with a receipt share/download on the thank-you screen; resets after 90 s idle.
 - **Backend:** add/edit/delete categories (name, color, order, visible), items (price, happy-hour price, open price, active, sort,
   attached modifier groups), modifier groups and options; **Save menu to Supabase**; download/import `menu.json`;
   **Orders** list (POS + kiosk, filter by source, paid totals); device **Settings**; change manager PIN.

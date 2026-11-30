@@ -111,22 +111,62 @@ Play Services, no install prompt, and no special permissions: only HTTPS access 
 - Chrome version: check it at `chrome://version` on the device. Anything Chrome 61+ should work; Chrome 80+ is ideal.
 
 ## 8. Printing (receipts and kitchen tickets)
-**What works now (browser print, Toast-Chrome friendly)**
-- POS ticket → **Print** → *Guest check* (unpaid check) or *Kitchen chit* (all items, big ticket number, modifiers, `** notes **`).
-- After payment: **Print** on the Paid screen prints the receipt.
-- Backend → Settings (per device): *Auto-print kitchen chit on Send* (prints only the newly sent items), *Auto-print receipt when
-  paid*, *Kiosk: print order slip*.
-- Printing uses `window.print()` with a print-only layout sized for 80 mm (72 mm printable) thermal paper; on letter paper it
-  just prints in the top-left. Chrome shows the Android print dialog, so the printer must be reachable by Android's print service:
-  - Network (Wi-Fi/Ethernet) printers that support IPP/Mopria work with the built-in *Default Print Service*.
-  - Epson TM / Star thermal printers: install the vendor's Android print-service plugin (Epson "TM Print Assistant"/ePOS Print
-    Service, Star "Star Print Service"). **On Toast-managed devices you can't install these**, so either use a printer the default
-    service already sees, print from a separate Android tablet/phone, or use the Square/Terminal receipt path below.
-  - Browsers can't print silently; staff tap *Print* in the dialog each time (Chrome kiosk-printing flags exist on desktop Chrome
-    only, not Android).
-- Toast's own receipt/kitchen printers are paired to the Toast app and are not available to Chrome.
+
+**What works now (PDF share + system print, Toast-Chrome friendly)**
+
+The app builds a real PDF for each ticket, sized for 80 mm thermal paper (72 mm printable area). The same file also prints fine on letter paper (it sits in the top-left). There are two documents:
+
+- **Customer receipt** — logo (Syren theme only), store name, address, ticket number, time, dine-in/takeout, items and modifiers, subtotal, discount, tax, tip, total, and payment method (cash/change, card, Square).
+- **Kitchen ticket** — large ticket number, table/name, dine-in or takeout, items with modifiers and `** notes **`, no prices, large type.
+
+**When the prompt appears**
+
+- After **Cash**, **Charge Square** (including the “mark paid” stub), or **Send** to kitchen, a Print / Share prompt is shown (per-device, on by default).
+- Buttons: *Print / Share receipt*, *Print / Share kitchen ticket*, *Print (system dialog)*, *Download PDF*, *Skip* (after payment this is *Skip — New order*; on the kiosk it is *Done*).
+- **Print** on the ticket and **Reprint** (current ticket, or the last sent/paid ticket if the ticket is empty) open the same prompt.
+- The kiosk thank-you screen offers receipt share/download after *Place order*.
+- Backend → Settings (this device only):
+  - *Prompt to print / share after payment*
+  - *Prompt to print / share on Send*
+  - *Default document* (receipt or kitchen ticket — this is the highlighted button, and what system print / download use)
+  - *Auto-print kitchen chit on Send* and *Auto-print receipt when paid* — these only fire when the matching prompt is turned **off**, so two dialogs don’t stack
+  - *Kiosk: also auto-print an order slip* after placing an order (in addition to the thank-you share buttons)
+
+**Share, print, and download — what each button does**
+
+1. **Print / Share receipt** or **Print / Share kitchen ticket** (tap required — the share sheet cannot open by itself):
+   - If the browser supports sharing files (`navigator.canShare({ files })`), the native share sheet opens with the PDF. Pick a printer app, AirPrint, email, Messages, etc.
+   - If share isn’t available, or sharing fails (except when you cancel the sheet), the **system print dialog** opens (`window.print()` of a print-styled 80 mm layout).
+   - If that also fails, the PDF is **downloaded**.
+2. **Print (system dialog)** always opens the browser/OS print dialog for the default document.
+3. **Download PDF** saves the default document (receipt or kitchen ticket, per Settings) as a `.pdf` you can open and share later.
+
+**Device-side setup (do this once on each phone or tablet)**
+
+Phone, tablet, and the POS computer must be on the **same Wi-Fi** as the printer (guest networks that isolate devices will not work).
+
+- **Android (personal phone or tablet):**
+  1. Install your printer’s **Print Service** plugin or brand app from the Play Store, then enable it under Settings → Connected devices → Connection preferences → Printing (wording varies by phone). Common options:
+     - **Mopria Print Service** or the built-in **Default Print Service** — works with most IPP/Mopria/Wi-Fi printers.
+     - **Epson** — Epson iPrint and/or *Epson Print Enabler* / TM Print Assistant / ePOS Print Service (for TM thermal printers).
+     - **Star** — Star Print Service / Star Quick PRNT (TSP/mC-Print).
+     - **Brother** — Brother iPrint&Scan / Print Service Plugin.
+  2. Open the plugin or app, wait until it finds the printer, and print a test page.
+  3. In the POS: after Pay or Send, tap **Print / Share receipt** (or kitchen ticket). In the share sheet, choose the printer app, Mopria, or *Print*. You can also use **Print (system dialog)** and pick the same printer, or **Download PDF** and open it in the brand app.
+
+- **iOS (iPhone / iPad):**
+  1. For AirPrint printers: after Pay or Send, tap **Print / Share**, then *Print*, and pick the printer. *Print (system dialog)* also works in Safari.
+  2. If the printer is not AirPrint (some Epson/Star/Brother thermal models), install the brand app (Epson iPrint, Star Quick PRNT, Brother iPrint&Scan). Use **Print / Share** or **Download PDF** and open/share the file in that app.
+  3. Add the POS to the Home Screen (Share → *Add to Home Screen*) if you want it fullscreen; share still works from there.
+
+- **Toast tablet / Toast Chrome:**
+  Toast Guardian usually **blocks installing** Play Store print-service plugins, and Toast’s own receipt/kitchen printers stay paired to the Toast app — Chrome cannot use them. The share sheet may also be missing or limited in Toast’s locked browser.
+  Fallbacks that still work: **Print (system dialog)** if Android’s default print service already sees a network IPP/Mopria printer, and **Download PDF** (then open the file on a phone that *can* reach the printer, or email/AirDrop it). For reliable silent kitchen printing on Toast hardware, use a Square Terminal receipt or a later CloudPRNT / Server Direct Print queue (below).
+
+Browsers cannot print silently in the background. Someone taps a button each time (Chrome kiosk-printing flags exist on desktop Chrome only, not Android).
 
 **Later options**
+
 - **ESC/POS network printers (Epson TM-m30/T88, Star TSP143IV etc.):** silent, instant printing.
   - *Epson ePOS-Print / Server Direct Print* and *Star WebPRNT / CloudPRNT*: the printer itself accepts XML/HTTP jobs. WebPRNT/ePOS
     from the browser need the printer on the same LAN with HTTPS + CORS set up on the printer; **CloudPRNT / Server Direct Print**

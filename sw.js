@@ -2,11 +2,11 @@
    (the menu is also cached in localStorage by pos-core.js, so it works offline).
    Item photos (assets/items/*) are NOT precached: they load lazily and are kept in a
    separate runtime cache (cache-first) so they keep working offline once seen. */
-const VERSION = "pos-v5-themes";
+const VERSION = "pos-v6-printshare";
 const IMG_CACHE = "pos-img-v1";
 const SHELL = [
   "./", "index.html", "manifest.json", "menu.json",
-  "shared/styles.css", "shared/config.js", "shared/pos-core.js", "css/theme-classic.css", "css/theme-syren.css",
+  "shared/styles.css", "shared/config.js", "shared/pos-core.js", "shared/ticket-pdf.js", "css/theme-classic.css", "css/theme-syren.css",
   "pos/", "pos/index.html", "pos/pos.css", "pos/pos.js",
   "kiosk/", "kiosk/index.html", "kiosk/kiosk.js",
   "admin/", "admin/index.html", "admin/admin.css", "admin/admin.js",

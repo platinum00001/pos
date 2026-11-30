@@ -290,19 +290,24 @@
     }, 50);
   }
   function fmtTime(d) { return (d || new Date()).toLocaleString([], { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+  function orderWhen(order) {
+    const t = order && (order.paid_at || order.created_at);
+    const d = t ? new Date(t) : new Date();
+    return isNaN(d.getTime()) ? new Date() : d;
+  }
   function kitchenChitHtml(order, lines, title) {
     return `<div class="chit"><div class="chit-h">${esc(title || "KITCHEN")}</div>
       <div class="chit-big">${esc(order.ticket || "")}</div>
-      <div class="chit-meta">${order.order_type === "dine_in" ? "DINE-IN" : "TAKEOUT"}${order.customer_name ? " · " + esc(order.customer_name) : ""}${order.source === "kiosk" ? " · KIOSK" : ""}<br>${fmtTime()}</div>
+      <div class="chit-meta">${order.order_type === "dine_in" ? "DINE-IN" : "TAKEOUT"}${order.customer_name ? " · " + esc(order.customer_name) : ""}${order.source === "kiosk" ? " · KIOSK" : ""}<br>${fmtTime(orderWhen(order))}</div>
       <hr>${lines.map(l => `<div class="chit-line"><b>${l.qty} × ${esc(l.name)}</b>${(l.modifiers || []).map(m => `<div class="chit-mod">+ ${esc(m.name)}</div>`).join("")}${l.notes ? `<div class="chit-note">** ${esc(l.notes)} **</div>` : ""}</div>`).join("")}
       <hr><div class="chit-meta">${lines.reduce((s, l) => s + l.qty, 0)} item(s)</div></div>`;
   }
   function receiptHtml(order, lines, tenderLines) {
     const c = cfg();
-    return `<div class="receipt"><div style="text-align:center">${theme() === "syren" ? `<img class="r-logo" src="${ROOT + LOGO}" alt="" onerror="this.style.display='none'">` : ""}<b class="r-brand" style="font-size:1.2em">${esc(c.brand)}</b><br>${esc(c.tagline || "")}<br>Ticket ${esc(order.ticket || "")} · ${order.order_type === "dine_in" ? "Dine-in" : "Takeout"}<br>${fmtTime()}</div><hr>
+    return `<div class="receipt"><div style="text-align:center">${theme() === "syren" ? `<img class="r-logo" src="${ROOT + LOGO}" alt="" onerror="this.style.display='none'">` : ""}<b class="r-brand" style="font-size:1.2em">${esc(c.brand)}</b><br>${esc(c.tagline || "")}<br>Ticket ${esc(order.ticket || "")} · ${order.order_type === "dine_in" ? "Dine-in" : "Takeout"}<br>${fmtTime(orderWhen(order))}</div><hr>
       ${lines.map(l => `<div class="r"><span>${l.qty} ${esc(l.name)}</span><span>${money(lineTotal(l))}</span></div>${(l.modifiers || []).map(m => `<div>&nbsp;&nbsp;+ ${esc(m.name)}${m.price ? " " + money(m.price) : ""}</div>`).join("")}${l.notes ? `<div>&nbsp;&nbsp;"${esc(l.notes)}"</div>` : ""}`).join("")}<hr>
       <div class="r"><span>Subtotal</span><span>${money(order.subtotal)}</span></div>${order.discount ? `<div class="r"><span>Discount</span><span>-${money(order.discount)}</span></div>` : ""}
-      <div class="r"><span>Tax</span><span>${money(order.tax)}</span></div><div class="r"><b>Total</b><b>${money(order.total)}</b></div>${tenderLines || ""}
+      <div class="r"><span>Tax</span><span>${money(order.tax)}</span></div>${order.tip ? `<div class="r"><span>Tip</span><span>${money(order.tip)}</span></div>` : ""}<div class="r"><b>Total</b><b>${money(round2((Number(order.total) || 0) + (Number(order.tip) || 0)))}</b></div>${tenderLines || ""}
       <hr><div style="text-align:center">${theme() === "syren" ? "Thank you — see you at the harbour!<br>syrenharbour.com" : "Thank you!"}</div></div>`;
   }
 

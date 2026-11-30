@@ -76,14 +76,15 @@
       e.target.disabled = true;
       const t = POS.totals(S.lines, false);
       const o = { id: POS.uuid(), ticket: POS.nextTicket("K"), source: "kiosk", order_type: type, status: "sent", price_level: "standard",
-        subtotal: t.subtotal, discount: 0, tax: t.tax, total: t.total, customer_name: m.querySelector("#nm").value.trim() || null, notes: "Pay at counter", _created: false };
+        subtotal: t.subtotal, discount: 0, tax: t.tax, total: t.total, customer_name: m.querySelector("#nm").value.trim() || null, notes: "Pay at counter", _created: false, created_at: new Date().toISOString() };
+      const lines = S.lines.map(l => Object.assign({}, l));
       try { await POS.saveOrder(o, S.lines); }
       catch (err) { console.warn(err); e.target.disabled = false; POS.toast("Couldn't place order — please try again or ask staff"); return; }
       m.close();
-      const d = POS.modal(`<div class="done"><h2>Thank you${o.customer_name ? ", " + esc(o.customer_name) : ""}!</h2><p>Your order number</p><div class="num">${esc(o.ticket)}</div><p>Total ${money(o.total)} — please pay at the counter.</p><button class="btn green" style="min-width:200px" data-a="ok">Done</button></div>`, { sticky: true });
-      if (C.kioskPrintSlip) POS.printHtml(POS.kitchenChitHtml(o, S.lines, "ORDER - PAY AT COUNTER"));
-      d.querySelector("[data-a=ok]").onclick = () => { d.close(); reset(); };
-      setTimeout(() => { if (document.body.contains(d)) { d.close(); reset(); } }, 15000);
+      if (C.kioskPrintSlip) POS.printHtml(POS.kitchenChitHtml(o, lines, "ORDER - PAY AT COUNTER"));
+      const d = POS.printSharePrompt({ order: o, lines: lines, unpaid: true, title: "ORDER - PAY AT COUNTER" }, "kiosk", () => reset());
+      let to = setTimeout(function go() { if (document.body.contains(d)) { d.close(); reset(); } }, 30000);
+      d.addEventListener("pointerdown", function () { clearTimeout(to); to = setTimeout(function () { if (document.body.contains(d)) { d.close(); reset(); } }, 60000); }, true);
     };
   };
   renderCats(); renderTiles(); renderCart();

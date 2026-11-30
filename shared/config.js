@@ -13,9 +13,12 @@ window.POS_CONFIG = {
   squareFunctionName: "square-terminal-checkout",
   kioskHiddenCategories: ["open-items", "bar"],
   kioskIdleSeconds: 90,
-  printKitchenOnSend: false, // print a kitchen chit (new items only) every time Send is tapped
-  autoPrintReceipt: false,   // open the print dialog for the receipt as soon as an order is paid
+  printKitchenOnSend: false, // print a kitchen chit (new items only) every time Send is tapped (ignored when promptOnSend is on)
+  autoPrintReceipt: false,   // open the print dialog for the receipt as soon as an order is paid (ignored when promptOnPay is on)
   kioskPrintSlip: false,     // kiosk prints an order-number slip after "Place order"
+  promptOnPay: true,         // after payment, show Print / Share (receipt, kitchen ticket, system print, download, skip)
+  promptOnSend: true,        // after Send to kitchen, show the same Print / Share prompt
+  printDefaultDoc: "receipt",// "receipt" or "kitchen" — highlighted action + what system-print / download use
   theme: "syren",            // default look: "syren" (Syren Harbour brand) or "classic" (original). Per device: Backend > Settings, launcher toggle, ?theme=
   showPhotos: true           // show item photos on POS/kiosk tiles (per device toggle in Backend > Settings)
 };

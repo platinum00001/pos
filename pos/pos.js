@@ -139,14 +139,15 @@
   $("#btnPrint").onclick = () => {
     if (!S.lines.length) { POS.toast("Ticket is empty"); return; }
     const o = syncOrder(S.order ? S.order.status : "open");
-    if (!o._created && !S.lines.some(l => l.saved)) { /* not saved yet: fine, print uses local data */ }
-    const m = POS.modal(`<h2>Print · Ticket ${esc(o.ticket)}</h2><div class="t-pay" style="grid-template-columns:1fr 1fr;padding:0">
-      <button class="btn" data-p="check" style="min-height:80px">🧾 Guest check</button><button class="btn" data-p="kitchen" style="min-height:80px">👨‍🍳 Kitchen chit (all items)</button></div>
-      <p class="muted" style="font-size:13px">Uses the tablet's print dialog (Android print service / network printer). See docs/SETUP.md for thermal printers.</p>
-      <div class="modal-actions"><button class="btn" data-a="c">Close</button></div>`);
-    m.querySelector("[data-a=c]").onclick = m.close;
-    m.querySelector("[data-p=check]").onclick = () => { m.close(); POS.printHtml(receiptHtml(o, S.lines, `<div style="text-align:center">-- not paid --</div>`)); };
-    m.querySelector("[data-p=kitchen]").onclick = () => { m.close(); POS.printHtml(POS.kitchenChitHtml(o, S.lines)); };
+    const last = POS.lastTicket && POS.lastTicket();
+    const rows = last && last.order && last.order.id === o.id ? (last.tenderRows || []) : [];
+    POS.printSharePrompt({ order: o, lines: S.lines, unpaid: o.status !== "paid", tenderRows: rows }, "reprint");
+  };
+  $("#btnReprint").onclick = () => {
+    if (S.lines.length && S.order) { $("#btnPrint").onclick(); return; }
+    const last = POS.lastTicket && POS.lastTicket();
+    if (!last || !last.order) { POS.toast("No previous ticket to reprint"); return; }
+    POS.printSharePrompt({ order: last.order, lines: last.lines, tenderRows: last.tenderRows || [], unpaid: last.unpaid }, "reprint");
   };
   $("#btnDisc").onclick = () => { S.discount = !S.discount; renderTicket(); };
   $("#btnClear").onclick = () => {
@@ -168,7 +169,7 @@
   // ---------- Orders ----------
   function syncOrder(status, extra) {
     const t = POS.totals(S.lines, S.discount);
-    if (!S.order) S.order = { id: POS.uuid(), ticket: POS.nextTicket("P"), source: "pos", staff: "staff", _created: false };
+    if (!S.order) S.order = { id: POS.uuid(), ticket: POS.nextTicket("P"), source: "pos", staff: "staff", _created: false, created_at: new Date().toISOString() };
     Object.assign(S.order, { order_type: S.orderType, status, price_level: S.level, subtotal: t.subtotal, discount: t.discount, tax: t.tax, total: t.total }, extra || {});
     return S.order;
   }
@@ -209,15 +210,23 @@
     const fresh = S.lines.filter(l => !l.saved).map(l => Object.assign({}, l));
     const o = await persist("sent");
     POS.toast(`Sent to kitchen · Ticket ${o.ticket}`);
-    if (POS.cfg().printKitchenOnSend) POS.printHtml(POS.kitchenChitHtml(o, fresh));
+    POS.maybePrintShare({ order: o, lines: fresh, title: "KITCHEN" }, "send");
   };
 
   const receiptHtml = POS.receiptHtml;
-  function paidScreen(o, lines, tenderLine) {
+  function paidScreen(o, lines, tenderRows) {
+    tenderRows = tenderRows || [];
+    o.paid_at = o.paid_at || new Date().toISOString();
+    const after = () => { resetTicket(); };
+    if (POS.cfg().promptOnPay !== false) {
+      POS.maybePrintShare({ order: o, lines: lines, tenderRows: tenderRows }, "paid", after);
+      return;
+    }
+    const tenderLine = POS.tenderHtml(tenderRows);
     const m = POS.modal(`<h2>✅ Paid · Ticket ${esc(o.ticket)}</h2>${receiptHtml(o, lines, tenderLine)}<div class="modal-actions"><button class="btn" data-a="p">Print</button><button class="btn primary" data-a="n">New order</button></div>`, { sticky: true });
     m.querySelector("[data-a=p]").onclick = () => POS.printHtml(receiptHtml(o, lines, tenderLine));
     if (POS.cfg().autoPrintReceipt) POS.printHtml(receiptHtml(o, lines, tenderLine));
-    m.querySelector("[data-a=n]").onclick = () => { m.close(); resetTicket(); };
+    m.querySelector("[data-a=n]").onclick = () => { m.close(); after(); };
   }
 
   // Cash
@@ -241,7 +250,7 @@
       const o = await persist("paid", { tender: "cash" });
       if (o._created) await POS.finalizeOrder(o, { status: "paid", tender: "cash" });
       m.close();
-      paidScreen(o, lines, `<div class="r"><span>Cash</span><span>${money(tendered)}</span></div><div class="r"><span>Change</span><span>${money(tendered - o.total)}</span></div>`);
+      paidScreen(o, lines, [{ label: "Cash", amount: tendered }, { label: "Change", amount: tendered - o.total }]);
     };
   };
 
@@ -259,9 +268,12 @@
       if (checkoutId) { try { await POS.squareCall({ action: "cancel", checkout_id: checkoutId }); } catch (e) { } }
       done(); POS.toast("Charge cancelled — order still open");
     };
-    const markPaid = async (tender, tip, extraLine) => {
-      await POS.finalizeOrder(o, { status: "paid", tender, tip: tip || 0, square_checkout_id: checkoutId });
-      done(); paidScreen(o, lines, extraLine || `<div class="r"><span>${esc(tender)}</span><span>${money(o.total)}</span></div>`);
+    const markPaid = async (tender, tip, extraRows) => {
+      o.tip = tip || 0;
+      o.paid_at = new Date().toISOString();
+      await POS.finalizeOrder(o, { status: "paid", tender, tip: o.tip, square_checkout_id: checkoutId, paid_at: o.paid_at });
+      const rows = extraRows && extraRows.length ? extraRows : [{ label: tender === "card_manual" ? "Card" : String(tender), amount: o.total }];
+      done(); paidScreen(o, lines, rows);
     };
     try {
       const r = await POS.squareCall({
@@ -282,7 +294,11 @@
         try {
           const s = await POS.squareCall({ action: "get", checkout_id: checkoutId });
           const st = m.querySelector("#sqStatus"); if (st) st.textContent = "Status: " + s.status;
-          if (s.status === "COMPLETED") return markPaid("square", (s.tip_cents || 0) / 100, `<div class="r"><span>Square card</span><span>${money(o.total)}</span></div>${s.tip_cents ? `<div class="r"><span>Tip</span><span>${money(s.tip_cents / 100)}</span></div>` : ""}`);
+          if (s.status === "COMPLETED") {
+            const tipAmt = (s.tip_cents || 0) / 100;
+            const rows = [{ label: "Square card", amount: o.total }];
+            return markPaid("square", tipAmt, rows);
+          }
           if (s.status === "CANCELED") { body.innerHTML = `<p>❌ Payment was cancelled on the Terminal (${esc(s.cancel_reason || "")}). The order is still open.</p>`; checkoutId = null; return; }
         } catch (e) { console.warn(e); }
         polling = setTimeout(poll, 2000);

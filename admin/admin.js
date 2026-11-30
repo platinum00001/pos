@@ -187,9 +187,14 @@
         <label class="field">Staff POS PIN<input id="sPin" inputmode="numeric" value="${esc(c.staffPin)}"></label></div>
         <div class="row2"><label class="field">Kiosk idle reset (seconds)<input id="sIdle" type="number" value="${c.kioskIdleSeconds}"></label>
         <label class="field">Square Terminal enabled<input id="sSq" type="checkbox" ${c.squareEnabled ? "checked" : ""}></label></div>
-        <div class="row2"><label class="field">Auto-print kitchen chit on Send<input id="sPK" type="checkbox" ${c.printKitchenOnSend ? "checked" : ""}></label>
-        <label class="field">Auto-print receipt when paid<input id="sPR" type="checkbox" ${c.autoPrintReceipt ? "checked" : ""}></label></div>
-        <label class="field">Kiosk: print order slip after placing order<input id="sPKi" type="checkbox" ${c.kioskPrintSlip ? "checked" : ""}></label>
+        <h3 style="margin-top:16px">Printing &amp; sharing (this device)</h3>
+        <p class="muted" style="font-size:13px">After Pay or Send, a prompt lets you share a PDF (receipt or kitchen ticket) to a printer app, open the system print dialog, or download the file. Share needs a tap — phones can’t auto-open the share sheet. If a prompt is on, it is used instead of auto-print so two dialogs don’t stack.</p>
+        <div class="row2"><label class="field">Prompt to print / share after payment<input id="sPromptPay" type="checkbox" ${c.promptOnPay !== false ? "checked" : ""}></label>
+        <label class="field">Prompt to print / share on Send<input id="sPromptSend" type="checkbox" ${c.promptOnSend !== false ? "checked" : ""}></label></div>
+        <label class="field">Default document (highlighted, and used by system print / download)<select id="sDefDoc"><option value="receipt" ${c.printDefaultDoc !== "kitchen" ? "selected" : ""}>Customer receipt</option><option value="kitchen" ${c.printDefaultDoc === "kitchen" ? "selected" : ""}>Kitchen ticket</option></select></label>
+        <div class="row2"><label class="field">Auto-print kitchen chit on Send (when prompt is off)<input id="sPK" type="checkbox" ${c.printKitchenOnSend ? "checked" : ""}></label>
+        <label class="field">Auto-print receipt when paid (when prompt is off)<input id="sPR" type="checkbox" ${c.autoPrintReceipt ? "checked" : ""}></label></div>
+        <label class="field">Kiosk: also auto-print an order slip after placing order<input id="sPKi" type="checkbox" ${c.kioskPrintSlip ? "checked" : ""}></label>
         <div class="row2"><label class="field">Theme (this device)<select id="sTheme"><option value="syren" ${POS.theme() === "syren" ? "selected" : ""}>Syren Harbour (branded)</option><option value="classic" ${POS.theme() === "classic" ? "selected" : ""}>Classic (original look)</option></select></label>
         <label class="field">Show item photos on tiles<input id="sPhotos" type="checkbox" ${c.showPhotos !== false ? "checked" : ""}></label></div>
         <button class="btn green" id="sSave">Save device settings</button> <button class="btn" id="sReset">Reset to defaults</button>
@@ -207,6 +212,7 @@
         discountPct: Number($("#sDisc").value) || 0, discountLabel: $("#sDiscL").value.trim() || "Discount", staffPin: pin,
         kioskIdleSeconds: Math.max(15, Number($("#sIdle").value) || 90), squareEnabled: $("#sSq").checked,
         printKitchenOnSend: $("#sPK").checked, autoPrintReceipt: $("#sPR").checked, kioskPrintSlip: $("#sPKi").checked,
+        promptOnPay: $("#sPromptPay").checked, promptOnSend: $("#sPromptSend").checked, printDefaultDoc: $("#sDefDoc").value,
         theme: $("#sTheme").value, showPhotos: $("#sPhotos").checked });
       if ($("#sTheme").value !== POS.theme()) { location.reload(); return; }
       POS.applyBrand(); POS.toast("Saved on this device"); renderSettings();

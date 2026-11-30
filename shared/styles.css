@@ -129,3 +129,22 @@ body{overflow-x:hidden}
 .theme-toggle .seg2 button.on{background:var(--accent);color:#fff}
 .no-flexgap .theme-toggle>*+*{margin-left:8px}
 .tile.photo .t-body{flex:0 0 auto;height:auto;margin-top:auto}
+
+/* Print / Share prompt (POS pay & send, reprint, kiosk confirmation) */
+.print-prompt{display:flex;flex-direction:column}
+.print-prompt h2{margin:0 0 8px;font-size:20px}
+.print-prompt .print-hint{font-size:13px;margin:0 0 8px;line-height:1.35}
+.print-prompt>.btn{width:100%;min-height:56px;font-size:16px;margin:0 0 10px;text-align:center}
+.print-prompt .modal-actions{margin-top:2px}
+.print-kiosk-num{text-align:center;font-size:44px;font-weight:900;letter-spacing:1px;line-height:1.1;margin:6px 0 8px}
+.modal.print-modal{width:min(480px,100%)}
+.print-preview{max-height:36vh;overflow:auto;margin:0 0 12px;border-radius:12px}
+.print-preview .receipt{margin:0;padding:12px}
+.print-preview .r-logo{width:16mm!important;height:16mm!important;margin:0 auto 2px}
+.no-flexgap .print-prompt>.btn{margin:0 0 10px}
+@media (max-width:760px){
+  .print-prompt>.btn{min-height:52px}
+  .print-kiosk-num{font-size:36px}
+  .print-preview{max-height:30vh}
+  .print-preview .r-logo{width:12mm!important;height:12mm!important}
+}
