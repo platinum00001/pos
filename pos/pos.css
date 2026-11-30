@@ -1,0 +1,55 @@
+.lock{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#1f2b38,#0f1720);z-index:40}
+.lock-box{width:340px;text-align:center}
+.lock-box h1{margin:0 0 4px;font-size:34px}
+.pin-dots{display:flex;gap:14px;justify-content:center;margin:18px 0}
+.pin-dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--muted)}
+.pin-dots i.f{background:var(--accent);border-color:var(--accent)}
+.pin-err{color:#ff9a9e;min-height:24px;margin-top:10px;font-weight:600}
+.home-link{color:var(--muted);display:block;margin-top:12px}
+.pos{display:grid;height:100vh;grid-template-columns:190px 1fr 400px;grid-template-rows:auto 1fr;grid-template-areas:"top top top" "cats items ticket"}
+.topbar{grid-area:top;display:flex;gap:10px;align-items:center;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.topbar .brand{display:flex;flex-direction:column;line-height:1.15;margin-right:6px}
+.topbar .brand b{font-size:19px}.topbar .brand span{font-size:12px}
+.spacer{flex:1}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{background:transparent;padding:10px 14px;border-radius:9px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff}
+#priceLevel button.on[data-v=happy_hour]{background:#8e44ad}
+.cats{grid-area:cats;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--panel);border-right:1px solid var(--line)}
+.cat{text-align:left;padding:16px 14px;border-radius:12px;background:var(--panel2);font-weight:700;border-left:8px solid var(--c);min-height:58px}
+.cat.on{background:var(--c);color:#fff}
+.items{grid-area:items;overflow:auto;padding:14px}
+.ticket{grid-area:ticket;display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line);min-height:0}
+.t-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.btn.small{min-height:40px;padding:8px 12px;font-size:14px}
+.t-lines{flex:1;overflow:auto;padding:6px}
+.empty{color:var(--muted);text-align:center;margin-top:40px}
+.line{padding:10px;border-radius:12px;margin-bottom:6px;background:var(--panel2);border:2px solid transparent}
+.line.sel{border-color:var(--accent)}
+.line .row{display:flex;align-items:center;gap:8px}
+.line .nm{flex:1;font-weight:700}
+.line .amt{font-weight:700}
+.line .sub{color:var(--muted);font-size:13px;margin:4px 0 0 2px}
+.line .sub.note{color:var(--yellow)}
+.line .sent{font-size:11px;color:var(--green);font-weight:700;margin-left:4px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:38px;height:38px;border-radius:10px;background:var(--bg);font-size:20px;font-weight:700}
+.qty b{min-width:22px;text-align:center}
+.rm{width:38px;height:38px;border-radius:10px;background:#3a1d20;color:#ff9a9e;font-size:18px}
+.t-actions{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}
+.t-actions .btn{flex:1}
+.t-totals{padding:8px 14px;border-top:1px solid var(--line)}
+.t-totals div{display:flex;justify-content:space-between;padding:2px 0;color:var(--muted)}
+.t-totals .tot{color:var(--text);font-size:24px;font-weight:800;padding-top:6px}
+.t-totals .disc{color:var(--green)}
+.t-pay{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px}
+.t-pay .charge{grid-column:1/-1;min-height:70px;font-size:22px}
+.pay-total{font-size:44px;font-weight:800;text-align:center;margin:8px 0 14px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.change{font-size:22px;text-align:center;margin-top:10px;font-weight:700;color:var(--green)}
+.list-row{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;background:var(--panel2);margin-bottom:8px;gap:10px}
+.receipt{background:#fff;color:#111;border-radius:12px;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.receipt .r{display:flex;justify-content:space-between}
+.spinner{width:46px;height:46px;border:5px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:14px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:1100px){.pos{grid-template-columns:150px 1fr 340px}.tiles{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}}

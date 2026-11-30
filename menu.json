@@ -1,0 +1,975 @@
+{
+ "categories": [
+  {
+   "id": "starters",
+   "name": "Starters",
+   "color": "#e4572e",
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "appetizers",
+   "name": "Appetizers",
+   "color": "#f3a712",
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": "soup",
+   "name": "Soup",
+   "color": "#a8c686",
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": "salad",
+   "name": "Salad",
+   "color": "#4caf50",
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": "sandwiches",
+   "name": "Sandwiches",
+   "color": "#2e86ab",
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": "wraps",
+   "name": "Wraps",
+   "color": "#17a398",
+   "sort": 5,
+   "active": true
+  },
+  {
+   "id": "specialties",
+   "name": "Specialties",
+   "color": "#8e44ad",
+   "sort": 6,
+   "active": true
+  },
+  {
+   "id": "sides",
+   "name": "Sides",
+   "color": "#c0a062",
+   "sort": 7,
+   "active": true
+  },
+  {
+   "id": "kids",
+   "name": "Kids",
+   "color": "#ff7aa2",
+   "sort": 8,
+   "active": true
+  },
+  {
+   "id": "desserts",
+   "name": "Desserts",
+   "color": "#d35d6e",
+   "sort": 9,
+   "active": true
+  },
+  {
+   "id": "beverages",
+   "name": "Beverages",
+   "color": "#6d4c41",
+   "sort": 10,
+   "active": true
+  },
+  {
+   "id": "bar",
+   "name": "Bar",
+   "color": "#3f51b5",
+   "sort": 11,
+   "active": true
+  },
+  {
+   "id": "open-items",
+   "name": "Open Items",
+   "color": "#607d8b",
+   "sort": 12,
+   "active": true
+  }
+ ],
+ "items": [
+  {
+   "id": "beef-empanadas",
+   "category_id": "starters",
+   "name": "Beef Empanadas",
+   "price": 12,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "chicken-empanadas",
+   "category_id": "starters",
+   "name": "Chicken Empanadas",
+   "price": 12,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": "jerk-chicken-egg-rolls",
+   "category_id": "starters",
+   "name": "Jerk Chicken Egg Rolls",
+   "price": 14,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": "popcorn-chicken",
+   "category_id": "starters",
+   "name": "Popcorn Chicken",
+   "price": 12,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": "popcorn-shrimp",
+   "category_id": "starters",
+   "name": "Popcorn Shrimp",
+   "price": 15,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": "tenders",
+   "category_id": "starters",
+   "name": "Tenders",
+   "price": 15,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 5,
+   "active": true
+  },
+  {
+   "id": "wings-6pc",
+   "category_id": "starters",
+   "name": "Wings 6pc",
+   "price": 15,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 6,
+   "active": true
+  },
+  {
+   "id": "wings-12pc",
+   "category_id": "starters",
+   "name": "Wings 12pc",
+   "price": 24,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 7,
+   "active": true
+  },
+  {
+   "id": "cheese-sticks",
+   "category_id": "appetizers",
+   "name": "Cheese Sticks",
+   "price": 10,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "clam-chowder-cup",
+   "category_id": "soup",
+   "name": "Clam Chowder Cup",
+   "price": 8,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "clam-chowder-bowl",
+   "category_id": "soup",
+   "name": "Clam Chowder Bowl",
+   "price": 11,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": "scallion-crouton-salad",
+   "category_id": "salad",
+   "name": "Scallion Crouton Salad",
+   "price": 14.5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "fried-chicken-sandwich",
+   "category_id": "sandwiches",
+   "name": "Fried Chicken Sandwich",
+   "price": 20,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "grilled-chicken-club",
+   "category_id": "sandwiches",
+   "name": "Grilled Chicken Club",
+   "price": 19,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": "steak-burger",
+   "category_id": "sandwiches",
+   "name": "Steak Burger",
+   "price": 20,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": "grilled-chicken-cesar-wrap",
+   "category_id": "wraps",
+   "name": "Grilled Chicken Cesar Wrap",
+   "price": 15,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "jerk-chicken-cesar-wrap",
+   "category_id": "wraps",
+   "name": "Jerk Chicken Cesar Wrap",
+   "price": 15,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": "shrimp-cesar-wrap",
+   "category_id": "wraps",
+   "name": "Shrimp Cesar Wrap",
+   "price": 19,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": "chicken-milanesa",
+   "category_id": "specialties",
+   "name": "Chicken Milanesa",
+   "price": 23,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "jerk-chicken-dinner",
+   "category_id": "specialties",
+   "name": "Jerk Chicken Dinner",
+   "price": 24,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": "mojo-criollo-shrimp",
+   "category_id": "specialties",
+   "name": "Mojo Criollo Shrimp",
+   "price": 28,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": "porchetta-pernil",
+   "category_id": "specialties",
+   "name": "Porchetta Pernil",
+   "price": 30,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": "shrimp-milanesa",
+   "category_id": "specialties",
+   "name": "Shrimp Milanesa",
+   "price": 28,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": "brussels-sprouts",
+   "category_id": "sides",
+   "name": "Brussels Sprouts",
+   "price": 10,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "french-fries",
+   "category_id": "sides",
+   "name": "French Fries",
+   "price": 5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": "green-beans",
+   "category_id": "sides",
+   "name": "Green Beans",
+   "price": 7,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": "rice-n-peas",
+   "category_id": "sides",
+   "name": "Rice N Peas",
+   "price": 5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": "steamed-cabbage",
+   "category_id": "sides",
+   "name": "Steamed Cabbage",
+   "price": 5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": "sweet-plantain",
+   "category_id": "sides",
+   "name": "Sweet Plantain",
+   "price": 7,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 5,
+   "active": true
+  },
+  {
+   "id": "yellow-rice",
+   "category_id": "sides",
+   "name": "Yellow Rice",
+   "price": 5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 6,
+   "active": true
+  },
+  {
+   "id": "yucca-fries",
+   "category_id": "sides",
+   "name": "Yucca Fries",
+   "price": 7,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 7,
+   "active": true
+  },
+  {
+   "id": "kids-chicken-tenders",
+   "category_id": "kids",
+   "name": "Kids Chicken Tenders",
+   "price": 20,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "carrot-cake",
+   "category_id": "desserts",
+   "name": "Carrot Cake",
+   "price": 10,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "coffee",
+   "category_id": "beverages",
+   "name": "Coffee",
+   "price": 5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "well-vodka",
+   "category_id": "bar",
+   "name": "Well Vodka",
+   "price": 5,
+   "happy_hour_price": 4,
+   "open_price": false,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "well-gin",
+   "category_id": "bar",
+   "name": "Well Gin",
+   "price": 5,
+   "happy_hour_price": 4,
+   "open_price": false,
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": "well-rum",
+   "category_id": "bar",
+   "name": "Well Rum",
+   "price": 5,
+   "happy_hour_price": 4,
+   "open_price": false,
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": "well-tequila",
+   "category_id": "bar",
+   "name": "Well Tequila",
+   "price": 5,
+   "happy_hour_price": 4,
+   "open_price": false,
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": "well-whiskey",
+   "category_id": "bar",
+   "name": "Well Whiskey",
+   "price": 5,
+   "happy_hour_price": 4,
+   "open_price": false,
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": "well-scotch",
+   "category_id": "bar",
+   "name": "Well Scotch",
+   "price": 5,
+   "happy_hour_price": 4,
+   "open_price": false,
+   "sort": 5,
+   "active": true
+  },
+  {
+   "id": "peach-schnapps",
+   "category_id": "bar",
+   "name": "Peach Schnapps",
+   "price": 5,
+   "happy_hour_price": 4,
+   "open_price": false,
+   "sort": 6,
+   "active": true
+  },
+  {
+   "id": "hennessy",
+   "category_id": "bar",
+   "name": "Hennessy",
+   "price": 10,
+   "happy_hour_price": 9,
+   "open_price": false,
+   "sort": 7,
+   "active": true
+  },
+  {
+   "id": "baileys",
+   "category_id": "bar",
+   "name": "Baileys",
+   "price": 10,
+   "happy_hour_price": 9,
+   "open_price": false,
+   "sort": 8,
+   "active": true
+  },
+  {
+   "id": "pineapple-upside-down",
+   "category_id": "bar",
+   "name": "Pineapple Upside Down",
+   "price": 10,
+   "happy_hour_price": 9,
+   "open_price": false,
+   "sort": 9,
+   "active": true
+  },
+  {
+   "id": "btl-cabernet",
+   "category_id": "bar",
+   "name": "Btl Cabernet",
+   "price": 30,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 10,
+   "active": true
+  },
+  {
+   "id": "open-food",
+   "category_id": "open-items",
+   "name": "Open Food",
+   "price": 0,
+   "happy_hour_price": null,
+   "open_price": true,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "open-beer",
+   "category_id": "open-items",
+   "name": "Open Beer",
+   "price": 0,
+   "happy_hour_price": null,
+   "open_price": true,
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": "open-wine",
+   "category_id": "open-items",
+   "name": "Open Wine",
+   "price": 0,
+   "happy_hour_price": null,
+   "open_price": true,
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": "open-liquor",
+   "category_id": "open-items",
+   "name": "Open Liquor",
+   "price": 0,
+   "happy_hour_price": null,
+   "open_price": true,
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": "open-n-a-bev",
+   "category_id": "open-items",
+   "name": "Open N/A Bev",
+   "price": 0,
+   "happy_hour_price": null,
+   "open_price": true,
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": "open-retail",
+   "category_id": "open-items",
+   "name": "Open Retail",
+   "price": 0,
+   "happy_hour_price": null,
+   "open_price": true,
+   "sort": 5,
+   "active": true
+  }
+ ],
+ "modifier_groups": [
+  {
+   "id": "salsa-choice",
+   "name": "Salsa Choice",
+   "min_select": 1,
+   "max_select": 1,
+   "sort": 0
+  },
+  {
+   "id": "wings-sauce",
+   "name": "Wings Sauce Choice",
+   "min_select": 1,
+   "max_select": 1,
+   "sort": 1
+  },
+  {
+   "id": "fries-add",
+   "name": "French Fries Add",
+   "min_select": 0,
+   "max_select": 1,
+   "sort": 2
+  },
+  {
+   "id": "protein-add",
+   "name": "Protein Add On",
+   "min_select": 0,
+   "max_select": 1,
+   "sort": 3
+  },
+  {
+   "id": "meat-temp",
+   "name": "Meat Temp Choice",
+   "min_select": 1,
+   "max_select": 1,
+   "sort": 4
+  },
+  {
+   "id": "sandwich-addons",
+   "name": "Sandwiches Add Ons",
+   "min_select": 0,
+   "max_select": 4,
+   "sort": 5
+  },
+  {
+   "id": "liquor-mixers",
+   "name": "Liquor Mixers",
+   "min_select": 0,
+   "max_select": 2,
+   "sort": 6
+  }
+ ],
+ "modifiers": [
+  {
+   "id": "salsa-choice--salsa-rosa",
+   "group_id": "salsa-choice",
+   "name": "Salsa Rosa",
+   "price": 0,
+   "sort": 0
+  },
+  {
+   "id": "salsa-choice--cilantro-lime",
+   "group_id": "salsa-choice",
+   "name": "Cilantro Lime",
+   "price": 0,
+   "sort": 1
+  },
+  {
+   "id": "wings-sauce--buffalo",
+   "group_id": "wings-sauce",
+   "name": "Buffalo",
+   "price": 0,
+   "sort": 0
+  },
+  {
+   "id": "wings-sauce--bbq",
+   "group_id": "wings-sauce",
+   "name": "BBQ",
+   "price": 0,
+   "sort": 1
+  },
+  {
+   "id": "wings-sauce--jerk",
+   "group_id": "wings-sauce",
+   "name": "Jerk",
+   "price": 0,
+   "sort": 2
+  },
+  {
+   "id": "wings-sauce--garlic-parm",
+   "group_id": "wings-sauce",
+   "name": "Garlic Parm",
+   "price": 0,
+   "sort": 3
+  },
+  {
+   "id": "wings-sauce--plain",
+   "group_id": "wings-sauce",
+   "name": "Plain",
+   "price": 0,
+   "sort": 4
+  },
+  {
+   "id": "fries-add--add-french-fries",
+   "group_id": "fries-add",
+   "name": "Add French Fries",
+   "price": 3,
+   "sort": 0
+  },
+  {
+   "id": "protein-add--grilled-chicken",
+   "group_id": "protein-add",
+   "name": "Grilled Chicken",
+   "price": 6,
+   "sort": 0
+  },
+  {
+   "id": "protein-add--jerk-chicken",
+   "group_id": "protein-add",
+   "name": "Jerk Chicken",
+   "price": 6,
+   "sort": 1
+  },
+  {
+   "id": "protein-add--shrimp",
+   "group_id": "protein-add",
+   "name": "Shrimp",
+   "price": 8,
+   "sort": 2
+  },
+  {
+   "id": "meat-temp--rare",
+   "group_id": "meat-temp",
+   "name": "Rare",
+   "price": 0,
+   "sort": 0
+  },
+  {
+   "id": "meat-temp--med-rare",
+   "group_id": "meat-temp",
+   "name": "Med Rare",
+   "price": 0,
+   "sort": 1
+  },
+  {
+   "id": "meat-temp--medium",
+   "group_id": "meat-temp",
+   "name": "Medium",
+   "price": 0,
+   "sort": 2
+  },
+  {
+   "id": "meat-temp--med-well",
+   "group_id": "meat-temp",
+   "name": "Med Well",
+   "price": 0,
+   "sort": 3
+  },
+  {
+   "id": "meat-temp--well",
+   "group_id": "meat-temp",
+   "name": "Well",
+   "price": 0,
+   "sort": 4
+  },
+  {
+   "id": "sandwich-addons--add-cheese",
+   "group_id": "sandwich-addons",
+   "name": "Add Cheese",
+   "price": 1,
+   "sort": 0
+  },
+  {
+   "id": "sandwich-addons--add-bacon",
+   "group_id": "sandwich-addons",
+   "name": "Add Bacon",
+   "price": 2,
+   "sort": 1
+  },
+  {
+   "id": "sandwich-addons--add-avocado",
+   "group_id": "sandwich-addons",
+   "name": "Add Avocado",
+   "price": 2,
+   "sort": 2
+  },
+  {
+   "id": "sandwich-addons--add-fried-egg",
+   "group_id": "sandwich-addons",
+   "name": "Add Fried Egg",
+   "price": 2,
+   "sort": 3
+  },
+  {
+   "id": "liquor-mixers--coke",
+   "group_id": "liquor-mixers",
+   "name": "Coke",
+   "price": 0,
+   "sort": 0
+  },
+  {
+   "id": "liquor-mixers--diet-coke",
+   "group_id": "liquor-mixers",
+   "name": "Diet Coke",
+   "price": 0,
+   "sort": 1
+  },
+  {
+   "id": "liquor-mixers--sprite",
+   "group_id": "liquor-mixers",
+   "name": "Sprite",
+   "price": 0,
+   "sort": 2
+  },
+  {
+   "id": "liquor-mixers--ginger-ale",
+   "group_id": "liquor-mixers",
+   "name": "Ginger Ale",
+   "price": 0,
+   "sort": 3
+  },
+  {
+   "id": "liquor-mixers--tonic",
+   "group_id": "liquor-mixers",
+   "name": "Tonic",
+   "price": 0,
+   "sort": 4
+  },
+  {
+   "id": "liquor-mixers--soda-water",
+   "group_id": "liquor-mixers",
+   "name": "Soda Water",
+   "price": 0,
+   "sort": 5
+  },
+  {
+   "id": "liquor-mixers--cranberry",
+   "group_id": "liquor-mixers",
+   "name": "Cranberry",
+   "price": 0,
+   "sort": 6
+  },
+  {
+   "id": "liquor-mixers--orange-juice",
+   "group_id": "liquor-mixers",
+   "name": "Orange Juice",
+   "price": 0,
+   "sort": 7
+  },
+  {
+   "id": "liquor-mixers--pineapple",
+   "group_id": "liquor-mixers",
+   "name": "Pineapple",
+   "price": 0,
+   "sort": 8
+  }
+ ],
+ "item_modifier_groups": [
+  {
+   "item_id": "chicken-empanadas",
+   "group_id": "salsa-choice",
+   "sort": 0
+  },
+  {
+   "item_id": "wings-6pc",
+   "group_id": "wings-sauce",
+   "sort": 0
+  },
+  {
+   "item_id": "wings-6pc",
+   "group_id": "fries-add",
+   "sort": 1
+  },
+  {
+   "item_id": "wings-12pc",
+   "group_id": "wings-sauce",
+   "sort": 0
+  },
+  {
+   "item_id": "wings-12pc",
+   "group_id": "fries-add",
+   "sort": 1
+  },
+  {
+   "item_id": "scallion-crouton-salad",
+   "group_id": "protein-add",
+   "sort": 0
+  },
+  {
+   "item_id": "fried-chicken-sandwich",
+   "group_id": "sandwich-addons",
+   "sort": 0
+  },
+  {
+   "item_id": "grilled-chicken-club",
+   "group_id": "sandwich-addons",
+   "sort": 0
+  },
+  {
+   "item_id": "steak-burger",
+   "group_id": "meat-temp",
+   "sort": 0
+  },
+  {
+   "item_id": "steak-burger",
+   "group_id": "sandwich-addons",
+   "sort": 1
+  },
+  {
+   "item_id": "grilled-chicken-cesar-wrap",
+   "group_id": "fries-add",
+   "sort": 0
+  },
+  {
+   "item_id": "jerk-chicken-cesar-wrap",
+   "group_id": "fries-add",
+   "sort": 0
+  },
+  {
+   "item_id": "shrimp-cesar-wrap",
+   "group_id": "fries-add",
+   "sort": 0
+  },
+  {
+   "item_id": "well-vodka",
+   "group_id": "liquor-mixers",
+   "sort": 0
+  },
+  {
+   "item_id": "well-gin",
+   "group_id": "liquor-mixers",
+   "sort": 0
+  },
+  {
+   "item_id": "well-rum",
+   "group_id": "liquor-mixers",
+   "sort": 0
+  },
+  {
+   "item_id": "well-tequila",
+   "group_id": "liquor-mixers",
+   "sort": 0
+  },
+  {
+   "item_id": "well-whiskey",
+   "group_id": "liquor-mixers",
+   "sort": 0
+  },
+  {
+   "item_id": "well-scotch",
+   "group_id": "liquor-mixers",
+   "sort": 0
+  },
+  {
+   "item_id": "peach-schnapps",
+   "group_id": "liquor-mixers",
+   "sort": 0
+  },
+  {
+   "item_id": "hennessy",
+   "group_id": "liquor-mixers",
+   "sort": 0
+  },
+  {
+   "item_id": "baileys",
+   "group_id": "liquor-mixers",
+   "sort": 0
+  }
+ ]
+}

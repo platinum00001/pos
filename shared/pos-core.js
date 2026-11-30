@@ -1,0 +1,257 @@
+/* Shared core for POS / Kiosk / Backend: config, menu loading, pricing, orders, Square call, modals. */
+(function () {
+  const ROOT = new URL("..", document.currentScript.src).href; // site root (works under /pos/ on GitHub Pages)
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
+    del(k) { localStorage.removeItem(k); }
+  };
+
+  function cfg() { return Object.assign({}, window.POS_CONFIG || {}, LS.get("pos.settings", {})); }
+  function money(n) { return "$" + (Math.round((Number(n) || 0) * 100) / 100).toFixed(2); }
+  function round2(n) { return Math.round((Number(n) || 0) * 100 + Number.EPSILON) / 100; }
+  function uuid() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+  }
+  function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+  // ---------- Supabase REST (no SDK needed) ----------
+  function sbHeaders(extra) {
+    const c = cfg();
+    return Object.assign({ apikey: c.supabaseKey, Authorization: "Bearer " + c.supabaseKey, "Content-Type": "application/json" }, extra || {});
+  }
+  function sbOn() { const c = cfg(); return !!(c.supabaseUrl && c.supabaseKey); }
+  async function sbSelect(table, query) {
+    const r = await fetch(`${cfg().supabaseUrl}/rest/v1/${table}?${query || "select=*"}`, { headers: sbHeaders() });
+    if (!r.ok) throw new Error(`${table}: ${r.status} ${await r.text()}`);
+    return r.json();
+  }
+  async function sbInsert(table, rows) {
+    const r = await fetch(`${cfg().supabaseUrl}/rest/v1/${table}`, { method: "POST", headers: sbHeaders({ Prefer: "return=minimal" }), body: JSON.stringify(rows) });
+    if (!r.ok) throw new Error(`${table}: ${r.status} ${await r.text()}`);
+  }
+  async function rpc(fn, args) {
+    const r = await fetch(`${cfg().supabaseUrl}/rest/v1/rpc/${fn}`, { method: "POST", headers: sbHeaders(), body: JSON.stringify(args || {}) });
+    const t = await r.text();
+    let j; try { j = JSON.parse(t); } catch { j = t; }
+    if (!r.ok) throw new Error((j && j.message) || t || r.status);
+    return j;
+  }
+
+  // ---------- Menu ----------
+  let MENU = null, MENU_SOURCE = "";
+  function normalizeMenu(m) {
+    const by = (a, b) => (a.sort ?? 0) - (b.sort ?? 0) || String(a.name).localeCompare(b.name);
+    m.categories = (m.categories || []).slice().sort(by);
+    m.items = (m.items || []).map(i => Object.assign({}, i, { price: Number(i.price) || 0, happy_hour_price: i.happy_hour_price == null || i.happy_hour_price === "" ? null : Number(i.happy_hour_price) })).sort(by);
+    m.modifier_groups = (m.modifier_groups || []).slice().sort(by);
+    m.modifiers = (m.modifiers || []).map(x => Object.assign({}, x, { price: Number(x.price) || 0 })).sort(by);
+    m.item_modifier_groups = (m.item_modifier_groups || []).slice().sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+    return m;
+  }
+  async function fetchBundledMenu() {
+    const r = await fetch(ROOT + "menu.json", { cache: "no-store" });
+    return r.json();
+  }
+  async function loadMenu() {
+    if (sbOn()) {
+      try {
+        const [categories, items, modifier_groups, modifiers, item_modifier_groups] = await Promise.all([
+          sbSelect("pos_categories"), sbSelect("pos_items"), sbSelect("pos_modifier_groups"), sbSelect("pos_modifiers"), sbSelect("pos_item_modifier_groups")
+        ]);
+        if (items.length) {
+          MENU = normalizeMenu({ categories, items, modifier_groups, modifiers, item_modifier_groups });
+          MENU_SOURCE = "supabase";
+          LS.set("pos.menuCache", MENU);
+          return MENU;
+        }
+      } catch (e) { console.warn("Supabase menu load failed, falling back", e); }
+    }
+    const cached = LS.get("pos.menuCache", null);
+    if (cached && cached.items && cached.items.length) { MENU = normalizeMenu(cached); MENU_SOURCE = "offline cache"; return MENU; }
+    MENU = normalizeMenu(await fetchBundledMenu()); MENU_SOURCE = "menu.json";
+    return MENU;
+  }
+  function groupsForItem(itemId) {
+    return MENU.item_modifier_groups.filter(x => x.item_id === itemId)
+      .map(x => MENU.modifier_groups.find(g => g.id === x.group_id)).filter(Boolean)
+      .map(g => Object.assign({}, g, { options: MENU.modifiers.filter(m => m.group_id === g.id) }));
+  }
+  function itemPrice(item, level) {
+    if (level === "happy_hour" && item.happy_hour_price != null) return Number(item.happy_hour_price);
+    return Number(item.price) || 0;
+  }
+
+  // ---------- Pricing ----------
+  function lineUnit(line) { return round2(line.basePrice + (line.modifiers || []).reduce((s, m) => s + (Number(m.price) || 0), 0)); }
+  function lineTotal(line) { return round2(lineUnit(line) * line.qty); }
+  function totals(lines, discountOn) {
+    const c = cfg();
+    const subtotal = round2(lines.reduce((s, l) => s + lineTotal(l), 0));
+    const discount = discountOn ? round2(subtotal * (Number(c.discountPct) || 0) / 100) : 0;
+    const taxable = round2(subtotal - discount);
+    const tax = round2(taxable * (Number(c.taxRate) || 0));
+    return { subtotal, discount, tax, total: round2(taxable + tax) };
+  }
+
+  // ---------- Orders ----------
+  function nextTicket(prefix) {
+    const day = new Date().toISOString().slice(0, 10);
+    const st = LS.get("pos.ticketSeq", { day, n: 0 });
+    if (st.day !== day) { st.day = day; st.n = 0; }
+    st.n += 1; LS.set("pos.ticketSeq", st);
+    return prefix + "-" + String(st.n).padStart(3, "0");
+  }
+  function orderItemRows(orderId, lines) {
+    return lines.map(l => ({ id: l.rowId || (l.rowId = uuid()), order_id: orderId, item_id: l.itemId, name: l.name, qty: l.qty, unit_price: lineUnit(l),
+      modifiers: (l.modifiers || []).map(m => ({ group: m.group, name: m.name, price: m.price })), notes: l.notes || null, line_total: lineTotal(l) }));
+  }
+  function saveLocalOrder(o) {
+    const all = LS.get("pos.orders", []);
+    const i = all.findIndex(x => x.id === o.id);
+    if (i >= 0) all[i] = Object.assign(all[i], o); else all.unshift(o);
+    LS.set("pos.orders", all.slice(0, 500));
+  }
+  /** Create order + items (only the lines not yet saved). Returns {synced:boolean} */
+  async function saveOrder(order, lines) {
+    const newLines = lines.filter(l => !l.saved);
+    const local = Object.assign({}, order, { items: orderItemRows(order.id, lines), synced: false });
+    let synced = false;
+    if (sbOn()) {
+      try {
+        if (!order._created) {
+          const { _created, ...row } = order;
+          await sbInsert("pos_orders", [row]);
+          order._created = true;
+        } else {
+          await rpc("pos_finalize_order", { p_id: order.id, p_status: order.status, p_subtotal: order.subtotal, p_discount: order.discount, p_tax: order.tax, p_total: order.total });
+        }
+        if (newLines.length) await sbInsert("pos_order_items", orderItemRows(order.id, newLines));
+        newLines.forEach(l => l.saved = true);
+        synced = true;
+      } catch (e) { console.warn("Order sync failed; kept locally", e); }
+    }
+    local.synced = synced; local._created = order._created;
+    saveLocalOrder(local);
+    return { synced };
+  }
+  async function finalizeOrder(order, patch) {
+    Object.assign(order, patch);
+    saveLocalOrder(Object.assign({}, order));
+    if (!sbOn() || !order._created) return false;
+    try {
+      await rpc("pos_finalize_order", { p_id: order.id, p_status: order.status, p_tender: order.tender || null, p_tip: order.tip ?? null,
+        p_square_checkout_id: order.square_checkout_id || null, p_subtotal: order.subtotal, p_discount: order.discount, p_tax: order.tax, p_total: order.total });
+      return true;
+    } catch (e) { console.warn(e); return false; }
+  }
+
+  // ---------- Square Terminal (via Supabase Edge Function) ----------
+  async function squareCall(body) {
+    const c = cfg();
+    if (!c.squareEnabled) return { stub: true, message: "Square Terminal is not connected yet (squareEnabled=false). See README to turn it on." };
+    const r = await fetch(`${c.supabaseUrl}/functions/v1/${c.squareFunctionName}`, { method: "POST", headers: sbHeaders(), body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || j.message || ("Square function error " + r.status));
+    return j;
+  }
+
+  // ---------- UI helpers ----------
+  function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+  function modal(html, opts) {
+    const wrap = el(`<div class="modal-back"><div class="modal ${opts && opts.cls || ""}">${html}</div></div>`);
+    document.body.appendChild(wrap);
+    wrap.close = () => wrap.remove();
+    if (!(opts && opts.sticky)) wrap.addEventListener("click", e => { if (e.target === wrap) wrap.close(); });
+    return wrap;
+  }
+  function toast(msg, ms) {
+    const t = el(`<div class="toast">${esc(msg)}</div>`); document.body.appendChild(t);
+    setTimeout(() => t.remove(), ms || 2200);
+  }
+  /** Numeric keypad modal. resolves number or null. mode: "money" | "pin" */
+  function keypad(title, opts) {
+    opts = opts || {};
+    return new Promise(res => {
+      let v = "";
+      const m = modal(`<h2>${esc(title)}</h2><div class="kp-display"></div>
+        <div class="keypad">${[1,2,3,4,5,6,7,8,9,opts.mode === "pin" ? "C" : "00",0,"⌫"].map(k => `<button data-k="${k}">${k}</button>`).join("")}</div>
+        <div class="modal-actions"><button class="btn ghost" data-a="cancel">Cancel</button><button class="btn primary" data-a="ok">${esc(opts.okLabel || "OK")}</button></div>`, { cls: "kp", sticky: true });
+      const disp = m.querySelector(".kp-display");
+      const show = () => { disp.textContent = opts.mode === "pin" ? "•".repeat(v.length) || " " : money((parseInt(v || "0", 10)) / 100); };
+      show();
+      m.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+        const k = b.dataset.k;
+        if (k === "⌫") v = v.slice(0, -1); else if (k === "C") v = ""; else if (v.length < 8) v += k;
+        show();
+      });
+      m.querySelector("[data-a=cancel]").onclick = () => { m.close(); res(null); };
+      m.querySelector("[data-a=ok]").onclick = () => { m.close(); res(opts.mode === "pin" ? v : parseInt(v || "0", 10) / 100); };
+    });
+  }
+
+  /** Modifier picker. Resolves {modifiers, notes} or null. */
+  function pickModifiers(item, groups, opts) {
+    opts = opts || {};
+    return new Promise(res => {
+      const sel = {}; groups.forEach(g => sel[g.id] = new Set());
+      (opts.current || []).forEach(m => { if (sel[m.groupId]) sel[m.groupId].add(m.id); });
+      const m = modal(`<h2>${esc(item.name)} <span class="muted">${money(opts.basePrice ?? item.price)}</span></h2>
+        <div class="mod-groups">${groups.map(g => `
+          <div class="mod-group" data-g="${g.id}">
+            <div class="mod-head"><b>${esc(g.name)}</b>
+              <span class="pill ${g.min_select > 0 ? "req" : ""}">${g.min_select > 0 ? "Required" : "Optional"} · ${g.min_select === g.max_select ? "choose " + g.max_select : (g.min_select ? "min " + g.min_select + ", " : "") + "max " + g.max_select}</span></div>
+            <div class="mod-opts">${g.options.map(o => `<button class="mod-opt" data-o="${o.id}">${esc(o.name)}${o.price ? `<small>+${money(o.price)}</small>` : ""}</button>`).join("")}</div>
+          </div>`).join("")}
+          ${opts.notes === false ? "" : `<label class="notes-lbl">Item note<input class="notes" placeholder="e.g. no onions, sauce on side" value="${esc(opts.currentNotes || "")}"></label>`}
+        </div>
+        <div class="mod-err"></div>
+        <div class="modal-actions"><button class="btn ghost" data-a="cancel">Cancel</button><button class="btn primary" data-a="ok">${esc(opts.okLabel || "Add to order")}</button></div>`, { cls: "wide", sticky: true });
+      const paint = () => m.querySelectorAll(".mod-group").forEach(gEl => {
+        const g = gEl.dataset.g; gEl.querySelectorAll(".mod-opt").forEach(b => b.classList.toggle("on", sel[g].has(b.dataset.o)));
+      });
+      m.querySelectorAll(".mod-group").forEach(gEl => {
+        const g = groups.find(x => x.id === gEl.dataset.g);
+        gEl.querySelectorAll(".mod-opt").forEach(b => b.onclick = () => {
+          const s = sel[g.id], id = b.dataset.o;
+          if (s.has(id)) s.delete(id);
+          else if (g.max_select === 1) { s.clear(); s.add(id); }
+          else if (s.size < g.max_select) s.add(id);
+          else toast(`Max ${g.max_select} for ${g.name}`);
+          paint();
+        });
+      });
+      paint();
+      m.querySelector("[data-a=cancel]").onclick = () => { m.close(); res(null); };
+      m.querySelector("[data-a=ok]").onclick = () => {
+        const bad = groups.find(g => sel[g.id].size < g.min_select);
+        if (bad) { m.querySelector(".mod-err").textContent = `Please choose ${bad.min_select} for “${bad.name}”.`; return; }
+        const mods = [];
+        groups.forEach(g => g.options.forEach(o => { if (sel[g.id].has(o.id)) mods.push({ id: o.id, groupId: g.id, group: g.name, name: o.name, price: Number(o.price) || 0 }); }));
+        const n = m.querySelector(".notes");
+        m.close(); res({ modifiers: mods, notes: n ? n.value.trim() : "" });
+      };
+    });
+  }
+
+  function applyBrand() {
+    const c = cfg();
+    document.querySelectorAll("[data-brand]").forEach(e => e.textContent = c.brand);
+    document.querySelectorAll("[data-tagline]").forEach(e => e.textContent = c.tagline || "");
+    if (document.title.includes("{brand}")) document.title = document.title.replace("{brand}", c.brand);
+  }
+  document.addEventListener("DOMContentLoaded", applyBrand);
+
+  window.POS = { ROOT, LS, cfg, money, round2, uuid, esc, el, modal, toast, keypad, pickModifiers, applyBrand,
+    sbOn, sbSelect, sbInsert, rpc, loadMenu, fetchBundledMenu, normalizeMenu, get menu() { return MENU; }, get menuSource() { return MENU_SOURCE; },
+    groupsForItem, itemPrice, lineUnit, lineTotal, totals, nextTicket, saveOrder, finalizeOrder, saveLocalOrder, squareCall };
+})();
+
+// PWA: register the service worker at the site root (works under a GitHub Pages subpath)
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    const root = new URL("..", document.querySelector('script[src$="pos-core.js"]').src).href;
+    navigator.serviceWorker.register(root + "sw.js", { scope: root }).catch(e => console.warn("SW", e));
+  });
+}

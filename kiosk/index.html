@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1720">
+<title>{brand} · Order Here</title>
+<link rel="stylesheet" href="../shared/styles.css">
+<style>
+  body{background:#f6f3ee;color:#1c2430}
+  .welcome{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#0f3b57,#127b8a);color:#fff;text-align:center;z-index:30;cursor:pointer}
+  .welcome h1{font-size:64px;margin:0}.welcome p{font-size:26px;opacity:.9}
+  .welcome .start{margin-top:30px;background:#ff6b35;color:#fff;font-size:30px;font-weight:800;padding:26px 60px;border-radius:999px}
+  .k{display:grid;height:100vh;grid-template-columns:1fr 380px;grid-template-rows:auto auto 1fr}
+  .k-top{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:14px 22px;background:#0f3b57;color:#fff}
+  .k-top h1{margin:0;font-size:28px;flex:1}
+  .k-top .btn{background:#ffffff22;border-color:#ffffff33;color:#fff}
+  .k-cats{grid-column:1;display:flex;gap:10px;overflow-x:auto;padding:14px 18px;background:#fff;border-bottom:1px solid #e5ded3}
+  .k-cat{white-space:nowrap;padding:14px 22px;border-radius:999px;background:#f1ece4;font-weight:700;font-size:18px;border:3px solid transparent}
+  .k-cat.on{background:var(--c);color:#fff}
+  .k-items{grid-column:1;overflow:auto;padding:18px}
+  .k-items .tiles{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .k-items .tile{min-height:150px;font-size:22px;border-radius:20px}
+  .k-items .tile .price{font-size:20px}
+  .cart{grid-column:2;grid-row:2/4;background:#fff;border-left:1px solid #e5ded3;display:flex;flex-direction:column;min-height:0}
+  .cart h2{margin:0;padding:18px;border-bottom:1px solid #eee}
+  .c-lines{flex:1;overflow:auto;padding:10px}
+  .c-line{padding:12px;border-radius:14px;background:#f7f4ef;margin-bottom:8px}
+  .c-line .row{display:flex;align-items:center;gap:8px}.c-line .nm{flex:1;font-weight:700;font-size:18px}
+  .c-line .sub{color:#6b7684;font-size:14px}
+  .c-line .qty button{width:42px;height:42px;border-radius:12px;background:#e9e2d6;font-size:22px;font-weight:800;color:#1c2430}
+  .c-line .qty b{display:inline-block;min-width:26px;text-align:center;font-size:18px}
+  .c-tot{padding:14px 18px;border-top:1px solid #eee}
+  .c-tot div{display:flex;justify-content:space-between;color:#6b7684;padding:2px 0}
+  .c-tot .t{font-size:26px;font-weight:800;color:#1c2430}
+  .place{margin:0 14px 14px;min-height:76px;font-size:26px;border-radius:18px;background:#21a366;color:#fff;font-weight:800}
+  .place:disabled{opacity:.4}
+  .empty{color:#8a94a3;text-align:center;margin-top:50px;font-size:18px}
+  .modal{background:#fff;color:#1c2430;border-color:#e5ded3}
+  .mod-opt{background:#f1ece4;border-color:#e5ded3;color:#1c2430}.mod-opt.on{background:#ffe3d6;border-color:#ff6b35}
+  .mod-opt small{color:#6b7684}
+  input.notes,.field input{background:#f7f4ef;color:#1c2430;border-color:#e5ded3}
+  .pill{background:#eee;color:#555}
+  .btn{background:#f1ece4;border-color:#e5ded3;color:#1c2430}
+  .btn.primary,.btn.green{color:#fff}
+  .big-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+  .big-choice button{padding:24px;font-size:22px;font-weight:800;border-radius:16px;background:#f1ece4;border:3px solid transparent}
+  .big-choice button.on{border-color:#ff6b35;background:#ffe3d6}
+  .done{text-align:center}.done .num{font-size:72px;font-weight:900;color:#ff6b35;margin:10px 0}
+  .toast{background:#1c2430;color:#fff}
+  @media (max-width:900px){.k{grid-template-columns:1fr 300px}}
+</style>
+</head>
+<body>
+<div class="welcome" id="welcome">
+  <h1 data-brand>Syren Harbour</h1>
+  <p>Order here — skip the line!</p>
+  <div class="start">Tap to start</div>
+</div>
+<div class="k">
+  <div class="k-top"><h1 data-brand>Syren Harbour</h1><button class="btn" id="startOver">Start over</button></div>
+  <div class="k-cats" id="cats"></div>
+  <div class="k-items"><div class="tiles" id="tiles"></div></div>
+  <aside class="cart">
+    <h2>Your order</h2>
+    <div class="c-lines" id="lines"></div>
+    <div class="c-tot" id="tot"></div>
+    <button class="place" id="place" disabled>Place order</button>
+  </aside>
+</div>
+<script src="../shared/config.js"></script>
+<script src="../shared/pos-core.js"></script>
+<script src="kiosk.js"></script>
+</body>
+</html>

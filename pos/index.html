@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1720">
+<title>{brand} · POS</title>
+<link rel="stylesheet" href="../shared/styles.css">
+<link rel="stylesheet" href="pos.css">
+</head>
+<body>
+<!-- Lock screen -->
+<div id="lock" class="lock">
+  <div class="lock-box">
+    <h1 data-brand>Syren Harbour</h1>
+    <p class="muted">Enter staff PIN</p>
+    <div class="pin-dots" id="pinDots"></div>
+    <div class="keypad" id="pinPad"></div>
+    <div class="pin-err" id="pinErr"></div>
+    <a class="home-link" href="../?launcher">← Back to launcher</a>
+  </div>
+</div>
+
+<div id="app" class="pos" hidden>
+  <header class="topbar">
+    <div class="brand"><b data-brand>Syren Harbour</b><span class="muted" id="menuSrc"></span></div>
+    <div class="seg" id="orderType">
+      <button data-v="dine_in" class="on">Dine-in</button><button data-v="takeout">Takeout</button>
+    </div>
+    <div class="seg" id="priceLevel">
+      <button data-v="standard" class="on">Standard</button><button data-v="happy_hour">Happy Hour</button>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn" id="btnHeld">Held <span id="heldCount" class="pill">0</span></button>
+    <button class="btn" id="btnRecent">Recent</button>
+    <a class="btn" href="../?launcher" style="text-decoration:none;display:flex;align-items:center">Home</a>
+    <button class="btn red" id="btnLock">Lock</button>
+  </header>
+  <nav class="cats" id="cats"></nav>
+  <main class="items"><div class="tiles" id="tiles"></div></main>
+  <aside class="ticket">
+    <div class="t-head"><div><b id="ticketNo">New order</b> <span class="pill" id="ticketType">Dine-in</span></div><button class="btn ghost small" id="btnClear">Clear</button></div>
+    <div class="t-lines" id="lines"></div>
+    <div class="t-actions">
+      <button class="btn small" id="btnNote" disabled>Note</button>
+      <button class="btn small" id="btnMods" disabled>Modify</button>
+      <button class="btn small" id="btnDisc">Discount</button>
+    </div>
+    <div class="t-totals" id="totals"></div>
+    <div class="t-pay">
+      <button class="btn" id="btnHold">Hold</button>
+      <button class="btn primary" id="btnSend">Send</button>
+      <button class="btn green" id="btnCash">Cash</button>
+      <button class="btn orange charge" id="btnCharge">Charge Square</button>
+    </div>
+  </aside>
+</div>
+<script src="../shared/config.js"></script>
+<script src="../shared/pos-core.js"></script>
+<script src="pos.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{brand} · Backend</title>
+<link rel="stylesheet" href="../shared/styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="gate" class="gate">
+  <div class="gate-box">
+    <h1 data-brand>Syren Harbour</h1><p class="muted">Backend · Manager PIN</p>
+    <button class="btn orange" id="enter" style="width:100%;font-size:20px;min-height:64px">Enter PIN</button>
+    <p class="muted" style="font-size:13px">Default manager PIN is 1234 — change it in Settings.</p>
+    <a href="../?launcher" class="muted">← Back to launcher</a>
+  </div>
+</div>
+<div id="app" hidden>
+  <header class="a-top">
+    <b data-brand>Syren Harbour</b><span class="muted">Backend</span>
+    <nav class="tabs" id="tabs">
+      <button data-t="menu" class="on">Menu</button><button data-t="mods">Modifier groups</button><button data-t="orders">Orders</button><button data-t="settings">Settings</button>
+    </nav>
+    <span class="spacer"></span>
+    <span id="dirty" class="pill" hidden>Unsaved changes</span>
+    <button class="btn green" id="save">Save menu to Supabase</button>
+    <a class="btn" href="../?launcher" style="text-decoration:none;display:flex;align-items:center">Home</a>
+  </header>
+  <section id="v-menu" class="view"></section>
+  <section id="v-mods" class="view" hidden></section>
+  <section id="v-orders" class="view" hidden></section>
+  <section id="v-settings" class="view" hidden></section>
+</div>
+<script src="../shared/config.js"></script>
+<script src="../shared/pos-core.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
