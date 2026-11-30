@@ -1,94 +1,108 @@
 {
  "categories": [
   {
-   "id": "starters",
-   "name": "Starters",
-   "color": "#e4572e",
+   "id": "merch",
+   "name": "Merch",
+   "color": "#c9a45c",
    "sort": 0,
    "active": true
   },
   {
-   "id": "appetizers",
-   "name": "Appetizers",
-   "color": "#f3a712",
+   "id": "window",
+   "name": "Window",
+   "color": "#2a7a8c",
    "sort": 1,
-   "active": true
-  },
-  {
-   "id": "soup",
-   "name": "Soup",
-   "color": "#a8c686",
-   "sort": 2,
-   "active": true
-  },
-  {
-   "id": "salad",
-   "name": "Salad",
-   "color": "#4caf50",
-   "sort": 3,
-   "active": true
-  },
-  {
-   "id": "sandwiches",
-   "name": "Sandwiches",
-   "color": "#2e86ab",
-   "sort": 4,
-   "active": true
-  },
-  {
-   "id": "wraps",
-   "name": "Wraps",
-   "color": "#17a398",
-   "sort": 5,
-   "active": true
-  },
-  {
-   "id": "specialties",
-   "name": "Specialties",
-   "color": "#8e44ad",
-   "sort": 6,
-   "active": true
-  },
-  {
-   "id": "sides",
-   "name": "Sides",
-   "color": "#c0a062",
-   "sort": 7,
-   "active": true
-  },
-  {
-   "id": "kids",
-   "name": "Kids",
-   "color": "#ff7aa2",
-   "sort": 8,
-   "active": true
-  },
-  {
-   "id": "desserts",
-   "name": "Desserts",
-   "color": "#d35d6e",
-   "sort": 9,
    "active": true
   },
   {
    "id": "beverages",
    "name": "Beverages",
    "color": "#6d4c41",
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": "specialties",
+   "name": "Specials",
+   "color": "#8e44ad",
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": "starters",
+   "name": "Starters",
+   "color": "#e4572e",
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": "appetizers",
+   "name": "Appetizers",
+   "color": "#f3a712",
+   "sort": 5,
+   "active": true
+  },
+  {
+   "id": "soup",
+   "name": "Soup",
+   "color": "#a8c686",
+   "sort": 6,
+   "active": true
+  },
+  {
+   "id": "salad",
+   "name": "Salad",
+   "color": "#4caf50",
+   "sort": 7,
+   "active": true
+  },
+  {
+   "id": "sandwiches",
+   "name": "Sandwiches",
+   "color": "#2e86ab",
+   "sort": 8,
+   "active": true
+  },
+  {
+   "id": "wraps",
+   "name": "Wraps",
+   "color": "#17a398",
+   "sort": 9,
+   "active": true
+  },
+  {
+   "id": "sides",
+   "name": "Sides",
+   "color": "#c0a062",
    "sort": 10,
+   "active": true
+  },
+  {
+   "id": "kids",
+   "name": "Kids",
+   "color": "#ff7aa2",
+   "sort": 11,
+   "active": true
+  },
+  {
+   "id": "desserts",
+   "name": "Desserts",
+   "color": "#d35d6e",
+   "sort": 12,
    "active": true
   },
   {
    "id": "bar",
    "name": "Bar",
    "color": "#3f51b5",
-   "sort": 11,
+   "sort": 13,
    "active": true
   },
   {
    "id": "open-items",
    "name": "Open Items",
    "color": "#607d8b",
-   "sort": 12,
+   "sort": 14,
    "active": true
   }
  ],
@@ -102,7 +116,10 @@
    "open_price": false,
    "sort": 0,
    "active": true,
-   "image": "assets/items/beef-empanadas.webp"
+   "image": "assets/items/beef-empanadas.webp",
+   "also_in": [
+    "window"
+   ]
   },
   {
    "id": "chicken-empanadas",
@@ -113,7 +130,10 @@
    "open_price": false,
    "sort": 1,
    "active": true,
-   "image": "assets/items/chicken-empanadas.webp"
+   "image": "assets/items/chicken-empanadas.webp",
+   "also_in": [
+    "window"
+   ]
   },
   {
    "id": "jerk-chicken-egg-rolls",
@@ -124,7 +144,10 @@
    "open_price": false,
    "sort": 2,
    "active": true,
-   "image": "assets/items/jerk-chicken-egg-rolls.webp"
+   "image": "assets/items/jerk-chicken-egg-rolls.webp",
+   "also_in": [
+    "window"
+   ]
   },
   {
    "id": "popcorn-chicken",
@@ -135,7 +158,10 @@
    "open_price": false,
    "sort": 3,
    "active": true,
-   "image": "assets/items/popcorn-chicken.webp"
+   "image": "assets/items/popcorn-chicken.webp",
+   "also_in": [
+    "window"
+   ]
   },
   {
    "id": "popcorn-shrimp",
@@ -146,7 +172,10 @@
    "open_price": false,
    "sort": 4,
    "active": true,
-   "image": "assets/items/popcorn-shrimp.webp"
+   "image": "assets/items/popcorn-shrimp.webp",
+   "also_in": [
+    "window"
+   ]
   },
   {
    "id": "tenders",
@@ -190,7 +219,10 @@
    "open_price": false,
    "sort": 0,
    "active": true,
-   "image": "assets/items/cheese-sticks.webp"
+   "image": "assets/items/cheese-sticks.webp",
+   "also_in": [
+    "window"
+   ]
   },
   {
    "id": "clam-chowder-cup",
@@ -201,7 +233,10 @@
    "open_price": false,
    "sort": 0,
    "active": true,
-   "image": "assets/items/clam-chowder-cup.webp"
+   "image": "assets/items/clam-chowder-cup.webp",
+   "also_in": [
+    "window"
+   ]
   },
   {
    "id": "clam-chowder-bowl",
@@ -234,7 +269,10 @@
    "open_price": false,
    "sort": 0,
    "active": true,
-   "image": "assets/items/fried-chicken-sandwich.webp"
+   "image": "assets/items/fried-chicken-sandwich.webp",
+   "also_in": [
+    "window"
+   ]
   },
   {
    "id": "grilled-chicken-club",
@@ -267,7 +305,10 @@
    "open_price": false,
    "sort": 0,
    "active": true,
-   "image": "assets/items/grilled-chicken-cesar-wrap.webp"
+   "image": "assets/items/grilled-chicken-cesar-wrap.webp",
+   "also_in": [
+    "window"
+   ]
   },
   {
    "id": "jerk-chicken-cesar-wrap",
@@ -366,7 +407,10 @@
    "open_price": false,
    "sort": 1,
    "active": true,
-   "image": "assets/items/french-fries.webp"
+   "image": "assets/items/french-fries.webp",
+   "also_in": [
+    "window"
+   ]
   },
   {
    "id": "green-beans",
@@ -432,7 +476,10 @@
    "open_price": false,
    "sort": 7,
    "active": true,
-   "image": "assets/items/yucca-fries.webp"
+   "image": "assets/items/yucca-fries.webp",
+   "also_in": [
+    "window"
+   ]
   },
   {
    "id": "kids-chicken-tenders",
@@ -465,7 +512,10 @@
    "open_price": false,
    "sort": 0,
    "active": true,
-   "image": "assets/items/coffee.webp"
+   "image": "assets/items/coffee.webp",
+   "also_in": [
+    "window"
+   ]
   },
   {
    "id": "well-vodka",
@@ -647,6 +697,21 @@
    "open_price": true,
    "sort": 5,
    "active": true
+  },
+  {
+   "id": "syren-harbour-hat",
+   "category_id": "merch",
+   "name": "Syren Harbour Hat",
+   "price": 40,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true,
+   "image": "assets/items/syren-harbour-hat.webp",
+   "images": [
+    "assets/items/syren-harbour-hat.webp",
+    "assets/items/syren-harbour-hat-back.webp"
+   ]
   }
  ],
  "modifier_groups": [
@@ -1016,5 +1081,19 @@
    "group_id": "liquor-mixers",
    "sort": 0
   }
+ ],
+ "window_item_ids": [
+  "coffee",
+  "clam-chowder-cup",
+  "beef-empanadas",
+  "chicken-empanadas",
+  "jerk-chicken-egg-rolls",
+  "popcorn-chicken",
+  "popcorn-shrimp",
+  "cheese-sticks",
+  "french-fries",
+  "yucca-fries",
+  "fried-chicken-sandwich",
+  "grilled-chicken-cesar-wrap"
  ]
 }

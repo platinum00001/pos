@@ -12,6 +12,11 @@ window.POS_CONFIG = {
   squareEnabled: false,      // flip to true after deploying the square-terminal-checkout Edge Function
   squareFunctionName: "square-terminal-checkout",
   kioskHiddenCategories: ["open-items", "bar"],
+  windowItemIds: [ // takeout-window quick picks; same items/prices, also editable via Backend > Menu (Window checkbox)
+    "coffee", "clam-chowder-cup", "beef-empanadas", "chicken-empanadas",
+    "jerk-chicken-egg-rolls", "popcorn-chicken", "popcorn-shrimp", "cheese-sticks",
+    "french-fries", "yucca-fries", "fried-chicken-sandwich", "grilled-chicken-cesar-wrap"
+  ],
   kioskIdleSeconds: 90,
   printKitchenOnSend: false, // print a kitchen chit (new items only) every time Send is tapped (ignored when promptOnSend is on)
   autoPrintReceipt: false,   // open the print dialog for the receipt as soon as an order is paid (ignored when promptOnPay is on)

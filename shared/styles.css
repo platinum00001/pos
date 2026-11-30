@@ -114,6 +114,9 @@ body{overflow-x:hidden}
 .tile.photo .nm,.tile.photo .price{display:block;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .tile.photo .price{margin-top:3px}
 .tile.photo .mods{z-index:3;background:rgba(0,0,0,.55);border-radius:99px;padding:2px 8px}
+.tile.photo .flip{position:absolute;top:8px;left:8px;z-index:4;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.4);font-size:16px;line-height:26px;text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none}
+.tile.photo .flip:active{background:rgba(0,0,0,.75)}
+
 .tile.glyph{align-items:center;text-align:center;justify-content:center}
 .tile.glyph .t-body{align-items:center;justify-content:center}
 .tile.glyph svg{width:38px;height:38px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 8px;display:block}

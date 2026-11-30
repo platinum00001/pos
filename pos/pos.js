@@ -42,14 +42,14 @@
   }
   function renderTiles() {
     const cat = cats.find(c => c.id === S.cat);
-    const items = M.items.filter(i => i.category_id === S.cat && i.active !== false);
+    const items = POS.itemsInCategory(M.items, S.cat);
     $("#tiles").innerHTML = items.map(i => {
       const hasMods = POS.groupsForItem(i.id).length;
       const p = i.open_price ? "Open price" : money(POS.itemPrice(i, S.level));
       const hh = S.level === "happy_hour" && i.happy_hour_price != null ? `<span class="hh">HH</span>` : "";
       return POS.tileHtml(i, cat, p + hh, hasMods ? `<span class="mods">options</span>` : "");
     }).join("") || `<div class="empty">No items in this category</div>`;
-    $("#tiles").querySelectorAll(".tile").forEach(b => b.onclick = () => addItem(M.items.find(i => i.id === b.dataset.i)));
+    POS.bindTiles($("#tiles"), addItem);
   }
 
   async function addItem(item) {

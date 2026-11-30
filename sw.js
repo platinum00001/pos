@@ -2,7 +2,7 @@
    (the menu is also cached in localStorage by pos-core.js, so it works offline).
    Item photos (assets/items/*) are NOT precached: they load lazily and are kept in a
    separate runtime cache (cache-first) so they keep working offline once seen. */
-const VERSION = "pos-v6-printshare";
+const VERSION = "pos-v7-hat-window";
 const IMG_CACHE = "pos-img-v1";
 const SHELL = [
   "./", "index.html", "manifest.json", "menu.json",

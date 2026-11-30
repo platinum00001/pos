@@ -9,7 +9,7 @@
   await POS.loadMenu();
   const M = POS.menu;
   const hidden = new Set(C.kioskHiddenCategories || []);
-  const cats = M.categories.filter(c => c.active !== false && !hidden.has(c.id) && M.items.some(i => i.category_id === c.id && i.active !== false && !i.open_price));
+  const cats = M.categories.filter(c => c.active !== false && !hidden.has(c.id) && POS.itemsInCategory(M.items, c.id, { excludeOpen: true }).length);
   S.cat = cats[0] && cats[0].id;
 
   // idle reset
@@ -29,9 +29,9 @@
   }
   function renderTiles() {
     const cat = cats.find(c => c.id === S.cat); if (!cat) return;
-    const items = M.items.filter(i => i.category_id === S.cat && i.active !== false && !i.open_price);
+    const items = POS.itemsInCategory(M.items, S.cat, { excludeOpen: true });
     $("#tiles").innerHTML = items.map(i => POS.tileHtml(i, cat, money(i.price) + (POS.groupsForItem(i.id).length ? " · options" : ""))).join("");
-    $("#tiles").querySelectorAll(".tile").forEach(b => b.onclick = () => add(M.items.find(i => i.id === b.dataset.i)));
+    POS.bindTiles($("#tiles"), add);
   }
   async function add(item) {
     const groups = POS.groupsForItem(item.id);

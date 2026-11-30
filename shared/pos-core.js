@@ -52,14 +52,64 @@
 
   // ---------- Menu ----------
   let MENU = null, MENU_SOURCE = "";
+  function parseList(v) {
+    if (!v) return [];
+    if (Array.isArray(v)) return v.filter(Boolean);
+    if (typeof v === "string") {
+      try { const j = JSON.parse(v); return Array.isArray(j) ? j.filter(Boolean) : []; } catch (e) { return v ? [v] : []; }
+    }
+    return [];
+  }
+  function alsoIn(item) { return parseList(item && item.also_in); }
+  function itemImages(item) {
+    const imgs = parseList(item && item.images);
+    if (imgs.length) return imgs;
+    return item && item.image ? [item.image] : [];
+  }
+  function windowItemIds(m) {
+    const listed = parseList(m && m.window_item_ids);
+    if (listed.length) return listed;
+    return parseList(cfg().windowItemIds);
+  }
   function normalizeMenu(m) {
     const by = (a, b) => (a.sort || 0) - (b.sort || 0) || String(a.name).localeCompare(b.name);
     m.categories = (m.categories || []).slice().sort(by);
-    m.items = (m.items || []).map(i => Object.assign({}, i, { price: Number(i.price) || 0, happy_hour_price: i.happy_hour_price == null || i.happy_hour_price === "" ? null : Number(i.happy_hour_price) })).sort(by);
+    m.items = (m.items || []).map(i => {
+      const it = Object.assign({}, i, { price: Number(i.price) || 0, happy_hour_price: i.happy_hour_price == null || i.happy_hour_price === "" ? null : Number(i.happy_hour_price), also_in: alsoIn(i), images: parseList(i.images) });
+      if (!it.images.length && it.image) it.images = [it.image];
+      return it;
+    }).sort(by);
+    const winIds = windowItemIds(m);
+    if (winIds.length) {
+      const have = new Set(winIds);
+      m.items.forEach(it => {
+        if (have.has(it.id) && it.also_in.indexOf("window") < 0) it.also_in = it.also_in.concat(["window"]);
+      });
+      m.window_item_ids = winIds;
+    } else {
+      m.window_item_ids = m.items.filter(it => it.also_in.indexOf("window") >= 0).map(it => it.id);
+    }
     m.modifier_groups = (m.modifier_groups || []).slice().sort(by);
     m.modifiers = (m.modifiers || []).map(x => Object.assign({}, x, { price: Number(x.price) || 0 })).sort(by);
     m.item_modifier_groups = (m.item_modifier_groups || []).slice().sort((a, b) => (a.sort || 0) - (b.sort || 0));
     return m;
+  }
+  function itemsInCategory(items, catId, opts) {
+    opts = opts || {};
+    const list = (items || []).filter(i => {
+      if (opts.activeOnly !== false && i.active === false) return false;
+      if (opts.excludeOpen && i.open_price) return false;
+      return i.category_id === catId || alsoIn(i).indexOf(catId) >= 0;
+    });
+    if (catId === "window") {
+      const order = windowItemIds(MENU || { items: list });
+      const idx = {};
+      order.forEach((id, n) => { idx[id] = n; });
+      list.sort((a, b) => (idx[a.id] != null ? idx[a.id] : 999) - (idx[b.id] != null ? idx[b.id] : 999) || (a.sort || 0) - (b.sort || 0) || String(a.name).localeCompare(b.name));
+    } else {
+      list.sort((a, b) => (a.sort || 0) - (b.sort || 0) || String(a.name).localeCompare(b.name));
+    }
+    return list;
   }
   async function fetchBundledMenu() {
     const r = await fetch(ROOT + "menu.json", { cache: "no-store" });
@@ -116,11 +166,38 @@
   function tileHtml(item, cat, priceText, extra) {
     extra = extra || "";
     const attrs = `style="--cat:${esc(cat.color)}" data-cat="${esc(cat.id)}" data-i="${esc(item.id)}"`;
-    const src = item.image && showPhotos() ? imgUrl(item.image) : "";
+    const imgs = showPhotos() ? itemImages(item) : [];
+    const src = imgs[0] ? imgUrl(imgs[0]) : "";
     const body = `<span class="t-body"><span class="nm">${esc(item.name)}</span><span class="price">${priceText}</span></span>`;
-    if (src) return `<button class="tile photo" ${attrs}>${extra}<img src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.className='tile';this.parentNode.removeChild(this)">${body}</button>`;
+    if (src) {
+      const flip = imgs.length > 1 ? `<span class="flip" data-flip title="Show other side" aria-label="Show other side">↻</span>` : "";
+      const imgData = imgs.length > 1 ? ` data-images="${esc(imgs.join("|"))}" data-img-i="0"` : "";
+      return `<button class="tile photo" ${attrs}${imgData}>${extra}${flip}<img src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.className='tile';this.parentNode.removeChild(this)">${body}</button>`;
+    }
     if (item.open_price) return `<button class="tile glyph" ${attrs}>${extra}<span class="t-body">${glyphFor(item)}<span class="nm">${esc(item.name)}</span><span class="price">${priceText}</span></span></button>`;
     return `<button class="tile" ${attrs}>${extra}${body}</button>`;
+  }
+  function bindTiles(root, onAdd) {
+    if (!root) return;
+    root.querySelectorAll(".tile").forEach(b => {
+      const flip = b.querySelector("[data-flip]");
+      if (flip) flip.onclick = function (e) {
+        if (e.stopPropagation) e.stopPropagation();
+        if (e.preventDefault) e.preventDefault();
+        const list = (b.getAttribute("data-images") || "").split("|").filter(Boolean);
+        if (list.length < 2) return;
+        let i = (Number(b.getAttribute("data-img-i")) || 0) + 1;
+        if (i >= list.length) i = 0;
+        b.setAttribute("data-img-i", String(i));
+        const im = b.querySelector("img");
+        if (im) im.src = imgUrl(list[i]);
+      };
+      b.onclick = function (e) {
+        if (e.target && e.target.closest && e.target.closest("[data-flip]")) return;
+        const item = (MENU.items || []).find(x => x.id === b.dataset.i);
+        if (item && onAdd) onAdd(item);
+      };
+    });
   }
   function theme() { return /\btheme-classic\b/.test(document.documentElement.className) ? "classic" : "syren"; }
   const LOGO = "assets/brand/syren-logo-320.png";
@@ -327,7 +404,7 @@
   }
   document.addEventListener("DOMContentLoaded", function () { applyBrand(); detectFlexGap(); });
 
-  window.POS = { ROOT, LS, imgUrl, tileHtml, glyphFor, theme, showPhotos, cfg, money, round2, uuid, esc, el, modal, toast, keypad, pickModifiers, applyBrand,
+  window.POS = { ROOT, LS, imgUrl, tileHtml, bindTiles, itemsInCategory, alsoIn, itemImages, glyphFor, theme, showPhotos, cfg, money, round2, uuid, esc, el, modal, toast, keypad, pickModifiers, applyBrand,
     sbOn, sbSelect, sbInsert, rpc, loadMenu, fetchBundledMenu, normalizeMenu, get menu() { return MENU; }, get menuSource() { return MENU_SOURCE; },
     groupsForItem, itemPrice, printHtml, kitchenChitHtml, receiptHtml, lineUnit, lineTotal, totals, nextTicket, saveOrder, finalizeOrder, saveLocalOrder, squareCall };
 })();

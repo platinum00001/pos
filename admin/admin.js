@@ -47,10 +47,11 @@
   // ---------- Menu tab ----------
   function renderMenu() {
     const cat = W.categories.find(c => c.id === selCat);
-    const items = W.items.filter(i => i.category_id === selCat).sort((a, b) => (a.sort || 0) - (b.sort || 0));
+    const items = POS.itemsInCategory(W.items, selCat, { activeOnly: false });
+    const catCount = c => POS.itemsInCategory(W.items, c.id, { activeOnly: false }).length;
     $("#v-menu").innerHTML = `<div class="cols">
       <div class="card"><h3>Categories <button class="btn sm" id="addCat">+ Add</button></h3>
-        <div class="clist">${W.categories.map(c => `<button class="ci ${c.id === selCat ? "on" : ""}" style="--c:${esc(c.color)}" data-c="${esc(c.id)}">${esc(c.name)}${c.active === false ? " (hidden)" : ""}<small>${W.items.filter(i => i.category_id === c.id).length}</small></button>`).join("")}</div>
+        <div class="clist">${W.categories.map(c => `<button class="ci ${c.id === selCat ? "on" : ""}" style="--c:${esc(c.color)}" data-c="${esc(c.id)}">${esc(c.name)}${c.active === false ? " (hidden)" : ""}<small>${catCount(c)}</small></button>`).join("")}</div>
         <hr style="border-color:var(--line)">
         <button class="btn sm" id="dl">Download menu.json</button> <label class="btn sm" style="display:inline-flex;align-items:center">Import JSON<input type="file" id="imp" accept=".json" hidden></label>
         <button class="btn sm" id="resetBundled" style="margin-top:6px">Load bundled menu.json</button>
@@ -65,12 +66,14 @@
           <button class="btn red sm" id="delCat">Delete category (and its items)</button>
         </div>
         <div class="card"><h3>Items in ${esc(cat.name)} <button class="btn sm" id="addItem">+ Add item</button></h3>
-          <table class="wide"><thead><tr><th>Photo</th><th>Name</th><th>Price</th><th>Happy Hr</th><th>Open $</th><th>Active</th><th>Sort</th><th>Modifier groups</th><th></th></tr></thead><tbody>
-          ${items.map(i => `<tr data-i="${esc(i.id)}"><td class="ph"><span class="thumb">${i.image ? `<img src="${esc(POS.imgUrl(i.image))}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span><input type="text" data-f="image" value="${esc(i.image || "")}" placeholder="assets/items/${esc(i.id)}.webp or https://…" title="Photo path (relative to the site) or full image URL. Leave blank for a text-only tile."></td><td><input type="text" data-f="name" value="${esc(i.name)}"></td>
+          <p class="muted" style="font-size:13px;margin:0 0 10px">${cat.id === "window" ? "Window is a takeout quick-pick: it shows existing items (same prices) so you can ring them from one tab. Check or uncheck Window on an item, or toggle it here." : "Check <b>Window</b> to also show this item on the Window takeout tab without creating a second price."}</p>
+          <table class="wide"><thead><tr><th>Photo</th><th>Name</th><th>Price</th><th>Happy Hr</th><th>Open $</th><th>Active</th><th>Window</th><th>Sort</th><th>Modifier groups</th><th></th></tr></thead><tbody>
+          ${items.map(i => `<tr data-i="${esc(i.id)}"><td class="ph"><span class="thumb">${i.image ? `<img src="${esc(POS.imgUrl(i.image))}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span><input type="text" data-f="image" value="${esc(i.image || "")}" placeholder="assets/items/${esc(i.id)}.webp or https://…" title="Photo path (relative to the site) or full image URL. Leave blank for a text-only tile."></td><td><input type="text" data-f="name" value="${esc(i.name)}">${i.category_id !== cat.id ? `<div class="muted" style="font-size:11px">Home: ${esc((W.categories.find(c => c.id === i.category_id) || {}).name || i.category_id)}</div>` : ""}</td>
             <td><input type="number" step="0.01" data-f="price" value="${i.price}"></td>
             <td><input type="number" step="0.01" data-f="happy_hour_price" value="${i.happy_hour_price == null ? "" : i.happy_hour_price}" placeholder="—"></td>
             <td><input type="checkbox" data-f="open_price" ${i.open_price ? "checked" : ""}></td>
             <td><input type="checkbox" data-f="active" ${i.active !== false ? "checked" : ""}></td>
+            <td><input type="checkbox" data-f="also_window" ${POS.alsoIn(i).indexOf("window") >= 0 || i.category_id === "window" ? "checked" : ""} ${i.category_id === "window" ? "disabled" : ""} title="Also show on the Window tab"></td>
             <td><input type="number" data-f="sort" value="${i.sort || 0}" style="width:60px"></td>
             <td>${W.item_modifier_groups.filter(x => x.item_id === i.id).map(x => `<span class="gtag">${esc((W.modifier_groups.find(g => g.id === x.group_id) || {}).name || x.group_id)}</span>`).join("")} <button class="btn sm" data-a="groups">Edit</button></td>
             <td><button class="x" data-a="del">✕</button></td></tr>`).join("")}
@@ -89,9 +92,11 @@
     $("#cSort").onchange = e => { cat.sort = +e.target.value; W.categories.sort((a, b) => a.sort - b.sort); markDirty(); renderMenu(); };
     $("#cAct").onchange = e => { cat.active = e.target.checked; markDirty(); renderMenu(); };
     $("#delCat").onclick = () => {
-      if (!confirm(`Delete “${cat.name}” and its ${items.length} items?`)) return;
-      const ids = new Set(items.map(i => i.id));
+      const owned = W.items.filter(i => i.category_id === cat.id);
+      if (!confirm(`Delete “${cat.name}”${owned.length ? " and its " + owned.length + " items" : ""}? Items only listed here from another category are not deleted.`)) return;
+      const ids = new Set(owned.map(i => i.id));
       W.items = W.items.filter(i => !ids.has(i.id)); W.item_modifier_groups = W.item_modifier_groups.filter(x => !ids.has(x.item_id));
+      W.items.forEach(i => { if (i.also_in) i.also_in = POS.alsoIn(i).filter(x => x !== cat.id); });
       W.categories = W.categories.filter(c => c.id !== cat.id); selCat = W.categories[0] && W.categories[0].id; markDirty(); renderMenu();
     };
     $("#addItem").onclick = () => { const name = prompt("Item name"); if (!name) return; W.items.push({ id: newId(name), category_id: cat.id, name, price: 0, happy_hour_price: null, open_price: false, active: true, sort: items.length }); markDirty(); renderMenu(); };
@@ -99,12 +104,29 @@
       const it = W.items.find(i => i.id === tr.dataset.i);
       tr.querySelectorAll("[data-f]").forEach(inp => inp.onchange = () => {
         const f = inp.dataset.f;
+        if (f === "also_window") {
+          const cur = POS.alsoIn(it).filter(x => x !== "window");
+          it.also_in = inp.checked ? cur.concat(["window"]) : cur;
+          if (!(W.window_item_ids || []).length) W.window_item_ids = [];
+          if (inp.checked && W.window_item_ids.indexOf(it.id) < 0) W.window_item_ids = W.window_item_ids.concat([it.id]);
+          if (!inp.checked) W.window_item_ids = (W.window_item_ids || []).filter(id => id !== it.id);
+          markDirty();
+          if (selCat === "window") renderMenu();
+          return;
+        }
         it[f] = inp.type === "checkbox" ? inp.checked : (inp.type === "number" ? (inp.value === "" ? null : Number(inp.value)) : inp.value);
         if (f === "price" && it.price == null) it.price = 0;
         if (f === "image") { it.image = String(inp.value || "").trim() || null; const th = tr.querySelector(".thumb"); th.innerHTML = it.image ? `<img src="${esc(POS.imgUrl(it.image))}" alt="" onerror="this.remove()">` : ""; }
         markDirty();
       });
-      tr.querySelector("[data-a=del]").onclick = () => { if (!confirm(`Delete ${it.name}?`)) return; W.items = W.items.filter(i => i !== it); W.item_modifier_groups = W.item_modifier_groups.filter(x => x.item_id !== it.id); markDirty(); renderMenu(); };
+      tr.querySelector("[data-a=del]").onclick = () => {
+        if (it.category_id !== selCat && POS.alsoIn(it).indexOf(selCat) >= 0) {
+          it.also_in = POS.alsoIn(it).filter(x => x !== selCat);
+          if (selCat === "window") W.window_item_ids = (W.window_item_ids || []).filter(id => id !== it.id);
+          markDirty(); renderMenu(); return;
+        }
+        if (!confirm(`Delete ${it.name}?`)) return; W.items = W.items.filter(i => i !== it); W.item_modifier_groups = W.item_modifier_groups.filter(x => x.item_id !== it.id); markDirty(); renderMenu();
+      };
       tr.querySelector("[data-a=groups]").onclick = () => {
         const cur = new Set(W.item_modifier_groups.filter(x => x.item_id === it.id).map(x => x.group_id));
         const m = POS.modal(`<h2>Modifier groups · ${esc(it.name)}</h2>${W.modifier_groups.map(g => `<label class="list-row" style="display:flex;gap:10px;align-items:center;padding:10px;background:var(--panel2);border-radius:10px;margin-bottom:6px"><input type="checkbox" value="${esc(g.id)}" ${cur.has(g.id) ? "checked" : ""} style="width:22px;height:22px"> <b>${esc(g.name)}</b> <span class="muted">${g.min_select > 0 ? "required" : "optional"}, max ${g.max_select}</span></label>`).join("")}<div class="modal-actions"><button class="btn primary" data-a="ok">Done</button></div>`);
