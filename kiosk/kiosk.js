@@ -66,12 +66,42 @@
   $("#cartClose").onclick = () => $(".cart").classList.remove("open");
   $("#place").onclick = () => {
     let type = "takeout";
+    const payCard = !!(POS.cfg().kioskCardEnabled && POS.squarePay && POS.squarePay.ready());
     const m = POS.modal(`<h2>Almost done!</h2>
       <div class="big-choice"><button data-t="dine_in">🍽️ Eat here</button><button data-t="takeout" class="on">🥡 Take out</button></div>
       <label class="notes-lbl field">Your first name (for pickup)<input class="notes" id="nm" maxlength="30" placeholder="Name"></label>
-      <div class="modal-actions"><button class="btn" data-a="c">Back</button><button class="btn green" data-a="ok">Place order</button></div>`, { cls: "wide" });
+      <div class="modal-actions"><button class="btn" data-a="c">Back</button>${payCard ? `<button class="btn" data-a="ok">Pay at counter</button><button class="btn green" data-a="card">💳 Pay now by card</button>` : `<button class="btn green" data-a="ok">Place order</button>`}</div>`, { cls: "wide" });
     m.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { type = b.dataset.t; m.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("on", x === b)); });
     m.querySelector("[data-a=c]").onclick = m.close;
+    const cardBtn = m.querySelector("[data-a=card]");
+    if (cardBtn) cardBtn.onclick = async e => {
+      e.target.disabled = true;
+      const t = POS.totals(S.lines, false);
+      const o = { id: POS.uuid(), ticket: POS.nextTicket("K"), source: "kiosk", order_type: type, status: "pending_payment", price_level: "standard",
+        subtotal: t.subtotal, discount: 0, tax: t.tax, total: t.total, customer_name: m.querySelector("#nm").value.trim() || null, notes: "Kiosk card payment", _created: false, created_at: new Date().toISOString() };
+      const lines = S.lines.map(l => Object.assign({}, l));
+      try { await POS.saveOrder(o, S.lines); }
+      catch (err) { console.warn(err); e.target.disabled = false; POS.toast("Couldn't start payment — please try again or ask staff"); return; }
+      m.close();
+      clearTimeout(idleT);
+      const r = await POS.squarePay.open({ order: o, lines, mode: "kiosk" });
+      bump();
+      if (!r) {
+        if (confirm("Payment cancelled. Send your order and pay at the counter instead?")) {
+          await POS.finalizeOrder(o, { status: "sent" });
+          POS.printSharePrompt({ order: o, lines: lines, unpaid: true, title: "ORDER - PAY AT COUNTER" }, "kiosk", () => reset());
+        } else { await POS.finalizeOrder(o, { status: "void" }); }
+        return;
+      }
+      o.tip = r.tip || 0; o.paid_at = new Date().toISOString();
+      await POS.finalizeOrder(o, { status: "paid", tender: r.tender, tip: o.tip, paid_at: o.paid_at });
+      const rows = (o.tip ? [{ label: "Tip", amount: o.tip }] : []).concat([{ label: r.label, amount: POS.round2(o.total + o.tip) }]);
+      if (C.kioskPrintSlip) POS.printHtml(POS.kitchenChitHtml(o, lines, "ORDER - PAID"));
+      const d = POS.printSharePrompt({ order: o, lines: lines, tenderRows: rows, title: "ORDER - PAID" }, "kiosk", () => reset());
+      d.querySelectorAll(".muted").forEach(function (tot) { if (/pay at the counter/.test(tot.textContent)) tot.textContent = "Paid " + money(o.total + o.tip) + " · " + r.label + ". Thank you!"; });
+      let to = setTimeout(function () { if (document.body.contains(d)) { d.close(); reset(); } }, 30000);
+      d.addEventListener("pointerdown", function () { clearTimeout(to); to = setTimeout(function () { if (document.body.contains(d)) { d.close(); reset(); } }, 60000); }, true);
+    };
     m.querySelector("[data-a=ok]").onclick = async e => {
       e.target.disabled = true;
       const t = POS.totals(S.lines, false);

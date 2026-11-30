@@ -11,6 +11,19 @@ window.POS_CONFIG = {
   staffPin: "7171",          // POS lock-screen PIN (change in Backend > Settings or here)
   squareEnabled: false,      // flip to true after deploying the square-terminal-checkout Edge Function
   squareFunctionName: "square-terminal-checkout",
+  // ---- Square card payments from any browser (Web Payments SDK + Edge Function "square-payment"). See docs/SETUP.md §10.
+  // Application ID + Location ID are PUBLIC values (safe here). The access token is a Supabase secret, never in this file.
+  cardEnabled: false,        // flip to true once SQUARE_ACCESS_TOKEN / SQUARE_LOCATION_ID / SQUARE_ENV secrets are set
+  squareEnv: "sandbox",      // "sandbox" while testing, "production" to take real cards (must match SQUARE_ENV + the app ID)
+  squareAppId: "",           // Square Developer Dashboard > your app > Credentials > Application ID (sandbox-sq0idb-... or sq0idp-...)
+  squareLocationId: "",      // Square Developer Dashboard > your app > Locations (Syren Harbour location ID, e.g. L...)
+  squarePaymentFunction: "square-payment",
+  cardOnFileEnabled: true,   // "Card on file" + "Save this card" (needs manager PIN; customer must agree)
+  cardTips: true, cardTipPresets: [0, 15, 18, 20],
+  kioskCardEnabled: false,   // kiosk: "Pay now by card" (card form + Apple/Google Pay; no saved cards on the kiosk)
+  // ---- Square Point of Sale app hand-off ("Square app (Reader)") for Android / iPhone / iPad with the Square POS app + a Square Reader
+  squareAppEnabled: false,   // needs squareAppId (production app ID) + the callback URL registered under Point of Sale API in the dashboard
+  squareAppCallbackUrl: "",  // blank = this page + "?square_cb=1" -> https://platinum00001.github.io/pos/pos/?square_cb=1
   kioskHiddenCategories: ["open-items", "bar"],
   windowItemIds: [ // takeout-window quick picks; same items/prices, also editable via Backend > Menu (Window checkbox)
     "coffee", "clam-chowder-cup", "beef-empanadas", "chicken-empanadas",

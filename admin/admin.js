@@ -209,6 +209,17 @@
         <label class="field">Staff POS PIN<input id="sPin" inputmode="numeric" value="${esc(c.staffPin)}"></label></div>
         <div class="row2"><label class="field">Kiosk idle reset (seconds)<input id="sIdle" type="number" value="${c.kioskIdleSeconds}"></label>
         <label class="field">Square Terminal enabled<input id="sSq" type="checkbox" ${c.squareEnabled ? "checked" : ""}></label></div>
+        <h3 style="margin-top:16px">Square card payments (this device)</h3>
+        <p class="muted" style="font-size:13px">Pay by card / Apple Pay / Google Pay / card on file go through Square. Application ID and Location ID are public; the access token stays in Supabase secrets. Setup: docs/SETUP.md §10.</p>
+        <div class="row2"><label class="field">Card payments enabled<input id="sCard" type="checkbox" ${c.cardEnabled ? "checked" : ""}></label>
+        <label class="field">Environment<select id="sSqEnv"><option value="sandbox" ${c.squareEnv !== "production" ? "selected" : ""}>Sandbox (test cards)</option><option value="production" ${c.squareEnv === "production" ? "selected" : ""}>Production (real cards)</option></select></label></div>
+        <label class="field">Square Application ID<input id="sSqApp" value="${esc(c.squareAppId || "")}" placeholder="sandbox-sq0idb-… or sq0idp-…"></label>
+        <label class="field">Square Location ID<input id="sSqLoc" value="${esc(c.squareLocationId || "")}" placeholder="L…"></label>
+        <div class="row2"><label class="field">Card on file (saved cards)<input id="sCof" type="checkbox" ${c.cardOnFileEnabled !== false ? "checked" : ""}></label>
+        <label class="field">Kiosk: Pay now by card<input id="sKCard" type="checkbox" ${c.kioskCardEnabled ? "checked" : ""}></label></div>
+        <div class="row2"><label class="field">Square app (Reader) hand-off<input id="sSqApp2" type="checkbox" ${c.squareAppEnabled ? "checked" : ""}></label>
+        <label class="field">Tip buttons on card screen<input id="sTips" type="checkbox" ${c.cardTips !== false ? "checked" : ""}></label></div>
+        <button class="btn" id="sSqTest">Test Square connection</button> <span class="muted" id="sSqRes" style="font-size:13px"></span>
         <h3 style="margin-top:16px">Printing &amp; sharing (this device)</h3>
         <p class="muted" style="font-size:13px">After Pay or Send, a prompt lets you share a PDF (receipt or kitchen ticket) to a printer app, open the system print dialog, or download the file. Share needs a tap — phones can’t auto-open the share sheet. If a prompt is on, it is used instead of auto-print so two dialogs don’t stack.</p>
         <div class="row2"><label class="field">Prompt to print / share after payment<input id="sPromptPay" type="checkbox" ${c.promptOnPay !== false ? "checked" : ""}></label>
@@ -225,7 +236,7 @@
         <p class="muted" style="font-size:13px">Stored hashed in Supabase. Needed to open Backend, save the menu and view orders.</p>
         <button class="btn orange" id="mPin">Change manager PIN</button>
         <h3 style="margin-top:20px">Status</h3>
-        <p>Supabase: ${POS.sbOn() ? esc(c.supabaseUrl) : "not configured"}<br>Menu loaded from: ${esc(POS.menuSource)}<br>Square: ${c.squareEnabled ? "enabled (calls Edge Function " + esc(c.squareFunctionName) + ")" : "stubbed — see README"}</p>
+        <p>Supabase: ${POS.sbOn() ? esc(c.supabaseUrl) : "not configured"}<br>Menu loaded from: ${esc(POS.menuSource)}<br>Square Terminal: ${c.squareEnabled ? "enabled (calls Edge Function " + esc(c.squareFunctionName) + ")" : "off — see docs/SETUP.md"}<br>Card payments: ${c.cardEnabled && c.squareAppId && c.squareLocationId ? "on (" + esc(c.squareEnv || "sandbox") + ")" : "off — waiting on Square keys"}<br>Square app hand-off: ${c.squareAppEnabled && c.squareAppId ? "on" : "off"}</p>
       </div></div>`;
     $("#sSave").onclick = () => {
       const pin = $("#sPin").value.trim();
@@ -235,9 +246,20 @@
         kioskIdleSeconds: Math.max(15, Number($("#sIdle").value) || 90), squareEnabled: $("#sSq").checked,
         printKitchenOnSend: $("#sPK").checked, autoPrintReceipt: $("#sPR").checked, kioskPrintSlip: $("#sPKi").checked,
         promptOnPay: $("#sPromptPay").checked, promptOnSend: $("#sPromptSend").checked, printDefaultDoc: $("#sDefDoc").value,
-        theme: $("#sTheme").value, showPhotos: $("#sPhotos").checked });
+        theme: $("#sTheme").value, showPhotos: $("#sPhotos").checked,
+        cardEnabled: $("#sCard").checked, squareEnv: $("#sSqEnv").value, squareAppId: $("#sSqApp").value.trim(), squareLocationId: $("#sSqLoc").value.trim(),
+        cardOnFileEnabled: $("#sCof").checked, kioskCardEnabled: $("#sKCard").checked, squareAppEnabled: $("#sSqApp2").checked, cardTips: $("#sTips").checked });
       if ($("#sTheme").value !== POS.theme()) { location.reload(); return; }
       POS.applyBrand(); POS.toast("Saved on this device"); renderSettings();
+    };
+    $("#sSqTest").onclick = async () => {
+      const out = $("#sSqRes"); out.textContent = "Checking…";
+      try {
+        const r = await fetch(`${c.supabaseUrl}/functions/v1/${c.squarePaymentFunction || "square-payment"}`, { method: "POST", headers: { apikey: c.supabaseKey, Authorization: "Bearer " + c.supabaseKey, "Content-Type": "application/json" }, body: JSON.stringify({ action: "status" }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) out.textContent = "Edge Function not reachable (" + r.status + "). Deploy square-payment.";
+        else out.textContent = j.configured ? `Connected · ${j.env} · location ${j.location_id}` + (j.env !== ($("#sSqEnv").value) ? " ⚠️ environment differs from this device" : "") : "Function is live, but Square secrets aren't set yet.";
+      } catch (e) { out.textContent = "Couldn't reach Supabase: " + e.message; }
     };
     $("#sReset").onclick = () => { const was = POS.theme(); LS.del("pos.settings"); if (was !== "syren") { location.reload(); return; } POS.applyBrand(); renderSettings(); POS.toast("Defaults restored"); };
     $("#mPin").onclick = async () => {

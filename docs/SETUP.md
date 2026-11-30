@@ -199,3 +199,86 @@ The logo was recreated from the coffee-cup logo photo. Master files are in the "
 4. Set the item's Photo field in Backend and save to Supabase.
 
 Real photos always beat generated ones. Drop a real photo in with the same crop and size whenever you have one.
+
+## 10. Square card payments from any browser (Pay by card, Apple Pay / Google Pay, card on file, Square app hand-off)
+
+**How it works.** Charge → **Pay by card** opens Square's Web Payments SDK card form (an iframe hosted by Square) plus Apple Pay /
+Google Pay buttons where the device supports them. The browser turns the card into a one-time token; our code never sees the card
+number. The token goes to the Supabase Edge Function **`square-payment`**, which (1) creates an itemized Square Order (ad-hoc line
+items with modifiers, discount, 7% meals tax), (2) calls CreatePayment with the token, `order_id`, tip and idempotency key
+`<POS order id>-<attempt>`, (3) writes `square_payment_id`, `square_order_id`, `payment_status`, `card_brand`, `card_last4`,
+`receipt_url`, `paid_at` onto `pos_orders`. Declines come back with a plain-English reason (e.g. "Security code (CVV) didn't match")
+and the order stays open for another try. After approval the usual Print / Share prompt appears.
+Other Charge options: **Card on file**, **Square app (Reader)** and **Square Terminal** (§ README). Cash is unchanged.
+Kiosk: optional **Pay now by card** (card form + wallets only, no saved cards).
+
+Nothing is live until the values below are set; until then the card options are greyed out with "Needs Square keys".
+Test the screens any time with **`?sqmock=1`** on the POS or kiosk URL (TEST MODE badge, nothing is charged; `?sqmock=0` turns it off).
+
+### 10.1 Values James needs to get (Square Developer Dashboard)
+1. Sign in at https://developer.squareup.com/apps with the Square account that owns Syren Harbour → **Create app** (name it "Syren POS").
+2. Top of the app page: toggle **Sandbox / Production**. Do sandbox first, then repeat for production.
+3. **Credentials** page:
+   - **Application ID** (`sandbox-sq0idb-…` in sandbox, `sq0idp-…` in production) → public, goes in config as `squareAppId`.
+   - **Access token** (sandbox token shown there; production: *Show* under Production access token) → SECRET → Supabase secret `SQUARE_ACCESS_TOKEN`.
+4. **Locations** page (left menu): copy the Location ID for *Syren Harbour – 71 Water Street* (`L…`) → config `squareLocationId`
+   **and** Supabase secret `SQUARE_LOCATION_ID`. (Sandbox has its own "Default Test Account" location ID.)
+5. Sandbox testing needs the sandbox test seller: Dashboard → **Sandbox test accounts** → open it once so the location exists.
+   Test cards: https://developer.squareup.com/docs/devtools/sandbox/payments (e.g. Visa 4111 1111 1111 1111, any future date, CVV 111, ZIP 12345;
+   declines: CVV 911 → CVV_FAILURE, ZIP 99999 → ADDRESS_VERIFICATION_FAILURE, card 4000 0000 0000 0002 → GENERIC_DECLINE; full list on that page).
+
+### 10.2 Turn it on
+```bash
+# secrets (Supabase dashboard → Project james-sites → Edge Functions → Secrets, or CLI):
+supabase secrets set SQUARE_ACCESS_TOKEN=EAAA... SQUARE_LOCATION_ID=L... SQUARE_ENV=sandbox --project-ref oiousqgzqcjanikglkxl
+supabase functions deploy square-payment --no-verify-jwt --project-ref oiousqgzqcjanikglkxl   # already deployed; redeploy after edits
+```
+Then in `shared/config.js` (all devices) or Backend → Settings → *Square card payments* (one device):
+`cardEnabled: true`, `squareEnv: "sandbox"`, `squareAppId: "sandbox-sq0idb-…"`, `squareLocationId: "L…"`.
+Backend → Settings → **Test Square connection** should say *Connected · sandbox · location L…*.
+Going live = production Application ID + production token + production Location ID, `SQUARE_ENV=production`, `squareEnv: "production"`.
+The browser env and `SQUARE_ENV` must match (a sandbox token can't charge a production card token and vice versa).
+
+The `square-payment` function runs with `verify_jwt` off (the site uses the new `sb_publishable_` key, which isn't a JWT). It protects itself:
+amounts must equal the saved `pos_orders.total`, an order with a Square payment can't be charged twice, and every customer /
+card-on-file action requires the **manager PIN** (checked server-side against `pos_settings`, same PIN as Backend).
+
+### 10.3 Card on file
+Charge → **Card on file** (or "Customer / saved cards" inside Pay by card): find the customer by full phone or email in Square
+Customers, or add them. Saved cards show as "Charge Visa •••• 1111 12/29". To save a new card, tick **Save this card for next time
+(customer agrees)** before paying: the card is tokenized with intent `CHARGE_AND_STORE` and stored on the Square customer after the
+payment succeeds. Only ask with the customer's OK (Square's rules require their consent). Apple Pay / Google Pay can't be saved.
+
+### 10.4 Apple Pay domain verification (one-time, needed for the Apple Pay button)
+Apple verifies the **domain**, and our site is a project page at `platinum00001.github.io/pos/`, so the file must sit at the
+**domain root**: `https://platinum00001.github.io/.well-known/apple-developer-merchantid-domain-association`.
+1. Square Developer Dashboard → your app → **Apple Pay** (sandbox and production each) → **Add domain** → `platinum00001.github.io`
+   → download the verification file.
+2. Create (or use) the GitHub repo **`platinum00001/platinum00001.github.io`** (the user site). Add the file at
+   `.well-known/apple-developer-merchantid-domain-association` (no extension) **and** an empty `.nojekyll` file at the repo root
+   (otherwise GitHub Pages hides dot-folders). Enable Pages on `main`.
+3. Back in the dashboard click **Verify**. Apple Pay then shows in Safari on iPhone/iPad/Mac with a card in Wallet.
+   (If you later move to a custom domain, e.g. `pos.syrenharbour.com`, verify that domain instead.)
+Google Pay needs no domain step (it appears in Chrome/Android when the customer has a card saved in Google Pay).
+Safari's **camera card scan** works inside the Square card field on iPhone/iPad automatically (tap the card number field → *Scan Card*).
+
+### 10.5 Square app (Reader) hand-off — Square Point of Sale API
+For an Android phone/tablet or iPhone/iPad that has the **Square Point of Sale** app installed and signed in to Syren Harbour, with a
+Square Reader paired to that app (~$59 contactless + chip reader). Charge → **Square app (Reader)** saves the open ticket on the
+device, opens Square POS with the amount (cents, USD), note "Syren POS order #P-…", `state`/`REQUEST_METADATA` = the POS order id;
+after the customer taps, Square returns to the callback URL and the POS marks the order paid (tender `square_app`, transaction id in
+`square_checkout_id`) and shows the Print / Share prompt. Cancel or errors bring the ticket back on screen, still open.
+Setup:
+1. Developer Dashboard → your app → toggle **Production** (the POS API is production-only) → **Point of Sale API**.
+2. Under **Web** → *Web callback URLs* add exactly: `https://platinum00001.github.io/pos/pos/?square_cb=1`
+   (if you change `squareAppCallbackUrl` in config, register that instead). Save.
+3. Config / Backend → Settings: `squareAppEnabled: true`, `squareAppId: "sq0idp-…"` (production Application ID),
+   optional `squareLocationId` (the request then fails if the app is signed in to another location).
+Notes: the Toast tablet can't run the Square app (no Google Play). Tips entered inside the Square app are recorded in Square but not
+copied back to our POS (the callback doesn't include amounts). Tender types offered: card + card on file (`squareAppTenders` to change).
+
+### 10.6 Fees (Square US, Free plan, checked Nov 2026 — confirm on squareup.com/pricing)
+- Pay by card / Apple Pay / Google Pay through the Web Payments SDK = **Online API: 2.9% + 30¢**.
+- Card on file and manually keyed cards = **3.5% + 15¢**.
+- Square Terminal or Square Reader (via the Square app) tap / dip / swipe = **2.6% + 15¢** (cheapest; use for in-person when you can).
+Card-not-present payments also carry more chargeback risk than a tap.

@@ -78,6 +78,10 @@ status/payment updates, the orders list and PIN changes go through `SECURITY DEF
 `pos_finalize_order`, `pos_admin_list_orders`, `pos_change_manager_pin`) that check the manager PIN where needed.
 Only the public publishable key is in the repo. **This is a staff prototype**: anyone with the URL could insert junk orders.
 
+## Square card payments (Pay by card, Apple/Google Pay, card on file, Square app)
+Charge opens a chooser: **Pay by card** (Square's secure card form + Apple Pay / Google Pay), **Card on file**, **Square app (Reader)** and **Square Terminal**.
+All card options stay off until the Square keys are set. Setup, values to collect and fees: `docs/SETUP.md` §10. Preview the screens with `?sqmock=1`.
+
 ## Turn on Square tap-to-pay (Square Terminal)
 Until this is done, **Charge Square** saves the order as *pending payment* and shows a "not connected" screen with a
 *Mark paid (card)* button.

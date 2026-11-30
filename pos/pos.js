@@ -15,7 +15,7 @@
     paintPin();
     const want = String(POS.cfg().staffPin || "7171");
     if (pin.length >= want.length) {
-      if (pin === want) { pin = ""; paintPin(); unlock(); }
+      if (pin === want) { POS._mgrPin = POS._mgrPin || pin; pin = ""; paintPin(); unlock(); }
       else { pin = ""; paintPin(); const e = $("#pinErr"); e.textContent = "Wrong PIN — try again"; e.classList.remove("shake"); void e.offsetWidth; e.classList.add("shake"); if (navigator.vibrate) try { navigator.vibrate(120); } catch (x) {} }
     }
   }
@@ -26,7 +26,8 @@
   function closeSheet() { $(".ticket").classList.remove("open"); }
   $("#ticketBar").onclick = openSheet;
   $("#ticketClose").onclick = closeSheet;
-  function unlock() { $("#lock").hidden = true; $("#app").hidden = false; }
+  function unlock() { $("#lock").hidden = true; $("#app").hidden = false; if (afterUnlock) { const f = afterUnlock; afterUnlock = null; setTimeout(f, 50); } }
+  let afterUnlock = null;
   paintPin();
   $("#btnLock").onclick = lock;
 
@@ -254,8 +255,82 @@
     };
   };
 
-  // Charge Square (Terminal API via Supabase Edge Function)
-  $("#btnCharge").onclick = async () => {
+  // Charge: choose Card (Web Payments SDK), Card on file, Square app (Reader) hand-off, or Square Terminal
+  $("#btnCharge").onclick = () => {
+    const t = POS.totals(S.lines, S.discount);
+    const c = POS.cfg();
+    const cardOk = POS.squarePay && POS.squarePay.ready();
+    const appOk = POS.squareApp && POS.squareApp.ready();
+    const pf = POS.squareApp ? POS.squareApp.platform() : "other";
+    const note = (on, msg) => on ? "" : `<small class="muted">${msg}</small>`;
+    const m = POS.modal(`<h2>Charge</h2><div class="pay-total">${money(t.total)}</div>
+      <div class="charge-opts">
+        <button class="btn green" data-k="card" ${cardOk ? "" : "disabled"}>💳 Pay by card<small>Type or scan card · Apple Pay · Google Pay</small>${note(cardOk, "Needs Square keys — Backend › Settings")}</button>
+        ${c.cardOnFileEnabled !== false ? `<button class="btn" data-k="cof" ${cardOk ? "" : "disabled"}>👤 Card on file<small>Find customer · charge a saved card</small>${note(cardOk, "Needs Square keys")}</button>` : ""}
+        ${`<button class="btn" data-k="app" ${appOk && pf !== "other" ? "" : "disabled"}>📱 Square app (Reader)<small>Opens Square Point of Sale on this ${pf === "ios" ? "iPhone/iPad" : "device"}</small>${note(appOk && pf !== "other", appOk ? "Android or iOS with the Square app only" : "Needs Square Application ID — Backend › Settings")}</button>`}
+        <button class="btn orange" data-k="term">📟 Square Terminal<small>Customer taps on the Terminal</small>${note(c.squareEnabled, "Terminal not paired yet")}</button>
+      </div>
+      <div class="modal-actions"><button class="btn ghost" data-a="c">Cancel</button></div>`, { cls: "charge-modal" });
+    m.querySelector("[data-a=c]").onclick = m.close;
+    m.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+      m.close();
+      const k = b.dataset.k;
+      if (k === "card" || k === "cof") chargeCard(k === "cof");
+      else if (k === "app") chargeApp();
+      else chargeTerminal();
+    });
+  };
+
+  // Pay by card / card on file (Square Web Payments SDK -> Edge Function square-payment)
+  async function chargeCard(startWithCustomer) {
+    const lines = S.lines.map(l => Object.assign({}, l));
+    const o = await persist("pending_payment");
+    const r = await POS.squarePay.open({ order: o, lines, mode: "pos", startWithCustomer, pin: POS._mgrPin });
+    if (!r) { POS.toast("Card payment cancelled — order still open"); return; }
+    o.tip = r.tip || 0; o.paid_at = new Date().toISOString();
+    Object.assign(o, { square_payment_id: r.payment_id, card_brand: r.card && r.card.brand, card_last4: r.card && r.card.last4 });
+    await POS.finalizeOrder(o, { status: "paid", tender: r.tender, tip: o.tip, paid_at: o.paid_at });
+    const rows = [];
+    if (o.tip) rows.push({ label: "Tip", amount: o.tip });
+    rows.push({ label: r.label + (r.env === "mock" ? " (TEST)" : r.env === "sandbox" ? " (SANDBOX)" : ""), amount: POS.round2(o.total + o.tip) });
+    if (r.payment_id) rows.push({ label: "Square ref " + String(r.payment_id).slice(-8), amount: null });
+    POS.toast("Approved · " + r.label);
+    paidScreen(o, lines, rows);
+  }
+
+  // Square Point of Sale app hand-off (Reader paired to the Square app). The page is left and re-opened by Square's callback.
+  async function chargeApp() {
+    const lines = S.lines.map(l => Object.assign({}, l));
+    const o = await persist("pending_payment");
+    const r = POS.squareApp.charge(Object.assign({}, o), lines);
+    if (r.error) { alert(r.error); return; }
+    POS.toast("Opening Square…", 4000);
+  }
+  async function handleSquareAppReturn() {
+    const cb = POS.squareApp && POS.squareApp.parseCallback();
+    if (!cb) return;
+    POS.squareApp.cleanUrl();
+    const pend = POS.squareApp.peekPending();
+    if (!pend || !pend.order || (cb.state && pend.order.id !== cb.state)) { if (!cb.ok) POS.toast(cb.message || "Square app returned no result", 4000); return; }
+    const o = pend.order, lines = pend.lines || [];
+    if (!cb.ok) {
+      POS.squareApp.takePending();
+      Object.assign(S, { lines: lines, order: o, sel: -1 }); renderTicket();
+      afterUnlock = () => POS.modal(`<h2>Square app: not paid</h2><p>⚠️ ${esc(cb.message)}${cb.code ? ` <span class="muted">(${esc(cb.code)})</span>` : ""}</p><p class="muted">Ticket ${esc(o.ticket)} is back on screen and still open.</p><div class="modal-actions"><button class="btn primary" onclick="this.closest('.modal-back').remove()">OK</button></div>`);
+      if ($("#lock").hidden) unlock();
+      return;
+    }
+    POS.squareApp.takePending();
+    const txn = cb.transaction_id || ("client:" + cb.client_transaction_id);
+    o.paid_at = new Date().toISOString();
+    await POS.finalizeOrder(o, { status: "paid", tender: "square_app", square_checkout_id: txn, paid_at: o.paid_at });
+    const rows = [{ label: "Square card (Reader)", amount: o.total }, { label: "Square txn " + String(txn).slice(-10), amount: null }];
+    afterUnlock = () => { POS.toast("Paid in Square app · Ticket " + o.ticket); S.order = o; S.lines = lines; paidScreen(o, lines, rows); };
+    if ($("#lock").hidden) unlock();
+  }
+
+  // Square Terminal (Terminal API via Supabase Edge Function)
+  async function chargeTerminal() {
     const lines = S.lines.map(l => Object.assign({}, l));
     const o = await persist("pending_payment");
     const amountCents = Math.round(o.total * 100);
@@ -307,7 +382,7 @@
     } catch (e) {
       body.innerHTML = `<p>⚠️ Square error: ${esc(e.message)}</p><p class="muted">The order is saved as pending payment.</p>`;
     }
-  };
+   }
 
   $("#btnRecent").onclick = () => {
     const all = LS.get("pos.orders", []).filter(o => o.source !== "kiosk").slice(0, 30);
@@ -316,4 +391,5 @@
   };
 
   renderCats(); renderTiles(); renderTicket();
+  handleSquareAppReturn();
 })();

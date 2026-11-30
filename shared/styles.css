@@ -151,3 +151,42 @@ body{overflow-x:hidden}
   .print-preview{max-height:30vh}
   .print-preview .r-logo{width:12mm!important;height:12mm!important}
 }
+
+/* ---- Charge chooser + Square card payments (shared/square-pay.js) ---- */
+.charge-opts{display:grid;gap:10px}
+.charge-opts .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:64px;font-size:18px;gap:2px}
+.charge-opts .btn small{font-size:13px;font-weight:500;opacity:.85}
+.charge-opts .btn small.muted{color:inherit;opacity:.7;font-style:italic}
+.modal.sq-modal{width:min(520px,100%)}
+.sq-modal h2 .pill{vertical-align:middle;margin-left:6px}
+.pill.sq-test{background:#5a4210;color:#ffd77a}
+.sq-total{margin:4px 0 2px}
+.sq-sub{text-align:center;margin-bottom:12px;font-size:14px}
+.sq-tips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.sq-tips .btn{min-height:44px;padding:8px 4px}
+.sq-cust{margin-bottom:12px}
+.sq-cust>.btn{width:100%}
+.sq-cust-body{margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.sq-find{display:flex;gap:6px;flex-wrap:wrap}
+.sq-find input{flex:1 1 140px;min-width:0;padding:10px}
+.sq-results{margin-top:8px}
+.sq-results .list-row{background:var(--panel)}
+.sq-new{margin-top:8px}.sq-new summary{cursor:pointer;color:var(--muted);padding:6px 0}
+.sq-chip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.sq-cards{display:grid;gap:6px}
+.sq-wallets{display:grid;gap:8px;margin-bottom:8px}
+.sq-apple{-webkit-appearance:-apple-pay-button;-apple-pay-button-type:plain;-apple-pay-button-style:black;height:48px;border-radius:12px;cursor:pointer}
+.sq-google{min-height:48px}
+.sq-mock-wallet{-webkit-appearance:none;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.sq-gpay-mock{width:100%;height:48px;border-radius:12px;background:#000;color:#fff;font-weight:700;font-size:18px}
+.sq-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:6px 0 10px}
+.sq-or:before,.sq-or:after{content:"";flex:1;border-top:1px solid var(--line)}
+.sq-card{min-height:90px}
+.sq-mock{border:1px dashed var(--line);border-radius:12px;padding:12px}
+.sq-mock p{margin:4px 0 8px;font-size:13px}.sq-mock select{width:100%}
+.sq-save{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:15px}
+.sq-save input{width:22px;height:22px}
+.sq-err{margin-top:10px;padding:10px 12px;border-radius:10px;background:#4a1f22;color:#ffb3b6;font-weight:600}
+.sq-fine{font-size:12px;margin:10px 0 0}
+.kiosk-pay{display:grid;gap:10px;margin-top:12px}
+.kiosk-pay .btn{min-height:60px;font-size:20px}
