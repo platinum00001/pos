@@ -99,10 +99,18 @@
    "active": true
   },
   {
+   "id": "pies",
+   "name": "22\" Hand-Tossed NYC-Style Pies",
+   "color": "#c44536",
+   "sort": 14,
+   "active": true,
+   "description": "All pies are hand-stretched to a massive 22 inches on our house-fermented dough, baked crisp on stone, and cut into 8 giant New York slices (or 12 party slices upon request)."
+  },
+  {
    "id": "open-items",
    "name": "Open Items",
    "color": "#607d8b",
-   "sort": 14,
+   "sort": 15,
    "active": true
   }
  ],
@@ -639,6 +647,94 @@
    "image": "assets/items/btl-cabernet.webp"
   },
   {
+   "id": "the-water-street-classic",
+   "category_id": "pies",
+   "name": "THE WATER STREET CLASSIC (CHEESE)",
+   "price": 29.0,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true,
+   "description": "Crushed plum tomato sauce, aged whole-milk mozzarella, grated Pecorino Romano, and a drizzle of extra-virgin olive oil."
+  },
+  {
+   "id": "old-school-brooklyn-pepperoni",
+   "category_id": "pies",
+   "name": "OLD-SCHOOL BROOKLYN PEPPERONI",
+   "price": 34.0,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 1,
+   "active": true,
+   "description": "Crushed plum tomato sauce, aged mozzarella, and generous layers of crispy cup-and-char pepperoni finished with wildflower honey and oregano."
+  },
+  {
+   "id": "the-syren-harbour-jerk-chicken",
+   "category_id": "pies",
+   "name": "THE SYREN HARBOUR JERK CHICKEN",
+   "price": 39.0,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 2,
+   "active": true,
+   "description": "House-marinated spicy jerk chicken, sweet caramelized onions, roasted red peppers, smoked mozzarella, and a finishing drizzle of scotch bonnet honey and fresh scallions."
+  },
+  {
+   "id": "island-pernil-sweet-plantain",
+   "category_id": "pies",
+   "name": "ISLAND PERNIL & SWEET PLANTAIN",
+   "price": 40.0,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 3,
+   "active": true,
+   "description": "Slow-roasted garlic-citrus porchetta pernil, caramelized maduros (sweet plantains), aged mozzarella, pickled red onions, and a smoky garlic-aioli swirl."
+  },
+  {
+   "id": "woods-hole-garlic-shrimp-white-pie",
+   "category_id": "pies",
+   "name": "WOODS HOLE GARLIC SHRIMP WHITE PIE",
+   "price": 42.0,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 4,
+   "active": true,
+   "description": "Roasted garlic & herb ricotta cream base (no red sauce), mojo criollo-marinated shrimp, fresh spinach, shaved parmesan, and lemon zest."
+  },
+  {
+   "id": "the-harbour-supreme",
+   "category_id": "pies",
+   "name": "THE HARBOUR SUPREME",
+   "price": 40.0,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 5,
+   "active": true,
+   "description": "Crushed plum tomato sauce, aged mozzarella, cup-and-char pepperoni, sweet Italian sausage, roasted mushrooms, green bell peppers, and red onions."
+  },
+  {
+   "id": "caribbean-garden-vegetable",
+   "category_id": "pies",
+   "name": "CARIBBEAN GARDEN VEGETABLE",
+   "price": 36.0,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 6,
+   "active": true,
+   "description": "Crushed plum tomato sauce, aged mozzarella, charred sweet corn, black beans, roasted bell peppers, red onions, and fresh cilantro-lime crema."
+  },
+  {
+   "id": "build-your-own-22-pie",
+   "category_id": "pies",
+   "name": "Build Your Own 22\" Pie",
+   "price": 29.0,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 7,
+   "active": true,
+   "description": "Starts with our 22\" Classic Cheese ($29.00)"
+  },
+  {
    "id": "open-food",
    "category_id": "open-items",
    "name": "Open Food",
@@ -763,6 +859,20 @@
    "min_select": 0,
    "max_select": 2,
    "sort": 6
+  },
+  {
+   "id": "pie-standard-toppings",
+   "name": "Standard Toppings",
+   "min_select": 0,
+   "max_select": 10,
+   "sort": 7
+  },
+  {
+   "id": "pie-premium-toppings",
+   "name": "Premium Toppings",
+   "min_select": 0,
+   "max_select": 6,
+   "sort": 8
   }
  ],
  "modifiers": [
@@ -968,6 +1078,118 @@
    "name": "Pineapple",
    "price": 0,
    "sort": 8
+  },
+  {
+   "id": "pie-standard-toppings--cup-and-char-pepperoni",
+   "group_id": "pie-standard-toppings",
+   "name": "Cup-and-Char Pepperoni",
+   "price": 4.0,
+   "sort": 0
+  },
+  {
+   "id": "pie-standard-toppings--sweet-italian-sausage",
+   "group_id": "pie-standard-toppings",
+   "name": "Sweet Italian Sausage",
+   "price": 4.0,
+   "sort": 1
+  },
+  {
+   "id": "pie-standard-toppings--roasted-mushrooms",
+   "group_id": "pie-standard-toppings",
+   "name": "Roasted Mushrooms",
+   "price": 4.0,
+   "sort": 2
+  },
+  {
+   "id": "pie-standard-toppings--sweet-caramelized-onions",
+   "group_id": "pie-standard-toppings",
+   "name": "Sweet Caramelized Onions",
+   "price": 4.0,
+   "sort": 3
+  },
+  {
+   "id": "pie-standard-toppings--red-onions",
+   "group_id": "pie-standard-toppings",
+   "name": "Red Onions",
+   "price": 4.0,
+   "sort": 4
+  },
+  {
+   "id": "pie-standard-toppings--green-bell-peppers",
+   "group_id": "pie-standard-toppings",
+   "name": "Green Bell Peppers",
+   "price": 4.0,
+   "sort": 5
+  },
+  {
+   "id": "pie-standard-toppings--black-olives",
+   "group_id": "pie-standard-toppings",
+   "name": "Black Olives",
+   "price": 4.0,
+   "sort": 6
+  },
+  {
+   "id": "pie-standard-toppings--fresh-spinach",
+   "group_id": "pie-standard-toppings",
+   "name": "Fresh Spinach",
+   "price": 4.0,
+   "sort": 7
+  },
+  {
+   "id": "pie-standard-toppings--charred-sweet-corn",
+   "group_id": "pie-standard-toppings",
+   "name": "Charred Sweet Corn",
+   "price": 4.0,
+   "sort": 8
+  },
+  {
+   "id": "pie-standard-toppings--sweet-plantains-maduros",
+   "group_id": "pie-standard-toppings",
+   "name": "Sweet Plantains (Maduros)",
+   "price": 4.0,
+   "sort": 9
+  },
+  {
+   "id": "pie-premium-toppings--house-jerk-chicken",
+   "group_id": "pie-premium-toppings",
+   "name": "House Jerk Chicken",
+   "price": 5.5,
+   "sort": 0
+  },
+  {
+   "id": "pie-premium-toppings--slow-roasted-pernil",
+   "group_id": "pie-premium-toppings",
+   "name": "Slow-Roasted Pernil",
+   "price": 5.5,
+   "sort": 1
+  },
+  {
+   "id": "pie-premium-toppings--mojo-shrimp",
+   "group_id": "pie-premium-toppings",
+   "name": "Mojo Shrimp",
+   "price": 5.5,
+   "sort": 2
+  },
+  {
+   "id": "pie-premium-toppings--applewood-smoked-bacon",
+   "group_id": "pie-premium-toppings",
+   "name": "Applewood Smoked Bacon",
+   "price": 5.5,
+   "sort": 3
+  },
+  {
+   "id": "pie-premium-toppings--ricotta-dollops",
+   "group_id": "pie-premium-toppings",
+   "name": "Ricotta Dollops",
+   "price": 5.5,
+   "sort": 4
+  },
+  {
+   "id": "pie-premium-toppings--extra-aged-mozzarella",
+   "group_id": "pie-premium-toppings",
+   "name": "Extra Aged Mozzarella",
+   "price": 5.5,
+   "sort": 5
   }
  ],
  "item_modifier_groups": [
@@ -1080,6 +1302,16 @@
    "item_id": "baileys",
    "group_id": "liquor-mixers",
    "sort": 0
+  },
+  {
+   "item_id": "build-your-own-22-pie",
+   "group_id": "pie-standard-toppings",
+   "sort": 0
+  },
+  {
+   "item_id": "build-your-own-22-pie",
+   "group_id": "pie-premium-toppings",
+   "sort": 1
   }
  ],
  "window_item_ids": [
