@@ -490,6 +490,16 @@
    ]
   },
   {
+   "id": "new-york-bagel",
+   "category_id": "sides",
+   "name": "New York Bagel",
+   "price": 5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 8,
+   "active": true
+  },
+  {
    "id": "kids-chicken-tenders",
    "category_id": "kids",
    "name": "Kids Chicken Tenders",
@@ -514,7 +524,7 @@
   {
    "id": "coffee",
    "category_id": "beverages",
-   "name": "Coffee",
+   "name": "Coffee 10 oz",
    "price": 5,
    "happy_hour_price": null,
    "open_price": false,
@@ -523,7 +533,45 @@
    "image": "assets/items/coffee.webp",
    "also_in": [
     "window"
-   ]
+   ],
+   "description": "Eight O'Clock The Original"
+  },
+  {
+   "id": "coffee-16oz",
+   "category_id": "beverages",
+   "name": "Coffee 16 oz",
+   "price": 7,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 1,
+   "active": true,
+   "image": "assets/items/coffee.webp",
+   "also_in": [
+    "window"
+   ],
+   "description": "Eight O'Clock The Original"
+  },
+  {
+   "id": "the-torched-cloud-hot-cocoa",
+   "category_id": "beverages",
+   "name": "The Torched Cloud Hot Cocoa",
+   "price": 12,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 2,
+   "active": true,
+   "description": "Velvety drinking chocolate simmered with rich milk chocolate, deep Dutch-process cocoa, and heavy cream, crowned with a hand-torched, golden-blistered marshmallow fluff rim."
+  },
+  {
+   "id": "hot-apple-cider",
+   "category_id": "beverages",
+   "name": "Hot Apple Cider",
+   "price": 12,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 3,
+   "active": true,
+   "description": "Crisp apple cider served steaming warm, crowned with a cloud of whipped cream and a dusting of cinnamon."
   },
   {
    "id": "well-vodka",
@@ -735,6 +783,26 @@
    "description": "Starts with our 22\" Classic Cheese ($29.00)"
   },
   {
+   "id": "cheese-slice",
+   "category_id": "pies",
+   "name": "Cheese Slice",
+   "price": 5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 8,
+   "active": true
+  },
+  {
+   "id": "pepperoni-slice",
+   "category_id": "pies",
+   "name": "Pepperoni Slice",
+   "price": 7,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 9,
+   "active": true
+  },
+  {
    "id": "open-food",
    "category_id": "open-items",
    "name": "Open Food",
@@ -873,6 +941,13 @@
    "min_select": 0,
    "max_select": 6,
    "sort": 8
+  },
+  {
+   "id": "bagel-addons",
+   "name": "Bagel Add Ons",
+   "min_select": 0,
+   "max_select": 2,
+   "sort": 9
   }
  ],
  "modifiers": [
@@ -1190,6 +1265,20 @@
    "name": "Extra Aged Mozzarella",
    "price": 5.5,
    "sort": 5
+  },
+  {
+   "id": "bagel-addons--cream-cheese",
+   "group_id": "bagel-addons",
+   "name": "Cream Cheese",
+   "price": 1,
+   "sort": 0
+  },
+  {
+   "id": "bagel-addons--garlic-butter",
+   "group_id": "bagel-addons",
+   "name": "Garlic Butter",
+   "price": 1,
+   "sort": 1
   }
  ],
  "item_modifier_groups": [
@@ -1312,10 +1401,16 @@
    "item_id": "build-your-own-22-pie",
    "group_id": "pie-premium-toppings",
    "sort": 1
+  },
+  {
+   "item_id": "new-york-bagel",
+   "group_id": "bagel-addons",
+   "sort": 0
   }
  ],
  "window_item_ids": [
   "coffee",
+  "coffee-16oz",
   "clam-chowder-cup",
   "beef-empanadas",
   "chicken-empanadas",
