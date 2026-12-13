@@ -107,10 +107,17 @@
    "description": "All pies are hand-stretched to a massive 22 inches on our house-fermented dough, baked crisp on stone, and cut into 8 giant New York slices (or 12 party slices upon request)."
   },
   {
+   "id": "pizza",
+   "name": "Pizza",
+   "color": "#d35400",
+   "sort": 15,
+   "active": true
+  },
+  {
    "id": "open-items",
    "name": "Open Items",
    "color": "#607d8b",
-   "sort": 15,
+   "sort": 16,
    "active": true
   }
  ],
@@ -174,7 +181,7 @@
   {
    "id": "popcorn-shrimp",
    "category_id": "starters",
-   "name": "Popcorn Shrimp",
+   "name": "Popcorn Shrimp w/FF",
    "price": 15,
    "happy_hour_price": null,
    "open_price": false,
@@ -188,7 +195,7 @@
   {
    "id": "tenders",
    "category_id": "starters",
-   "name": "Tenders",
+   "name": "Chicken Tenders w/FF",
    "price": 15,
    "happy_hour_price": null,
    "open_price": false,
@@ -876,6 +883,72 @@
     "assets/items/syren-harbour-hat.webp",
     "assets/items/syren-harbour-hat-back.webp"
    ]
+  },
+  {
+   "id": "chicken-bites-w-ff",
+   "category_id": "starters",
+   "name": "Chicken Bites w/FF",
+   "price": 13,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 8,
+   "active": true,
+   "image": "assets/items/chicken-bites-w-ff.webp"
+  },
+  {
+   "id": "chicken-parm-w-ff",
+   "category_id": "starters",
+   "name": "Chicken Parm w/FF",
+   "price": 18,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 9,
+   "active": true,
+   "image": "assets/items/chicken-parm-w-ff.webp"
+  },
+  {
+   "id": "hamburger",
+   "category_id": "sandwiches",
+   "name": "Hamburger",
+   "price": 16,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 3,
+   "active": true,
+   "image": "assets/items/hamburger.webp"
+  },
+  {
+   "id": "cheeseburger",
+   "category_id": "sandwiches",
+   "name": "Cheeseburger",
+   "price": 17,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 4,
+   "active": true,
+   "image": "assets/items/cheeseburger.webp"
+  },
+  {
+   "id": "chopped-cheese-sandwich",
+   "category_id": "sandwiches",
+   "name": "Chopped Cheese Sandwich",
+   "price": 17,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 5,
+   "active": true,
+   "image": "assets/items/chopped-cheese-sandwich.webp"
+  },
+  {
+   "id": "7-cheese-pizza",
+   "category_id": "pizza",
+   "name": "7\" Cheese Pizza",
+   "price": 10,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true,
+   "image": "assets/items/7-cheese-pizza.webp"
   }
  ],
  "modifier_groups": [
@@ -948,6 +1021,27 @@
    "min_select": 0,
    "max_select": 2,
    "sort": 9
+  },
+  {
+   "id": "bites-sauce",
+   "name": "Sauce Choice",
+   "min_select": 0,
+   "max_select": 1,
+   "sort": 10
+  },
+  {
+   "id": "sauce-placement",
+   "name": "Tossed or On Side",
+   "min_select": 0,
+   "max_select": 1,
+   "sort": 11
+  },
+  {
+   "id": "pizza-toppings",
+   "name": "Pizza Toppings",
+   "min_select": 0,
+   "max_select": 14,
+   "sort": 12
   }
  ],
  "modifiers": [
@@ -1279,6 +1373,153 @@
    "name": "Garlic Butter",
    "price": 1,
    "sort": 1
+  },
+  {
+   "id": "bites-sauce--buffalo",
+   "group_id": "bites-sauce",
+   "name": "Buffalo",
+   "price": 0,
+   "sort": 0
+  },
+  {
+   "id": "bites-sauce--bbq",
+   "group_id": "bites-sauce",
+   "name": "BBQ",
+   "price": 0,
+   "sort": 1
+  },
+  {
+   "id": "bites-sauce--jerk",
+   "group_id": "bites-sauce",
+   "name": "Jerk",
+   "price": 0,
+   "sort": 2
+  },
+  {
+   "id": "bites-sauce--garlic-parm",
+   "group_id": "bites-sauce",
+   "name": "Garlic Parm",
+   "price": 0,
+   "sort": 3
+  },
+  {
+   "id": "bites-sauce--plain",
+   "group_id": "bites-sauce",
+   "name": "Plain",
+   "price": 0,
+   "sort": 4
+  },
+  {
+   "id": "sauce-placement--tossed",
+   "group_id": "sauce-placement",
+   "name": "Tossed in sauce",
+   "price": 0,
+   "sort": 0
+  },
+  {
+   "id": "sauce-placement--on-side",
+   "group_id": "sauce-placement",
+   "name": "Sauce on side",
+   "price": 0,
+   "sort": 1
+  },
+  {
+   "id": "pizza-toppings--pepperoni",
+   "group_id": "pizza-toppings",
+   "name": "Pepperoni",
+   "price": 2,
+   "sort": 0
+  },
+  {
+   "id": "pizza-toppings--jerk-chicken",
+   "group_id": "pizza-toppings",
+   "name": "Jerk Chicken",
+   "price": 2,
+   "sort": 1
+  },
+  {
+   "id": "pizza-toppings--bell-pepper",
+   "group_id": "pizza-toppings",
+   "name": "Bell Pepper",
+   "price": 1,
+   "sort": 2
+  },
+  {
+   "id": "pizza-toppings--olive",
+   "group_id": "pizza-toppings",
+   "name": "Olive",
+   "price": 1,
+   "sort": 3
+  },
+  {
+   "id": "pizza-toppings--linguica",
+   "group_id": "pizza-toppings",
+   "name": "Linguica",
+   "price": 2,
+   "sort": 4
+  },
+  {
+   "id": "pizza-toppings--sausage",
+   "group_id": "pizza-toppings",
+   "name": "Sausage",
+   "price": 2,
+   "sort": 5
+  },
+  {
+   "id": "pizza-toppings--mushroom",
+   "group_id": "pizza-toppings",
+   "name": "Mushroom",
+   "price": 1,
+   "sort": 6
+  },
+  {
+   "id": "pizza-toppings--onion",
+   "group_id": "pizza-toppings",
+   "name": "Onion",
+   "price": 1,
+   "sort": 7
+  },
+  {
+   "id": "pizza-toppings--cherry-tomato",
+   "group_id": "pizza-toppings",
+   "name": "Cherry Tomato",
+   "price": 1,
+   "sort": 8
+  },
+  {
+   "id": "pizza-toppings--fresh-mozz",
+   "group_id": "pizza-toppings",
+   "name": "Fresh Mozz",
+   "price": 1.5,
+   "sort": 9
+  },
+  {
+   "id": "pizza-toppings--scallion",
+   "group_id": "pizza-toppings",
+   "name": "Scallion",
+   "price": 1,
+   "sort": 10
+  },
+  {
+   "id": "pizza-toppings--apple",
+   "group_id": "pizza-toppings",
+   "name": "Apple",
+   "price": 1,
+   "sort": 11
+  },
+  {
+   "id": "pizza-toppings--dill",
+   "group_id": "pizza-toppings",
+   "name": "Dill",
+   "price": 1,
+   "sort": 12
+  },
+  {
+   "id": "pizza-toppings--cilantro",
+   "group_id": "pizza-toppings",
+   "name": "Cilantro",
+   "price": 1,
+   "sort": 13
   }
  ],
  "item_modifier_groups": [
@@ -1405,6 +1646,36 @@
   {
    "item_id": "new-york-bagel",
    "group_id": "bagel-addons",
+   "sort": 0
+  },
+  {
+   "item_id": "chicken-bites-w-ff",
+   "group_id": "bites-sauce",
+   "sort": 0
+  },
+  {
+   "item_id": "chicken-bites-w-ff",
+   "group_id": "sauce-placement",
+   "sort": 1
+  },
+  {
+   "item_id": "hamburger",
+   "group_id": "sandwich-addons",
+   "sort": 0
+  },
+  {
+   "item_id": "cheeseburger",
+   "group_id": "sandwich-addons",
+   "sort": 0
+  },
+  {
+   "item_id": "chopped-cheese-sandwich",
+   "group_id": "sandwich-addons",
+   "sort": 0
+  },
+  {
+   "item_id": "7-cheese-pizza",
+   "group_id": "pizza-toppings",
    "sort": 0
   }
  ],
