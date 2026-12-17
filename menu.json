@@ -29,80 +29,88 @@
    "active": true
   },
   {
+   "id": "entrees",
+   "name": "Entrees",
+   "color": "#9c6644",
+   "sort": 4,
+   "active": true,
+   "description": "All entrees (except the ravioli) are served with baked potato and broccoli"
+  },
+  {
    "id": "starters",
    "name": "Starters",
    "color": "#e4572e",
-   "sort": 4,
+   "sort": 5,
    "active": true
   },
   {
    "id": "appetizers",
    "name": "Appetizers",
    "color": "#f3a712",
-   "sort": 5,
+   "sort": 6,
    "active": true
   },
   {
    "id": "soup",
    "name": "Soup",
    "color": "#a8c686",
-   "sort": 6,
+   "sort": 7,
    "active": true
   },
   {
    "id": "salad",
    "name": "Salad",
    "color": "#4caf50",
-   "sort": 7,
+   "sort": 8,
    "active": true
   },
   {
    "id": "sandwiches",
    "name": "Sandwiches",
    "color": "#2e86ab",
-   "sort": 8,
+   "sort": 9,
    "active": true
   },
   {
    "id": "wraps",
    "name": "Wraps",
    "color": "#17a398",
-   "sort": 9,
+   "sort": 10,
    "active": true
   },
   {
    "id": "sides",
    "name": "Sides",
    "color": "#c0a062",
-   "sort": 10,
+   "sort": 11,
    "active": true
   },
   {
    "id": "kids",
    "name": "Kids",
    "color": "#ff7aa2",
-   "sort": 11,
+   "sort": 12,
    "active": true
   },
   {
    "id": "desserts",
    "name": "Desserts",
    "color": "#d35d6e",
-   "sort": 12,
+   "sort": 13,
    "active": true
   },
   {
    "id": "bar",
    "name": "Bar",
    "color": "#3f51b5",
-   "sort": 13,
+   "sort": 14,
    "active": true
   },
   {
    "id": "pies",
    "name": "22\" Hand-Tossed NYC-Style Pies",
    "color": "#c44536",
-   "sort": 14,
+   "sort": 15,
    "active": true,
    "description": "All pies are hand-stretched to a massive 22 inches on our house-fermented dough, baked crisp on stone, and cut into 8 giant New York slices (or 12 party slices upon request)."
   },
@@ -110,14 +118,14 @@
    "id": "pizza",
    "name": "Pizza",
    "color": "#d35400",
-   "sort": 15,
+   "sort": 16,
    "active": true
   },
   {
    "id": "open-items",
    "name": "Open Items",
    "color": "#607d8b",
-   "sort": 16,
+   "sort": 17,
    "active": true
   }
  ],
@@ -949,6 +957,134 @@
    "sort": 0,
    "active": true,
    "image": "assets/items/7-cheese-pizza.webp"
+  },
+  {
+   "id": "jerk-chicken-soup",
+   "category_id": "appetizers",
+   "name": "Jerk Chicken Soup",
+   "price": 12,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 1,
+   "active": true,
+   "description": "Slow-simmered broth with scallions, onions, carrots, yuca, cabbage, and potatoes"
+  },
+  {
+   "id": "mixed-green-salad",
+   "category_id": "salad",
+   "name": "Mixed Green Salad",
+   "price": 12,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 1,
+   "active": true,
+   "description": "Mixed greens with cucumbers, tomatoes, and red onions. Add grilled salmon +$10"
+  },
+  {
+   "id": "salmon-salad",
+   "category_id": "salad",
+   "name": "Salmon Salad",
+   "price": 22,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 2,
+   "active": true,
+   "description": "Mixed greens with cucumbers, tomatoes, and red onions, topped with salmon"
+  },
+  {
+   "id": "po-boy",
+   "category_id": "sandwiches",
+   "name": "Po' Boy",
+   "price": 22,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 6,
+   "active": true,
+   "description": "Served with fries, cabbage slaw and banana pepper relish"
+  },
+  {
+   "id": "aji-dulce-shrimp",
+   "category_id": "entrees",
+   "name": "Aji Dulce Shrimp",
+   "price": 25,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 0,
+   "active": true,
+   "description": "Jumbo shrimp prepared island style"
+  },
+  {
+   "id": "lobster-ravioli",
+   "category_id": "entrees",
+   "name": "Lobster Ravioli",
+   "price": 25,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 1,
+   "active": true,
+   "description": "Topped with baby shrimp. Served in a creamy bisque"
+  },
+  {
+   "id": "faroe-island-salmon",
+   "category_id": "entrees",
+   "name": "Faroe Island Salmon",
+   "price": 32,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 2,
+   "active": true,
+   "description": "Vermont maple mustard glaze"
+  },
+  {
+   "id": "14-cheese-pizza",
+   "category_id": "pizza",
+   "name": "14\" Cheese Pizza",
+   "price": 18,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 1,
+   "active": true,
+   "description": "Toppings $1 (meat toppings $2)"
+  },
+  {
+   "id": "baked-potato",
+   "category_id": "sides",
+   "name": "Baked Potato",
+   "price": 5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 9,
+   "active": true
+  },
+  {
+   "id": "broccoli",
+   "category_id": "sides",
+   "name": "Broccoli",
+   "price": 5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 10,
+   "active": true
+  },
+  {
+   "id": "coke",
+   "category_id": "beverages",
+   "name": "Coke",
+   "price": 5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": "diet-coke",
+   "category_id": "beverages",
+   "name": "Diet Coke",
+   "price": 5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 5,
+   "active": true
   }
  ],
  "modifier_groups": [
@@ -1049,6 +1185,13 @@
    "min_select": 0,
    "max_select": 11,
    "sort": 13
+  },
+  {
+   "id": "salad-addons",
+   "name": "Salad Add Ons",
+   "min_select": 0,
+   "max_select": 1,
+   "sort": 14
   }
  ],
  "modifiers": [
@@ -1744,6 +1887,13 @@
    "name": "Bleu Cheese",
    "price": 1,
    "sort": 10
+  },
+  {
+   "id": "salad-addons--grilled-salmon",
+   "group_id": "salad-addons",
+   "name": "Grilled Salmon",
+   "price": 10,
+   "sort": 0
   }
  ],
  "item_modifier_groups": [
@@ -1960,6 +2110,16 @@
   {
    "item_id": "jerk-chicken-egg-rolls",
    "group_id": "extra-sauce",
+   "sort": 0
+  },
+  {
+   "item_id": "mixed-green-salad",
+   "group_id": "salad-addons",
+   "sort": 0
+  },
+  {
+   "item_id": "14-cheese-pizza",
+   "group_id": "pizza-toppings",
    "sort": 0
   }
  ],
