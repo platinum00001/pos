@@ -896,7 +896,7 @@
    "id": "chicken-bites-w-ff",
    "category_id": "starters",
    "name": "Chicken Bites w/FF",
-   "price": 13,
+   "price": 14,
    "happy_hour_price": null,
    "open_price": false,
    "sort": 8,
@@ -1192,6 +1192,13 @@
    "min_select": 0,
    "max_select": 1,
    "sort": 14
+  },
+  {
+   "id": "sauces",
+   "name": "Sauces",
+   "min_select": 0,
+   "max_select": 11,
+   "sort": 15
   }
  ],
  "modifiers": [
@@ -1894,6 +1901,83 @@
    "name": "Grilled Salmon",
    "price": 10,
    "sort": 0
+  },
+  {
+   "id": "sauces--avo-crema",
+   "group_id": "sauces",
+   "name": "Avo Crema",
+   "price": 0,
+   "sort": 0
+  },
+  {
+   "id": "sauces--red-pepper-jerk-sauce",
+   "group_id": "sauces",
+   "name": "Red Pepper Jerk Sauce",
+   "price": 0,
+   "sort": 1
+  },
+  {
+   "id": "sauces--chipotle-aioli",
+   "group_id": "sauces",
+   "name": "Chipotle Aioli",
+   "price": 0,
+   "sort": 2
+  },
+  {
+   "id": "sauces--scallion-aioli",
+   "group_id": "sauces",
+   "name": "Scallion Aioli",
+   "price": 0,
+   "sort": 3
+  },
+  {
+   "id": "sauces--maple-jerk",
+   "group_id": "sauces",
+   "name": "Maple Jerk",
+   "price": 0,
+   "sort": 4
+  },
+  {
+   "id": "sauces--scotch-bonnet-honey",
+   "group_id": "sauces",
+   "name": "Scotch Bonnet Honey",
+   "price": 0,
+   "sort": 5
+  },
+  {
+   "id": "sauces--tartar",
+   "group_id": "sauces",
+   "name": "Tartar",
+   "price": 0,
+   "sort": 6
+  },
+  {
+   "id": "sauces--tamarind-sauce",
+   "group_id": "sauces",
+   "name": "Tamarind Sauce",
+   "price": 0,
+   "sort": 7
+  },
+  {
+   "id": "sauces--buffalo",
+   "group_id": "sauces",
+   "name": "Buffalo",
+   "price": 0,
+   "sort": 8
+  },
+  {
+   "id": "sauces--ranch",
+   "group_id": "sauces",
+   "name": "Ranch",
+   "price": 0,
+   "sort": 9
+  },
+  {
+   "id": "sauces--bleu-cheese",
+   "group_id": "sauces",
+   "name": "Bleu Cheese",
+   "price": 0,
+   "sort": 10
   }
  ],
  "item_modifier_groups": [
@@ -2120,6 +2204,41 @@
   {
    "item_id": "14-cheese-pizza",
    "group_id": "pizza-toppings",
+   "sort": 0
+  },
+  {
+   "item_id": "chicken-bites-w-ff",
+   "group_id": "sauces",
+   "sort": 3
+  },
+  {
+   "item_id": "popcorn-shrimp",
+   "group_id": "sauces",
+   "sort": 1
+  },
+  {
+   "item_id": "french-fries",
+   "group_id": "sauces",
+   "sort": 1
+  },
+  {
+   "item_id": "hamburger",
+   "group_id": "sauces",
+   "sort": 1
+  },
+  {
+   "item_id": "cheeseburger",
+   "group_id": "sauces",
+   "sort": 1
+  },
+  {
+   "item_id": "chicken-parm-w-ff",
+   "group_id": "sauces",
+   "sort": 0
+  },
+  {
+   "item_id": "po-boy",
+   "group_id": "sauces",
    "sort": 0
   }
  ],
