@@ -718,7 +718,10 @@
    "open_price": false,
    "sort": 0,
    "active": true,
-   "description": "Crushed plum tomato sauce, aged whole-milk mozzarella, grated Pecorino Romano, and a drizzle of extra-virgin olive oil."
+   "description": "Crushed plum tomato sauce, aged whole-milk mozzarella, grated Pecorino Romano, and a drizzle of extra-virgin olive oil.",
+   "also_in": [
+    "pizza"
+   ]
   },
   {
    "id": "old-school-brooklyn-pepperoni",
@@ -729,7 +732,10 @@
    "open_price": false,
    "sort": 1,
    "active": true,
-   "description": "Crushed plum tomato sauce, aged mozzarella, and generous layers of crispy cup-and-char pepperoni finished with wildflower honey and oregano."
+   "description": "Crushed plum tomato sauce, aged mozzarella, and generous layers of crispy cup-and-char pepperoni finished with wildflower honey and oregano.",
+   "also_in": [
+    "pizza"
+   ]
   },
   {
    "id": "the-syren-harbour-jerk-chicken",
@@ -740,7 +746,10 @@
    "open_price": false,
    "sort": 2,
    "active": true,
-   "description": "House-marinated spicy jerk chicken, sweet caramelized onions, roasted red peppers, smoked mozzarella, and a finishing drizzle of scotch bonnet honey and fresh scallions."
+   "description": "House-marinated spicy jerk chicken, sweet caramelized onions, roasted red peppers, smoked mozzarella, and a finishing drizzle of scotch bonnet honey and fresh scallions.",
+   "also_in": [
+    "pizza"
+   ]
   },
   {
    "id": "island-pernil-sweet-plantain",
@@ -751,7 +760,10 @@
    "open_price": false,
    "sort": 3,
    "active": true,
-   "description": "Slow-roasted garlic-citrus porchetta pernil, caramelized maduros (sweet plantains), aged mozzarella, pickled red onions, and a smoky garlic-aioli swirl."
+   "description": "Slow-roasted garlic-citrus porchetta pernil, caramelized maduros (sweet plantains), aged mozzarella, pickled red onions, and a smoky garlic-aioli swirl.",
+   "also_in": [
+    "pizza"
+   ]
   },
   {
    "id": "woods-hole-garlic-shrimp-white-pie",
@@ -762,7 +774,10 @@
    "open_price": false,
    "sort": 4,
    "active": true,
-   "description": "Roasted garlic & herb ricotta cream base (no red sauce), mojo criollo-marinated shrimp, fresh spinach, shaved parmesan, and lemon zest."
+   "description": "Roasted garlic & herb ricotta cream base (no red sauce), mojo criollo-marinated shrimp, fresh spinach, shaved parmesan, and lemon zest.",
+   "also_in": [
+    "pizza"
+   ]
   },
   {
    "id": "the-harbour-supreme",
@@ -773,7 +788,10 @@
    "open_price": false,
    "sort": 5,
    "active": true,
-   "description": "Crushed plum tomato sauce, aged mozzarella, cup-and-char pepperoni, sweet Italian sausage, roasted mushrooms, green bell peppers, and red onions."
+   "description": "Crushed plum tomato sauce, aged mozzarella, cup-and-char pepperoni, sweet Italian sausage, roasted mushrooms, green bell peppers, and red onions.",
+   "also_in": [
+    "pizza"
+   ]
   },
   {
    "id": "caribbean-garden-vegetable",
@@ -784,7 +802,10 @@
    "open_price": false,
    "sort": 6,
    "active": true,
-   "description": "Crushed plum tomato sauce, aged mozzarella, charred sweet corn, black beans, roasted bell peppers, red onions, and fresh cilantro-lime crema."
+   "description": "Crushed plum tomato sauce, aged mozzarella, charred sweet corn, black beans, roasted bell peppers, red onions, and fresh cilantro-lime crema.",
+   "also_in": [
+    "pizza"
+   ]
   },
   {
    "id": "build-your-own-22-pie",
@@ -795,7 +816,10 @@
    "open_price": false,
    "sort": 7,
    "active": true,
-   "description": "Starts with our 22\" Classic Cheese ($29.00)"
+   "description": "Starts with our 22\" Classic Cheese ($29.00)",
+   "also_in": [
+    "pizza"
+   ]
   },
   {
    "id": "cheese-slice",
@@ -805,7 +829,10 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 8,
-   "active": true
+   "active": true,
+   "also_in": [
+    "pizza"
+   ]
   },
   {
    "id": "pepperoni-slice",
@@ -815,7 +842,10 @@
    "happy_hour_price": null,
    "open_price": false,
    "sort": 9,
-   "active": true
+   "active": true,
+   "also_in": [
+    "pizza"
+   ]
   },
   {
    "id": "open-food",
