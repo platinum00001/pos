@@ -1115,6 +1115,36 @@
    "open_price": false,
    "sort": 5,
    "active": true
+  },
+  {
+   "id": "ginger-ale",
+   "category_id": "beverages",
+   "name": "Ginger Ale",
+   "price": 5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 6,
+   "active": true
+  },
+  {
+   "id": "sprite",
+   "category_id": "beverages",
+   "name": "Sprite",
+   "price": 5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 7,
+   "active": true
+  },
+  {
+   "id": "coke-zero",
+   "category_id": "beverages",
+   "name": "Coke Zero",
+   "price": 5,
+   "happy_hour_price": null,
+   "open_price": false,
+   "sort": 8,
+   "active": true
   }
  ],
  "modifier_groups": [
